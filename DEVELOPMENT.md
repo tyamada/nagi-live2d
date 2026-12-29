@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 3D毛束骨格 v1
+
+[待機原画v60から新作した24束の骨格](development/hair-skeleton-v1/README.md)をBlenderで再読み込みし、384本の骨長と接続、8方向の静止投影を検査。背面の毛先と側面の前後関係は調整候補。Live2Dへの接続は未実施。
+
 ## 制作の基準
 
 身長169 cm。[素体の新規制作方針](development/base-body-v1/README.md)に従い、[骨格v5](development/base-body-v1/skeleton-v5/README.md)、[動作原画v5](development/base-body-v1/motion-v5/README.md)、[リグv1](development/base-body-v1/rig-v1/README.md)、[分割原画](development/base-body-v1/parts-v1/README.md)、[メッシュv17](development/base-body-v1/mesh-v17/README.md)を固定する。[通常表示](development/base-body-v1/mesh-v17/preview.mp4)と[検査表示](development/base-body-v1/mesh-v17/inspection.mp4)は既存の独自描画。
