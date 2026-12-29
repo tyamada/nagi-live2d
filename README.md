@@ -4,6 +4,8 @@
 
 瀬尾凪の全身モデルと、原画から動作を組み立てた記録です。あいさつ、説明、お礼、左右の重心移動、顔の左右往復、口の開閉を動画で確認できます。
 
+[制服モデルの待機原画 v1・8方向32枚](development/uniform-model-v1/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
