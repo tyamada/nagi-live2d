@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服モデル v2
+
+[待機原画と制作計画](development/uniform-model-v2/README.md)。袖・足元・ひだを修正し、全32枚と160点を照合。
+
 ## 制服モデル v1
 
 [待機原画と制作計画](development/uniform-model-v1/README.md)。4種類・8方向と関節の表示、腰帯に隠れるシャツ裾を確認。
