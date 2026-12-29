@@ -1,0 +1,19 @@
+# 『ためし部』瀬尾凪 Live2D
+
+[動作紹介を見る](https://tyamada.github.io/nagi-live2d/) | [比較動画](https://tyamada.github.io/nagi-live2d/history.html) | [全版索引](https://tyamada.github.io/nagi-live2d/catalog.html)
+
+瀬尾凪の全身モデルと、原画から動作を組み立てた記録です。あいさつ、説明、お礼、左右の重心移動、顔の左右往復、口の開閉を動画で確認できます。
+
+| 制作資料 | 内容 |
+|---|---|
+| [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
+| [全身版 v17](development/nagi-fullbody-temple-v17/) | [確認用ZIP](development/nagi-fullbody-temple-v17/nagi-v17-fullbody-vtube-studio-sdk50.zip) と制作記録 |
+| [全身原画 v3](development/nagi-fullbody-new-art-v3/art/) | 待機姿勢と動作の基準となるイラスト |
+
+ZIPを展開し、各版のREADMEに従ってください。開発途中の比較資料を含みます。今回の移行ではVTube Studioでの再生確認を省略しました。
+
+## 出典・利用条件
+
+© 2026 こまいろ日和（Komairo Hiyori）／校内くらし試作部。独自制作部分の利用条件は [CC BY 4.0](LICENSE.md) です。音声は **VOICEVOX:波音リツ**。 [第三者素材とクレジット](NOTICE.md) を確認してください。
+
+[移行計画と復元方法](MIGRATION.md) · [公開前の検査範囲](AUDIT.md) · [掲載ファイルのSHA-256](SHA256SUMS)

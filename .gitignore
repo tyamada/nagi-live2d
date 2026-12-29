@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.env
+*.wav
+*.tmp
+__pycache__/
+.private/
