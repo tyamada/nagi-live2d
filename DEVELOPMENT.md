@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服モデル v8
+
+[待機原画と制作計画](development/uniform-model-v8/README.md)。正面・背面・右側面の袖口を調整し、全32枚と160点を照合。
+
 ## 制服モデル v7
 
 [待機原画と制作計画](development/uniform-model-v7/README.md)。左後ろの両袖口と奥の手首を調整し、全32枚と160点を照合。
