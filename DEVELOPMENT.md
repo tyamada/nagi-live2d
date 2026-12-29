@@ -6,6 +6,10 @@
 
 [髪の制作方針](development/hair-model-v1/plan-v1.md)と[立ち絵の出典](development/hair-model-v1/README.md)を参照する。[v36 全40枚](development/hair-model-v36/audit-v36/all.png)は8方向ごとに前髪6束、短い横髪4束、長い横髪4束、後ろ髪10束の各群と合成を収録。色は束の識別用。
 
+## v51の検査結果
+
+[待機原画v51](development/hair-model-v51/README.md)で右後ろの長い横髪と後ろ髪の重なりを調整し、右前の頬と半透明の毛先を分けて検査。
+
 ## v50の検査結果
 
 [待機原画v50](development/hair-model-v50/README.md)で右後ろと側面の長い横髪を調整し、右前の頬の検出を改善。
