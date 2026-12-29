@@ -16,4 +16,4 @@ ZIPを展開し、各版のREADMEに従ってください。開発途中の比�
 
 © 2026 こまいろ日和（Komairo Hiyori）／校内くらし試作部。独自制作部分の利用条件は [CC BY 4.0](LICENSE.md) です。音声は **VOICEVOX:波音リツ**。 [第三者素材とクレジット](NOTICE.md) を確認してください。
 
-[移行計画と復元方法](MIGRATION.md) · [公開前の検査範囲](AUDIT.md) · [掲載ファイルのSHA-256](SHA256SUMS)
+[全版保存資料（プレリリース）](https://github.com/tyamada/nagi-live2d/releases/tag/archive-113e50cf) · [移行計画と復元方法](MIGRATION.md) · [公開前の検査範囲](AUDIT.md) · [掲載ファイルのSHA-256](SHA256SUMS)
