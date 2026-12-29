@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瀬尾凪｜毛束の重なり</title>
+<style>
+body{background:#edf2f6;color:#23304a;font:15px system-ui;margin:16px auto;padding:0 14px;max-width:1400px}h1{font-size:22px}nav{position:sticky;top:0;background:#edf2f6;padding:6px 0;z-index:1}button{background:white;color:#203656;border:0;border-radius:6px;margin:2px;padding:7px 11px;font-weight:bold;cursor:pointer}button.active{background:#24446f;color:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px}article{background:white;border-radius:12px;padding:12px}section{display:flex}figure{margin:0;width:33.333%;position:relative;overflow:hidden;aspect-ratio:450/710}img{position:absolute;top:-7.04225%;left:50%;transform:translateX(-50%);height:223.38%}svg{position:absolute;inset:0;width:100%;height:100%}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap}footer{font-size:13px;color:#435579}b{color:#00766b}strong{color:#ae501a}small{display:block;margin:6px 0}
+</style>
+<h1>瀬尾凪　毛束ごとの見え方　｜　待機原画 v5</h1>
+<nav><div id="buttons"></div><small>F 前髪　S 短い横髪　L 長い横髪　B 後ろ髪　　<label><input id="show" type="checkbox" checked>輪郭を重ねる</label></small></nav>
+<p>左から立ち絵、該当グループのみ、全束の紺色版。<b>青緑は全束で見える面</b>、<strong>橙は隠れる面</strong>。白丸は根元、黒丸は毛先。長さと最大横幅は隠れた部分を含む投影値です。</p>
+<main></main>
+<script src="measure.js"></script>
+<script>
+const {views,refs,ids,records}=atlas,buttons=document.getElementById('buttons'),show=document.getElementById('show')
+const names=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°']
+let id='L3'
+function render(){
+ for(const b of buttons.children)b.className=b.textContent===id?'active':''
+ document.querySelector('main').innerHTML=views.map((v,i)=>{
+ const r=records.find(k=>k.id===id&&k.view===v), mode={F:'fringe',S:'short',L:'long',B:'back'}[id[0]]
+ const overlay='<svg viewBox="271 50 450 710"><polygon points="'+r.poly+'" fill="#ff993a" fill-opacity=".66" stroke="#b04c04" stroke-width="1.5"/><path d="'+r.path+'" stroke="#00beab" stroke-width="1.1"/><circle cx="'+r.rootX+'" cy="'+r.rootY+'" r="6" fill="white" stroke="black" stroke-width="2"/><circle cx="'+r.tipX+'" cy="'+r.tipY+'" r="6" fill="black" stroke="white" stroke-width="2"/></svg>'
+ const row=[refs[i],'art/'+v+'/'+mode+'.png','tone/'+v+'.png'].map((s,j)=>'<figure><img alt="'+names[i]+'" src="../'+s+'">'+(j===2&&show.checked?overlay:'')+'</figure>').join('')
+ return '<article><header><b>'+names[i]+'　'+id+'</b><span>可視面積率 '+r.visiblePct+'%</span></header><section>'+row+'</section><footer><span>投影長 '+r.midline+' px</span><span>最大横幅 '+r.peakRowWidth+' px</span><span>毛先 ('+r.tipX+', '+r.tipY+')</span></footer></article>'
+ }).join('')
+}
+for(const k of ids){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{id=k;render()};buttons.append(b)}
+show.onchange=render;render()
+</script></html>

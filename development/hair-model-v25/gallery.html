@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瀬尾凪 ｜ 毛束と関節の確認</title>
+<style>
+body{font:15px system-ui;background:#eef2f7;color:#203756;margin:20px auto;padding:0 15px;max-width:980px}h1{font-size:23px}button,label{font:inherit;padding:6px 10px;margin:2px;border-radius:6px;border:0;background:white;cursor:pointer;display:inline-block}button[aria-pressed=true]{background:#203756;color:white}main{display:flex;background:white;border-radius:12px;justify-content:center;margin-top:12px}figure{margin:0;width:49%;text-align:center;padding:8px 0;overflow:hidden}aside{position:relative;aspect-ratio:992/1586}img,svg{position:absolute;inset:0;height:100%;left:50%;transform:translateX(-50%)}svg{width:100%}.zoom aside{transform:scale(1.88);transform-origin:top}.zoom figure{aspect-ratio:1/1.55}figcaption{padding:6px;font-weight:bold}span{display:inline-block;margin:3px;font-size:13px}i{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:middle;border-radius:50%}a{color:#24559b}</style>
+<h1>瀬尾凪　待機姿勢 〈毛束と関節〉 v25</h1>
+<nav id="dirs"></nav><nav id="modes"></nav>
+<div id="opts"><label><input type="checkbox" id="opt-zoom">上半身</label><label><input type="checkbox" id="opt-centres" checked>関節・目印</label><label><input type="checkbox" id="opt-zones" checked>接続範囲</label><label><input type="checkbox" id="opt-axes">接続線</label></div>
+<main><figure><figcaption>立ち絵</figcaption><aside><img id="original" alt="立ち絵"></aside></figure><figure><figcaption><a id="file">原画を開く</a></figcaption><aside><img id="art" alt="新作"><div id="guide"></div></aside></figure></main>
+<p>青は本人の右、朱は左、緑は中央。破線は隠れた箇所の推定。円は接続範囲の目安です。</p><footer></footer>
+<script src="data.js"></script><script>
+const get=id=>document.getElementById(id), names=['前髪','短い横髪','長い横髪','後ろ髪','髪あり','紺色'], keys=['fringe','short','long','back','full']
+let v=0,m=4
+function bar(id,items,val,click){
+ const box=get(id);box.replaceChildren()
+ items.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===val);b.onclick=()=>{click(i);draw()};box.append(b)})
+}
+function draw(){
+ bar('dirs',data.titles,v,i=>v=i);bar('modes',names,m,i=>m=i)
+ let dir=data.views[v]
+ get('original').src=data.refs[v];get('file').href=get('art').src=(m===5?'tone/'+dir:'art/'+dir+'/'+keys[m])+'.png'
+ get('file').textContent=data.titles[v]+'　'+names[m]+' ↗'
+ get('guide').innerHTML=data.svg[v]
+ for(const id of ['axes','zones','centres'])document.querySelector('svg #'+id).style.display=get('opt-'+id).checked?'':'none'
+ document.querySelector('main').classList.toggle('zoom',get('opt-zoom').checked)
+ document.querySelector('footer').innerHTML=Object.entries(data.palette).filter(([k])=>m>=4||k[0]==='FSLB'[m]).map(([k,c])=>'<span><i style="background:'+c+'"></i>'+k+'</span>').join('')
+}
+get('opts').onchange=draw;draw()
+</script></html>

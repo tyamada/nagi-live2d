@@ -1,0 +1,266 @@
+import java.awt.*;
+import java.awt.geom.*;
+import java.awt.image.*;
+import java.io.*;
+import java.util.*;
+import java.nio.file.*;
+import javax.imageio.ImageIO;
+import static java.lang.Math.*;
+
+class Hair {
+ static final String[] names={"front","left45","left90","left135","back","right135","right90","right45"};
+ static final String[] modes={"fringe","short","long","back","full"};
+ static final String[] colors={
+ "086D81","15A9A1","4FD2BD","39B6DD","176EAA","49C795",
+ "CF5339","F3982E","FFBD44","E97658",
+ "5245BD","9084EA","5565DD","A058C7",
+ "AD3B6D","F47DA3","AD427F","DB5980","813569","D84F98","F495AB","B93C59","EF657A","9C3B91"};
+ static final int W=992,H=1586;
+ static int view,q,mode,flip;
+ static Graphics2D g;
+ static PrintWriter locks;
+ static boolean ink;
+ static Color color(int i){if(ink){int l=new int[]{2,6,-2,4,-4,0}[i%6];return new Color(64+l,64+l,94+l);}return new Color(Integer.parseInt(colors[i],16));}
+ static String id(int i){return i<6?"F"+(i+1):i<10?"S"+(i-5):i<14?"L"+(i-9):"B"+(i-13);}
+ static void quality(Graphics2D c){
+  c.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+  c.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL,RenderingHints.VALUE_STROKE_PURE);
+  c.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+ }
+ static Color tint(Color c,double a){return new Color((int)(c.getRed()*(1-abs(a))+max(0,a)*255),(int)(c.getGreen()*(1-abs(a))+max(0,a)*255),(int)(c.getBlue()*(1-abs(a))+max(0,a)*255));}
+ static void line(double w, Color c){g.setColor(c);g.setStroke(new BasicStroke((float)w,1,1));}
+ // A lock is bounded by two independently drawn cubic curves from root to tip.
+ // Scalp offsets are tied to the wearer. X right on front view, Z toward the viewer.
+ static double rootX(int i){
+  double a=view*PI/4;
+  double x=new double[]{-14,-8,-4,1,7,13,-19,-15,19,15,-23,-17,23,17,-20,-15,-10,-6,-2,2,6,10,15,20}[i];
+  double z=new double[]{12,20,23,24,20,12,9,13,9,13,3,6,3,6,-3,-7,-10,-12,-13,-13,-12,-10,-7,-3}[i];
+  return flip*(x*cos(a)-z*sin(a));
+ }
+ static void strand(int i,double x,double y,double ax,double ay,double bx,double by,double tx,double ty,double cx,double cy,double dx,double dy){
+  if(mode!=4&&mode!=(i<6?0:i<10?1:i<14?2:3))return;
+  x=rootX(i);
+  var path=new Path2D.Double();path.moveTo(x,y);path.curveTo(ax,ay,bx,by,tx,ty);path.curveTo(cx,cy,dx,dy,x,y);path.closePath();
+  if(mode==4&&!ink)locks.printf(Locale.ROOT,"%s,%s,#%s,%.1f,%.1f,%.1f,%.1f%n",names[view],id(i),colors[i],496+x*flip,y,496+tx*flip,ty);
+  Color c=color(i);
+  var keep=g.getClip();
+  g.setPaint(new GradientPaint(0,(float)y,tint(c,-.23),0,(float)(ty*.7+y*.3),c));g.fill(path);
+  g.clip(path);
+  var shadow=new Path2D.Double();shadow.moveTo(x,y);
+  shadow.curveTo(ax,ay,bx,by,tx,ty);shadow.curveTo(cx*.25+bx*.75,cy*.25+by*.75,dx*.27+ax*.73,dy*.27+ay*.73,x,y);
+  g.setColor(new Color(31,19,67,53));g.fill(shadow);
+  var glint=new Path2D.Double();glint.moveTo(x,y);
+  glint.curveTo(ax*.35+dx*.65,ay*.35+dy*.65,bx*.35+cx*.65,by*.35+cy*.65,tx,ty);
+  glint.curveTo(bx*.46+cx*.54,by*.46+cy*.54,ax*.52+dx*.48,ay*.52+dy*.48,x,y);
+  g.setColor(new Color(255,255,255,ink?18:45));g.fill(glint);
+  if(y<145){
+   var shine=new Path2D.Double();shine.moveTo(-126,119);shine.quadTo(0,170,126,115);shine.lineTo(125,125);shine.quadTo(35,163,3,155);shine.lineTo(-3,151);shine.quadTo(-57,160,-126,128);shine.closePath();
+   g.setColor(new Color(255,255,255,ink?22:60));g.fill(shine);
+  }
+  g.setClip(keep);line(1.45,new Color(36,31,68,230));g.draw(path);
+ }
+ static void fringe(){
+  strand(0,0,83,-64,68,-105,138,-78,222,-42,175,-25,129);
+  strand(5,0,82,62,q==4?76:65,108,146,78,218,56,158,30,131);
+  strand(1,-1,89,-46,77,-84,164,-64,232,-49,194,-17,177);
+  strand(4,0,89,52,80,80,170,56,197,49,155,14,153);
+  strand(2,-1,91,-32,103,-14,197,-56,222,-20,209,6,161);
+  strand(3,-3,79,34,86,40,212,-14,239,6,207,-26,119);
+ }
+ static void side(int s){
+  int i=s<0?6:8;
+  strand(i,0,84,s*94,84,s*86,194,s*72,273,s*54,211,s*73,157);
+  strand(i+1,s*4,94,s*72,112,s*59,226,s*47,262,s*87,235,s*87,102);
+ }
+ static void edge(Path2D.Double p,double[] a,double f,boolean rev){
+  int n=a.length/3;
+  for(int i=0;i<n;i++){
+   int j=(rev?n-1-i:i)*3;
+   double x=a[j]+f*a[j+2],y=a[j+1];
+   if(i==0){if(!rev)p.moveTo(x,y);else p.lineTo(x,y);continue;}
+   int d=rev?-3:3,k=j-d,r=i<2?k:k-d,t=i==n-1?j:j+d;
+   double x0=a[k]+f*a[k+2],y0=a[k+1];
+   p.curveTo(x0+(x-a[r]-f*a[r+2])*.15,y0+(y-a[r+1])*.15,x-(a[t]+f*a[t+2]-x0)*.15,y-(a[t+1]-y0)*.15,x,y);
+  }
+ }
+ static void ribbon(int i,int s,double... a){
+  if(mode!=4&&mode!=(i<6?0:i<10?1:i<14?2:3))return;
+  int j=a.length-3;
+  for(int k=0;k<a.length;k+=3)a[k]*=s;
+  a[0]=rootX(i);
+  if(mode==4&&!ink)locks.printf(Locale.ROOT,"%s,%s,#%s,%.1f,%.1f,%.1f,%.1f%n",names[view],id(i),colors[i],496+a[0]*flip,a[1],496+a[j]*flip,a[j+1]);
+  var p=new Path2D.Double();edge(p,a,-1,false);edge(p,a,1,true);p.closePath();var old=g.getClip();g.clip(p);
+  Color c=color(i);
+  g.setPaint(new GradientPaint(0,75,tint(c,-.18),0,450,c));g.fill(p.getBounds());
+  for(double[] z:new double[][]{{-.99,-.51,-.26},{.15,.32,.25},{.68,.98,-.13}}){
+   var band=new Path2D.Double();edge(band,a,z[0]*s,false);edge(band,a,z[1]*s,true);band.closePath();
+   g.setColor(z[2]>0?new Color(255,255,255,ink?11:57):new Color(25,14,68,(int)(-250*z[2])));g.fill(band);
+  }
+  g.setColor(new Color(255,255,255,45));g.setStroke(new BasicStroke(9));g.draw(new QuadCurve2D.Double(-135,112,0,178,135,111));
+  g.setClip(old);line(1.45,new Color(36,31,68,230));g.draw(p);
+ }
+ static void flowing(int s){
+  int i=s<0?10:12;
+  ribbon(i,s,0,84,0,46,105,18,71,160,15,70,217,7,71,270,7,66,346,11,78,458,12,71,518,7,51,547,0);
+  ribbon(i+1,s,0,86,0,36,111,11,62,165,10,67,225,6,65,298,6,60,369,7,67,452,7,60,495,3,45,519,0);
+ }
+ static void fall(int s,boolean rear){
+  int side=rear?-s:s;
+  for(int n=0;n<=4;n++){
+   int j=4-n;
+   int i=side<0?14+j:23-j;
+   double k=1-j*.22;
+   if(rear){
+    double ex=new int[]{104,75,45,22,2}[j],ey=new int[]{680,693,708,719,725}[j];
+    double b=new int[]{124,96,70,42,13}[j];
+    ribbon(i,s,0,78+4*k*k,3,32*k,82,11,52*k,95,13,71*k,126,14,87*k,190,14,95*k,283,14,96*k,406,16,b*.93,523,j==0?7:17,b,600,j==0?5:16,b*.94,647,j==0?4:17,new int[]{110,89,66,40,11}[j],ey-24,j==0?3:17,ex+(j==0?4:j==4?3:11),ey-8,j==0?1:9,ex,ey,0);
+   }else{
+    double a=1-j*.22;
+    double x=new int[]{104,75,45,22,2}[j];
+    double y=new int[]{680,693,708,719,725}[j];
+    ribbon(i,s,0,79+4*a*a,3,21*a,85,8,46*a,94,11,76*a,126,12,90*a,190,14,97*a,282,14,114*a,388,19,143*a,490,21,162*a,571,17,(j==0?156:141*a),623,13,x,y,0);
+   }
+  }
+ }
+ static void drawFront(BufferedImage plate){
+  fall(-1,false);fall(1,false);body(plate);
+  flowing(-1);flowing(1);side(-1);side(1);fringe();
+ }
+ static void body(BufferedImage plate){
+  var saved=g.getTransform();g.setTransform(new AffineTransform());g.drawImage(plate,0,0,null);g.setTransform(saved);
+ }
+ static void render(int v)throws Exception{
+  view=v;q=min(view,8-view);flip=view>4?-1:1;
+  var plate=ImageIO.read(new File(v==0?"../base-body-v1/front-v1/idle.png":"../base-body-v1/idle-v1/"+names[v]+".png"));
+  if(plate.getWidth()!=W||plate.getHeight()!=H)throw new Error();
+  for(int pass=0;pass<6;pass++){
+   mode=min(4,pass);ink=pass==5;
+   var img=new BufferedImage(W,H,BufferedImage.TYPE_INT_ARGB);
+   g=img.createGraphics();quality(g);g.translate(496,0);g.scale(flip,1);
+   if(q==0)drawFront(plate);else angled(plate);
+   g.dispose();
+   // Avoid rounding translucent edges during compositing outside the hair canvas.
+   for(int y=0;y<H;y++)for(int x=0;x<W;x++)if(y>=800||x<210||x>782||y<45)
+     img.setRGB(x,y,plate.getRGB(x,y));
+   var dir=Files.createDirectories(ink?Path.of("tone"):Path.of("art",names[v]));
+   ImageIO.write(img,"png",dir.resolve((ink?names[v]:modes[mode])+".png").toFile());
+  }
+ }
+ static int lr(int i){if(flip==1)return i;return i<6?5-i:i<10?(i<8?i+2:i-2):i<14?(i<12?i+2:i-2):37-i;}
+ static void bangs45(){
+  strand(lr(0),-23,83,-110,66,-134,207,-85,247,-105,179,-66,114);
+  strand(lr(1),-22,86,-89,69,-115,202,-75,231,-91,181,-56,133);
+  strand(lr(2),-25,86,-72,93,-63,193,flip>0?-99:-67,219,-50,197,-32,144);
+  strand(lr(5),-20,81,38,67,flip<0?60:71,170,40,240,flip<0?27:44,154,4,123);
+  strand(lr(4),-24,87,21,85,31,160,9,198,10,160,-19,143);
+  strand(lr(3),-24,85,flip>0?6:8,108,flip>0?-19:-9,206,flip>0?-76:-42,235,flip>0?-39:-22,193,flip>0?-58:-56,134);
+ }
+ static void bangs90(){
+  for(int j=0;j<6;j++){
+   int k=new int[]{0,1,2,5,4,3}[j];
+   double t=new int[]{-62,-61,-95,-49,-60,-101}[j];
+   double y=new int[]{192,201,213,200,186,220}[j];
+   if(k==5)strand(lr(k),-11,81,-68,82,-86,154,t,y,-53,164,-12,129);
+   else if(k==4)strand(lr(k),-11,81,-71,82,-87,154,t,y,-70,155,-28,126);
+   else if(k==1)strand(lr(k),-11,81,-75,83,-94,168,t,y,-67,170,-38,121);
+   else strand(lr(k),-11,81,-75-j*3,80,flip<0?-113:k==0?-109:-130,164,t,y,k==0&&flip>0?t+4:flip<0&&k==3?t+5:t-9,175,-52+j*5,120);
+  }
+ }
+ static void bangsRear(){
+  // The far locks follow the forehead behind the skull.
+  for(int k=0;k<6;k++){
+   double x=new int[]{43,9,-65,-89,-75,-85}[k];
+   double tipX=new int[]{43,9,flip>0?-42:-76,flip>0?-67:-99,-75,-85}[k];
+   double y=new int[]{219,198,235,219,231,247}[k];
+   strand(lr(k),0,83+k%3,x*.74-17,85,x-39+(flip<0&&k==3?10:0),164,tipX,y,x-14+(tipX-x)*.65,176,x*.45+5,113);
+  }
+ }
+ static void temples(int i,double root,double x,double y){
+  ribbon(lr(i),1,root,82,0,(root+x)*.5,104,16,x-4,151,14,x,193,11,x-3,236,6,x-17,y,0);
+  ribbon(lr(i+1),1,root-1,89,0,(root+x)*.5-6,116,10,x-16,173,11,x-15,217,9,x-18,y-31,5,x-31,y-16,0);
+ }
+ static void sideLong(int i,double root,double x,double dx,double tip){
+  double c=q==2||q==3?-1:1;
+  if(q==1&&i==12)c=-1;
+  boolean farSide=q==2&&i==10;
+  if(farSide)ribbon(lr(i),1,root,83,0,-8,104,16,-7,152,13,-4,213,8,-3,265,7,-7,310,6,-24,349,6,-36,382,7,-47,429,12,-51,492,10,-54,527,4,tip,548,0);
+  else ribbon(lr(i),1,root,83,0,(root+x)*.5,104,16,x-3,152,13,x,213,8,x+3,265,8,x+dx*.37,340,11,x+dx,429,12,x+dx+3*c,492,10,tip+3*c,527,4,tip,548,0);
+
+  double fineTip=q==2?(farSide?-35:-43):q==1&&i==10?-95:18;
+  double drift=q==2?(i==10?-23:-28):q==1?(i==10?4:-30):-30;
+  if(farSide){
+   ribbon(lr(i+1),1,root,87,0,(root+x)*.5-5,113,12,x-10,162,9,x-8,211,6,-8,275,5,-9,310,5,-22,349,6,-62,442,8,-64,492,5,fineTip-9+drift,531,0);
+   return;
+  }
+  ribbon(lr(i+1),1,root,87,0,(root+x)*.5-5,113,12,x-10,162,9,x-8,211,6,x-6,275,6,x-6+dx*.47-(q==2&&flip<0?6:0),349,8,x+dx-12+(q==1&&i==10?1:-28)*.24-(q==3?16:q==2?6:q==1&&i==10?2:0),442,8,x+dx-13+drift*.48-(q==3?10:q==1&&i==10?3:0),492,5,fineTip-9+drift,531,0);
+ }
+ static void curtain(int a){
+  for(int j=0;j<10;j++){
+   int k=a==2?new int[]{5,4,6,3,7,2,8,1,9,0}[j]:a==3?9-j:j;
+   double t=a==2?(9-j)/9.:k/9.;
+   double base=a==1?-76:a==2?-1:-31;
+   double x=base+t*(a==1?172:a==2?106:126);
+   double end=a==1?-98+265*t:a==2?51+63*t:-8+132*t;
+   double y=696-85*pow(abs(t-.45),2)-9*(j%2);
+   double w=a==2?11:a==3?12:16;
+   double r=a==3?12:a==2?-2:-4;
+   double tx=a==1?end-21*t:a==2?62+38*t:27+60*t;
+   if(a==1){
+    tx=new int[]{-26,-9,10,24,38,49,65,82,96,118}[k];
+    end=-78+227*t;
+    y=new int[]{653,668,683,693,700,702,691,684,672,655}[k];
+   }
+   double extra=a==2&&flip<0&&j==0?8:0;
+   double center=sin(PI*t);
+   double shoulder=(a==1?17:a==2?13:-17)*pow(1-t,4);
+   double offset=a==1?0:a==2?10:12;
+   double rise=a==1?36*center:0;
+   if(a==1)end+=22*center+(k==0?16:k==1?4:0);
+   if(a==2){offset-=11*t;end-=6*t;}
+   if(a==3){
+    double b=new int[]{-43,-28,-7,15,37,56,76,93,110,137}[k];
+    double fx=new int[]{-26,-9,10,24,38,49,65,82,96,118}[k];
+    double fy=new int[]{644,660,672,678,685,688,681,671,662,645}[k]+(flip<0?12:0);
+    if(k==0)b-=5;
+    double ww=k==0?10:k==9?6:14;
+    ribbon(lr(23-k),1,r,78+4*abs(2*t-1),3,rootX(lr(23-k))*.71+x*.27,85+5*t*t,10,r+(x-r)*.53+9*center,98,14,x*.86+21*center,125,18,x+26*center+shoulder*.20,191,16+shoulder*.20+(k==1?3:0),x+9+19*center+shoulder*.35,275,15+shoulder*.35+(k==1?6:0),x*.50+b*.50+22*center,400,ww+4+(k==1?2:0),b+16*center,538,ww+2,b+9*center+(k==0?4:0),595,k==0?7:ww,fx+(b+(k==0?5:0)-fx)*.72,fy-22,k==0||k==9?3:13,fx,fy,0);
+    continue;
+   }
+   ribbon(lr(14+k),1,r,78+4*abs(2*t-1),3,rootX(lr(14+k))*.65+x*.25,84+6*pow(x/100,2),10,r+(x-r)*.54+rise*.33,90+9*pow(abs(x-r)/110,2),12,x*.83+rise*.89,126,w+6+extra,x+rise*1.14+shoulder*.65,191,w+rise*.17+extra,x+6+rise*1.12+shoulder,275,w+rise*.13+extra*.75,x+(end-x)*.4+offset+rise*.68,397,w+5,end+offset,549,w+4,end+offset,609,w+1,tx+(end-tx)*.68,y-32,w*.69,tx,y,0);
+  }
+ }
+ static void crown(BufferedImage plate,int a){
+  // Recede behind the ear, then continue past the neck into the same locks.
+  if(a==2){body(plate);var saved=g.getClip();var cl=new Area(new Rectangle2D.Double(-150,40,340,800));
+    cl.subtract(new Area(new Ellipse2D.Double(3,212,36,57)));g.clip(cl);curtain(2);g.setClip(saved);
+  }else{
+   var saved=g.getClip();
+   var cut=new Path2D.Double();cut.moveTo(-170,54);cut.curveTo(-75,54,-11,80,1,107);cut.curveTo(11,145,28,165,40,215);cut.curveTo(58,201,85,216,75,242);cut.curveTo(69,260,51,266,44,266);cut.quadTo(40,311,54,341);cut.lineTo(184,366);cut.lineTo(260,1610);cut.lineTo(-290,1610);cut.closePath();
+   g.clip(cut);var tr=g.getTransform();{g.setTransform(new AffineTransform());g.drawImage(plate,0,0,null);g.setTransform(tr);}
+   g.setClip(saved);
+  }
+ }
+ static void angled(BufferedImage p){
+  if(q==4){
+   g.scale(-1,1);flip=-1;fringe();side(-1);side(1);flowing(-1);flowing(1);flip=1;g.scale(-1,1);body(p);fall(-1,true);fall(1,true);
+  }else if(q==1){
+   curtain(1);sideLong(10,-26,-80,-22,-95);temples(6,-23,-60,265);
+   if(mode==3||mode==4)crown(p,1);else body(p);sideLong(12,-22,46,-36,3);temples(8,-23,41,280);bangs45();
+  }else if(q==2){
+   sideLong(10,-12,-4,-11,-55);temples(6,-12,0,276);crown(p,2);
+   sideLong(12,-10,4,-62,-61);temples(8,-10,-1,277);bangs90();
+  }else{
+   sideLong(10,12,58,-33,3);temples(6,17,41,280);bangsRear();body(p);
+   ribbon(lr(12),1,0,83,0,-50,109,16,-74,156,14,-72,222,10,-68,278,10,-79,348,12,-106,415,12,-121,472,10,-122,520,6,-113,558,0);
+   ribbon(lr(13),1,0,87,0,-48,119,10,-82,168,8,-82,230,6,-81,290,7,-95,354,7,-125,433,8,-134,482,6,-135,521,4,-126,549,0);
+   temples(8,15,-64,267);curtain(3);
+  }
+ }
+ public static void main(String[]args)throws Exception{
+  Locale.setDefault(Locale.ROOT);
+  try(var f=new PrintWriter("locks.csv")){
+   locks=f;f.println("view,lock,color,rootX,rootY,tipX,tipY");
+   for(int i=0;i<Integer.parseInt(args[0]);i++)render(i);
+  }
+ }
+}
