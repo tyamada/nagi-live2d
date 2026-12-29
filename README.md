@@ -14,7 +14,7 @@ ZIPを展開し、各版のREADMEに従ってください。開発途中の比�
 
 ## 制作中の素体と髪
 
-[開発計画と移行記録](DEVELOPMENT.md) · [素体メッシュ v17](development/base-body-v1/mesh-v17/README.md) · [髪の待機原画 v60](development/hair-model-v60/README.md) · [3D毛束骨格 v1](development/hair-skeleton-v1/README.md) · [3D毛束骨格 v2](development/hair-skeleton-v2/README.md) · [3D毛束骨格 v3](development/hair-skeleton-v3/README.md) · [3D毛束骨格 v4](development/hair-skeleton-v4/README.md) · [3D毛束骨格 v5](development/hair-skeleton-v5/README.md) · [3D毛束骨格 v6](development/hair-skeleton-v6/README.md)
+[開発計画と移行記録](DEVELOPMENT.md) · [素体メッシュ v17](development/base-body-v1/mesh-v17/README.md) · [髪の待機原画 v60](development/hair-model-v60/README.md) · [3D毛束骨格 v1](development/hair-skeleton-v1/README.md) · [3D毛束骨格 v2](development/hair-skeleton-v2/README.md) · [3D毛束骨格 v3](development/hair-skeleton-v3/README.md) · [3D毛束骨格 v4](development/hair-skeleton-v4/README.md) · [3D毛束骨格 v5](development/hair-skeleton-v5/README.md) · [3D毛束骨格 v6](development/hair-skeleton-v6/README.md) · [3D毛束骨格 v7](development/hair-skeleton-v7/README.md)
 
 素体と髪は別々に検査しています。髪の3D骨格と統合モデルは未制作です。
 
