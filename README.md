@@ -12,6 +12,12 @@
 
 ZIPを展開し、各版のREADMEに従ってください。開発途中の比較資料を含みます。今回の移行ではVTube Studioでの再生確認を省略しました。
 
+## 制作中の素体と髪
+
+[開発計画と移行記録](DEVELOPMENT.md) · [素体メッシュ v17](development/base-body-v1/mesh-v17/README.md) · [髪の待機原画 v36](development/hair-model-v36/README.md)
+
+素体と髪は別々に検査しています。髪の3D骨格と統合モデルは未制作です。
+
 ## 出典・利用条件
 
 © 2026 こまいろ日和（Komairo Hiyori）／校内くらし試作部。独自制作部分の利用条件は [CC BY 4.0](LICENSE.md) です。音声は **VOICEVOX:波音リツ**。 [第三者素材とクレジット](NOTICE.md) を確認してください。

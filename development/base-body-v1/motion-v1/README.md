@@ -4,7 +4,7 @@
 
 ## 待機姿
 
-[全身原画v3](../../nagi-fullbody-new-art-v3/art/idle.png)と[髪なし正面v14](../../fullbody-rebuild-v1/artwork/N0278/hair-8views-v14/bare/front.png)を参照し、ImageGenで正面を作成。正面から残る7方向を個別に作画した。背景透過992×1586pxで保存。本人右は青い袖と青緑・ミントの脚、本人左は朱色の袖と紫・薄紫の脚。各方向の名前は顔と体の向く画面側で表す。
+[全身原画v3](../../nagi-fullbody-new-art-v3/art/idle.png)と[髪なし正面v14](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/artwork/N0278/hair-8views-v14/bare/front.png)を参照し、ImageGenで正面を作成。正面から残る7方向を個別に作画した。背景透過992×1586pxで保存。本人右は青い袖と青緑・ミントの脚、本人左は朱色の袖と紫・薄紫の脚。各方向の名前は顔と体の向く画面側で表す。
 
 [正面](../front-v1/idle.png) ／ [右前45度](../idle-v1/right45.png) ／ [右側面](../idle-v1/right90.png) ／ [右後ろ45度](../idle-v1/right135.png) ／ [背面](../idle-v1/back.png) ／ [左後ろ45度](../idle-v1/left135.png) ／ [左側面](../idle-v1/left90.png) ／ [左前45度](../idle-v1/left45.png)
 
@@ -12,16 +12,16 @@
 
 ## 主要動作点の選び方
 
-[共通骨格v6](../../fullbody-rebuild-v1/skeleton/common-v6/README.md)に基づく各動作の関節位置から、移動の極値・切り返し・途中の形が分かる時刻を選んだ。モーション内のコマ番号を30で割った秒数。各動作の始終の待機は共通の8枚を参照する。全コマの動画化や原画の指定時刻すべての描き直しは含めていない。
+[共通骨格v6](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/common-v6/README.md)に基づく各動作の関節位置から、移動の極値・切り返し・途中の形が分かる時刻を選んだ。モーション内のコマ番号を30で割った秒数。各動作の始終の待機は共通の8枚を参照する。全コマの動画化や原画の指定時刻すべての描き直しは含めていない。
 
 |動作と使用した3D座標|選定コマ|重点|枚数|
 |---|---|---|---:|
-|[あいさつ](../../fullbody-rebuild-v1/skeleton/wave-v5/motion.json)|13・26・36・41・47・53・63・69|右手の振り上げ、最高点、横への振り出し、戻り|64|
-|[説明](../../fullbody-rebuild-v1/skeleton/explain-v2/motion.json)|17・25・32・36・37・45・56・64|差し出し、手の向きの切り返し、下ろし|64|
-|[お礼](../../fullbody-rebuild-v1/skeleton/bow-v6/motion.json)|16・28・40・56・64|両手を寄せる、前傾、最深点、復帰|40|
-|[左右の重心移動](../../fullbody-rebuild-v1/skeleton/shift-v5/motion.json)|15・28・50・68・85|骨盤の左右の極値と中央通過、その前後|40|
-|[顔の左右往復](../../fullbody-rebuild-v1/skeleton/turn-v3/motion.json)|12・23・24・36・48・60・72・84|左右の最大角度、正面通過、0.767秒の照合|64|
-|[口の開閉](../../fullbody-rebuild-v1/skeleton/mouth-v6/motion.json)|9・13・20・28・36・45・48・53|開き始め、まばたき、最大開口、閉じ際|64|
+|[あいさつ](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/wave-v5/motion.json)|13・26・36・41・47・53・63・69|右手の振り上げ、最高点、横への振り出し、戻り|64|
+|[説明](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/explain-v2/motion.json)|17・25・32・36・37・45・56・64|差し出し、手の向きの切り返し、下ろし|64|
+|[お礼](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/bow-v6/motion.json)|16・28・40・56・64|両手を寄せる、前傾、最深点、復帰|40|
+|[左右の重心移動](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/shift-v5/motion.json)|15・28・50・68・85|骨盤の左右の極値と中央通過、その前後|40|
+|[顔の左右往復](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/turn-v3/motion.json)|12・23・24・36・48・60・72・84|左右の最大角度、正面通過、0.767秒の照合|64|
+|[口の開閉](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/mouth-v6/motion.json)|9・13・20・28・36・45・48・53|開き始め、まばたき、最大開口、閉じ際|64|
 
 ## 動作原画の用途と検査
 

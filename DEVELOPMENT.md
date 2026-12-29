@@ -1,0 +1,24 @@
+# 凪素体・ヘアーモデル 開発計画 v1
+
+## 制作の基準
+
+身長169 cm。[素体の新規制作方針](development/base-body-v1/README.md)に従い、[骨格v5](development/base-body-v1/skeleton-v5/README.md)、[動作原画v5](development/base-body-v1/motion-v5/README.md)、[リグv1](development/base-body-v1/rig-v1/README.md)、[分割原画](development/base-body-v1/parts-v1/README.md)、[メッシュv17](development/base-body-v1/mesh-v17/README.md)を固定する。[通常表示](development/base-body-v1/mesh-v17/preview.mp4)と[検査表示](development/base-body-v1/mesh-v17/inspection.mp4)は既存の独自描画。
+
+[髪の制作方針](development/hair-model-v1/plan-v1.md)と[立ち絵の出典](development/hair-model-v1/README.md)を参照する。[v36 全40枚](development/hair-model-v36/audit-v36/all.png)は8方向ごとに前髪6束、短い横髪4束、長い横髪4束、後ろ髪10束の各群と合成を収録。色は束の識別用。
+
+## 次の制作順序
+
+1. [8方向の推定結果](development/hair-model-v36/audit-v36/rotation.csv)から、先端の回転推定との差が大きい短い横髪S2・S4（各10.8 px）、前髪F1・F6（各10.2 px）の順に、根元・中間9断面・毛先を再投影する。遮蔽による見かけの変化と束そのものの変形を分ける。隠れた部分の奥行きは推定値として扱う。
+2. 右側面の長い横髪は毛先から22 px上に残る外端差6 pxを確認する。左右の後ろ髪の下端は最大段差2 pxを基準にし、自然な束間の隙間と塗り抜けを区別する。
+3. v36の原画から24束の3D骨格を新作し、8方向の投影で根元・長さ・幅・重なりを検証する。確認後に専用のリグ、パーツ、補完層、メッシュを新作する。
+4. 素体との統合は別版で行う。待機姿と全6モーションの511コマ、動作内の505区間を比較し、額・耳・首・肩の境界と前後のつながりを確認する。
+
+## 移行時の確認
+
+旧制作ブランチの 1943645d から素体4,337件と髪3,571件を移し、既存公開版から参照用の原画・時刻表・動画など84件を追加した。移行時のコミット a95bd2d669 は7,992件のGitオブジェクトが元と一致。旧READMEは公開済みの過去版のため置き換えていない。移行後、旧計画・動作原画v1・旧検査の参照は旧公開版への固定リンクに変更した。旧骨格に依存する試作コードは履歴専用。
+
+- v17の保存済み検査表から511コマ・505区間を再集計し、隙間・補完範囲の比較表が一致。v16と待機画像が一致し、掌の切替の不透明度差は0。動作原画v5の参照96件の存在を確認。
+- v1〜v36の待機原画1,440枚の存在を確認。v36の保存済み断面データから比較表を再生成し、24束×8方向で内部の塗りが抜けた行は0。立ち絵との形状差は残る。
+- 動画33件はメディア情報を読み取り確認。今回の移行では全画像の目視、モデルの再出力、Cubism Editor / ViewerおよびVTube Studioでの再生は行っていない。
+
+© 2026 こまいろ日和（Komairo Hiyori）／校内くらし試作部。[利用条件](LICENSE.md)・[音声等の表記](NOTICE.md)。

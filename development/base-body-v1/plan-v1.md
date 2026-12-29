@@ -9,8 +9,8 @@
 ## 1　基準を合わせる
 
 - [全身原画v3の待機姿 N0278](../nagi-fullbody-new-art-v3/art/idle.png)の表情・視線・頭身・肩幅・両腕の開き・手指の向き・足幅を使う。正面の平行投影で頭から足先までを収め、腕を水平に広げない。
-- [髪なし正面 v14](../fullbody-rebuild-v1/artwork/N0278/hair-8views-v14/bare/front.png)を頭皮・耳・顔・首の基準にする。眉とまつ毛を残し、髪と衣装の残像、肘の外側や脇に残る細片を取り込まない。頭皮を髪ありの頭頂まで引き伸ばさない。
-- [身長169cmの共通3D骨格v6の正面投影](../fullbody-rebuild-v1/skeleton/common-v6/projection.csv)を下絵の目印にする。基準640×1024px、左上原点、右が+x、下が+y。清書は4倍の2560×4096pxを想定。全レイヤーで原点と余白を統一する。
+- [髪なし正面 v14](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/artwork/N0278/hair-8views-v14/bare/front.png)を頭皮・耳・顔・首の基準にする。眉とまつ毛を残し、髪と衣装の残像、肘の外側や脇に残る細片を取り込まない。頭皮を髪ありの頭頂まで引き伸ばさない。
+- [身長169cmの共通3D骨格v6の正面投影](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/common-v6/projection.csv)を下絵の目印にする。基準640×1024px、左上原点、右が+x、下が+y。清書は4倍の2560×4096pxを想定。全レイヤーで原点と余白を統一する。
 - 目の高さ149、顎先203、腰390、接地981を基準にする。元の接地点は靴底で、頭頂は髪込み。裸足の足首や足指、制服に隠れた体の幅は推定となる。足裏を床に合わせ、靴の外形を足の輪郭にせず、必要な差を記録して判断する。
 
 ## 2　衣装と部位の色分け
@@ -32,7 +32,7 @@
 
 ## 3　関節と接続部を識別する
 
-[親子関係](../fullbody-rebuild-v1/skeleton/common-v6/lengths.csv)に沿い、透明ガイドを原画と同じ大きさで重ねる。関節中心、接続範囲、関節間の軸を個別に表示できるようにする。
+[親子関係](https://github.com/tyamada/manga-prompt-kit/blob/113e50cfac9921575b2caa190121fb169c07a99a/live2d/nagi/development/fullbody-rebuild-v1/skeleton/common-v6/lengths.csv)に沿い、透明ガイドを原画と同じ大きさで重ねる。関節中心、接続範囲、関節間の軸を個別に表示できるようにする。
 
 | 記号 | 意味と使い方 |
 |---|---|
