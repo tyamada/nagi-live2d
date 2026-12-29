@@ -6,6 +6,10 @@
 
 [髪の制作方針](development/hair-model-v1/plan-v1.md)と[立ち絵の出典](development/hair-model-v1/README.md)を参照する。[v36 全40枚](development/hair-model-v36/audit-v36/all.png)は8方向ごとに前髪6束、短い横髪4束、長い横髪4束、後ろ髪10束の各群と合成を収録。色は束の識別用。
 
+## v43の検査結果
+
+[待機原画v43](development/hair-model-v43/README.md)で右前の前髪F4とF5の境界、斜めの短い横髪、側面の長い横髪を調整。F6の最大幅を保ち、F5の見える範囲を広げた。
+
 ## v42の検査結果
 
 [待機原画v42](development/hair-model-v42/README.md)で右前の前髪F6とF5の境界、斜めの短い横髪、側面の長い横髪を調整。F6の最大幅が41 pxに戻り、F5の隠れる割合は増加した。
