@@ -39,7 +39,7 @@ class Layers {
       }
      }
      var order=new ArrayList<>(row.keySet());
-     
+
      if(j==2)order.sort(Comparator.comparingDouble(id->row.get(id)[5]));
      for(var id:order){
       var r=row.get(id);int x=a-339+(int)Math.round(r[3]-r[6]/2),b=y0+y-69;

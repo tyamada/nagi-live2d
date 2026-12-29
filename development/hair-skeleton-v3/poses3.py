@@ -51,4 +51,4 @@ for i,v in enumerate(vs):
   poses[v][k]=q.tolist()
   checks.append([v,k,gap,np.max(np.linalg.norm(q-p,axis=1)),np.max(np.degrees(np.arccos(np.clip(np.sum(ds*np.diff(p,axis=0),axis=1)/np.array(c['lengths'])**2,-1,1))))])
 write('fixed','view lock maxLengthError maxMove maxRotationDeg',checks)
-json.dump(poses,open('poses.json','w'),indent=1)
+json.dump(poses,open('poses.json','w',newline='\n'),indent=1)
