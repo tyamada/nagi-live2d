@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服モデル v43
+
+[待機原画と制作計画](development/uniform-model-v43/README.md)。右前45度のカフスと手首の位置を調整し、全32枚と160点を照合。
+
 ## 制服モデル v42
 
 [待機原画と制作計画](development/uniform-model-v42/README.md)。右前45度の画面左の袖口を調整し、全32枚と160点を照合。
