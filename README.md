@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 お礼のImageGen参照原画 v9・接地調整と81コマ・80区間の検査](development/hair-bow-imagegen-v9/README.md)
+
 [ヘアー動作原画 お礼のImageGen参照原画 v8・前傾と接地、横髪の接触検査](development/hair-bow-imagegen-v8/README.md)
 
 [ヘアー動作原画 お礼のImageGen参照原画 v7・前傾と接地、毛束の重ね合わせ](development/hair-bow-imagegen-v7/README.md)
