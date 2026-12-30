@@ -158,6 +158,8 @@
 
 [制服動作原画 v16・6動作96時刻×8方向](development/uniform-motion-v16/README.md)
 
+[制服リグ v1・編集用モデルと6動作の検査](development/uniform-rig-v1/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |

@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瀬尾凪｜制服リグ v1</title>
+<style>
+body{background:#f0f4f7;color:#1c3046;font:15px system-ui;margin:2vh auto;max-width:760px;padding:0 12px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:8px auto 8px 0}button,select{font:inherit;background:white;border:1px solid #bbcfdb;border-radius:8px;padding:6px 11px;color:inherit;cursor:pointer}#play{background:#185574;color:white}section{margin:12px 0;border-radius:15px;background:white;text-align:center;position:relative}canvas{display:block;margin:auto;width:min(100%,45vh)}output{position:absolute;left:12px;top:12px;font:14px monospace;text-align:left}input{accent-color:#186088}#time{width:100%;margin:12px 0}small{display:block;margin-top:10px;color:#465972}span{font-weight:600}
+</style>
+<header><h1>瀬尾凪　制服リグ v1</h1><select id="motion" aria-label="動作"><option value="wave">あいさつ</option><option value="explain">説明</option><option value="bow">お礼</option><option value="shift">左右の重心移動</option><option value="turn">顔の左右往復</option><option value="mouth">口の開閉</option></select></header>
+<section><canvas width="1184" height="1586"></canvas><output></output></section>
+<nav><button id="play">再生</button><button id="prev">前の原画</button><button id="next">次の原画</button><label><input type="checkbox" id="art" checked>原画</label><label><input type="checkbox" id="bones" checked>リグ</label></nav>
+<input type="range" id="time" min="0" value="0" aria-label="コマ">
+<footer></footer><small>30 fps ・ Cubism再読込後の制御点を表示。原画は主要96時刻で重ねられます。再生中はリグのみを表示します。左右キーで1コマずつ移動できます。</small>
+<script src="points.js"></script><script>
+const el=s=>document.querySelector(s),ctx=el('canvas').getContext('2d'),time=el('#time'),motion=el('#motion'),play=el('#play')
+const colors={root:'#33435b',support:'#33435b',shirt:'#067c85',cloth:'#c13250',skirt:'#794db9',socks:'#925500',shoes:'#125ff1',face:'#c33279'}
+Object.entries({support:'支持骨',shirt:'シャツ・リボン',cloth:'右袖の布',skirt:'スカート',socks:'ソックス',shoes:'靴',face:'顔の補助点'}).forEach(([k,t])=>{let a=document.createElement('span');a.style.color=colors[k];a.textContent=t;el('footer').append(a)})
+let ids,keys,running=false,epoch,serial=0,request
+function draw(){
+ const n=++serial,i=+time.value,id=ids[i],pts=rig.frames[id],show=keys.includes(i)&&el('#art').checked&&!running
+ el('output').innerText='F'+i+' / '+time.max+'\n'+(i/30).toFixed(3)+' s\n'+(show?'原画':keys.includes(i)?'主要点':'')
+ ctx.clearRect(0,0,1184,1586)
+ function paint(){
+ if(!el('#bones').checked&&!running)return
+ rig.nodes.forEach(([p,g,k],j)=>{
+ const [x,y,h]=pts[j];ctx.strokeStyle=ctx.fillStyle=colors[g];ctx.lineWidth=g==='cloth'?6:3
+ ctx.beginPath()
+ if(g==='face'){ctx.ellipse(x,y,k.startsWith('Eye')?23:k==='Lips'?16:5,k==='Lips'||k.startsWith('Eye')?h:5,0,0,7)}
+ else if(p>=0){ctx.moveTo(pts[p][0],pts[p][1]);ctx.lineTo(x,y)}
+ ctx.stroke();ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill()
+ })
+ }
+ if(!show)return paint()
+ const img=new Image()
+ img.onload=()=>{if(serial===n){ctx.globalAlpha=.65;ctx.drawImage(img,0,0);ctx.globalAlpha=1;paint()}}
+ img.onerror=()=>{if(serial===n){el('output').innerText+=' 読込失敗';paint()}}
+ img.src='../uniform-motion-v16/art/'+id+'-front.png'
+}
+function stop(){cancelAnimationFrame(request);running=false;play.textContent='再生'}
+function go(i){stop();time.value=i;draw()}
+function change(){ids=Object.keys(rig.frames).filter(x=>x.startsWith(motion.value+'-'));keys=ids.map((id,i)=>rig.keys.includes(id)?i:-1).filter(i=>i>=0);time.max=ids.length-1;go(keys[0])}
+function tick(){let i=Math.floor((performance.now()-epoch)*.03);if(i>=ids.length)return go(ids.length-1);time.value=i;draw();request=requestAnimationFrame(tick)}
+play.onclick=()=>{if(running)return go(time.value);running=true;play.textContent='停止';epoch=performance.now()-(+time.value===+time.max?0:+time.value)*1000/30;tick()}
+motion.onchange=change;time.oninput=()=>go(time.value);el('#prev').onclick=()=>go(keys.filter(i=>i<+time.value).pop()??keys.at(-1));el('#next').onclick=()=>go(keys.find(i=>i>+time.value)??keys[0])
+el('#art').onchange=el('#bones').onchange=draw
+document.onkeydown=e=>{if(e.target!==motion&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(+time.value+(e.key==='ArrowLeft'?-1:1))}}
+change()
+</script></html>
