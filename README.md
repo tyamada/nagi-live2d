@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 v9・お礼のB3とB4の境界、側面の重なりと毛先](development/hair-motion-v9/README.md)
+
 [ヘアー動作原画 v8・お礼のB4根元、側面の奥行きと戻りの毛先](development/hair-motion-v8/README.md)
 
 [ヘアー動作原画 v7・お礼のB7根元、毛先の速度と可視部分の重なり](development/hair-motion-v7/README.md)
