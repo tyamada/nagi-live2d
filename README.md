@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 v2・前髪と後ろ髪の投影、耳・肩との距離](development/hair-motion-v2/README.md)
+
 [ヘアー動作原画 v1・全6動作96時刻の8方向比較](development/hair-motion-v1/README.md)
 
 [制服メッシュ v6・袖の補完と素体・髪・制服の合成動画](development/uniform-mesh-v6/README.md)
