@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服の3D骨格 v2
+
+[149点・148本と8方向の検査](development/uniform-skeleton-v2/README.md)。待機姿勢の検討用。共通姿勢は接続円内146点、方向別補正後は160点。
+
 ## 制服の3D骨格 v1
 
 [149点・148本と8方向の検査](development/uniform-skeleton-v1/README.md)。待機姿勢の検討用。接続円外16点、素体外3点。
