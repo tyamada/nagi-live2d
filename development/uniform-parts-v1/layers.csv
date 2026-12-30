@@ -1,0 +1,65 @@
+bottomIndex,name,left,top,width,height,pixels,rigGuides
+0,socks_RCalf,380,1158,88,125,10072,GridU_Rcalf
+1,socks_RHose,396,1274,70,175,9978,GridU_Rhose
+2,socks_RWelt,379,1158,88,31,2018,GridU_Rwelt
+3,socks_RFoot,397,1416,79,122,7687,GridU_RsockBall
+4,socks_RSockToe,399,1486,75,49,3129,GridU_RsockToe
+5,socks_LCalf,524,1158,88,125,10072,GridU_Lcalf
+6,socks_LHose,526,1274,70,175,9978,GridU_Lhose
+7,socks_LWelt,525,1158,88,31,2018,GridU_Lwelt
+8,socks_LFoot,516,1416,79,122,7687,GridU_LsockBall
+9,socks_LSockToe,518,1486,75,49,3129,GridU_LsockToe
+10,shoes_RUpper,397,1416,79,122,7607,GridU_Rinstep GridU_Rheel
+11,shoes_RSole,399,1499,75,40,2253,GridU_Rsole GridU_RheelBase
+12,shoes_RVamp,399,1471,75,50,3228,GridU_Rvamp GridU_RshoeToe
+13,shoes_RStrap,402,1446,69,26,1347,GridU_Rstrap
+14,shoes_LUpper,516,1416,79,122,7606,GridU_Linstep GridU_Lheel
+15,shoes_LSole,518,1499,75,40,2253,GridU_Lsole GridU_LheelBase
+16,shoes_LVamp,518,1471,75,50,3228,GridU_Lvamp GridU_LshoeToe
+17,shoes_LStrap,521,1446,69,26,1347,GridU_Lstrap
+18,shirt_RShoulder,345,364,78,131,8734,GridU_Rsleeve
+19,shirt_RUpperArm,336,486,84,112,7512,GridU_Rsleeve GridU_ClothRbend
+20,shirt_RElbow,326,589,71,48,2983,GridU_ClothRbend
+21,shirt_RForearm,301,628,88,119,6534,GridU_ClothRforearm
+22,shirt_RWrist,291,738,54,43,1869,GridU_ClothRcuff
+23,shirt_RCuff,290,771,43,44,1706,GridU_ClothRedge
+24,shirt_RSnap,320,789,10,10,77,GridU_ClothRedge
+25,shirt_LShoulder,570,364,80,131,9047,GridU_Lsleeve
+26,shirt_LUpperArm,572,486,84,112,7721,GridU_Lsleeve GridU_Lbend
+27,shirt_LElbow,595,589,71,48,2983,GridU_Lbend
+28,shirt_LForearm,603,628,88,119,6534,GridU_Lforearm
+29,shirt_LWrist,647,738,54,43,1875,GridU_Lcuff
+30,shirt_LCuff,661,771,41,44,1675,GridU_Ledge
+31,shirt_LSnap,690,788,10,11,84,GridU_Ledge
+32,shirt_RYoke,361,339,135,84,9343,GridU_Ryoke
+33,shirt_LYoke,496,339,135,84,9345,GridU_Lyoke
+34,shirt_RChest,360,414,136,139,17765,GridU_chest GridU_Ryoke
+35,shirt_LChest,496,414,136,139,17765,GridU_chest GridU_Lyoke
+36,shirt_RWaist,387,544,109,71,6941,GridU_seam7 GridU_seam6
+37,shirt_LWaist,496,544,109,71,6941,GridU_seam1 GridU_seam2
+38,shirt_RHiddenHem,389,606,107,142,13148,GridU_hidden7 GridU_hidden6 GridU_hidden0
+39,shirt_LHiddenHem,496,606,107,142,13163,GridU_hidden1 GridU_hidden2 GridU_hidden0
+40,shirt_Placket,488,372,19,243,4599,GridU_placket GridU_tuck
+41,shirt_HiddenPlacket,488,606,19,139,2641,GridU_shirtHem
+42,shirt_Button135,493,441,10,10,78,GridU_placket
+43,shirt_Button151,493,494,10,10,78,GridU_tuck
+44,shirt_Button167,493,547,10,10,78,GridU_tuck
+45,shirt_Button183,493,600,10,10,78,GridU_shirtHem
+46,shirt_Button199,493,652,10,11,84,GridU_shirtHem
+47,shirt_Button215,493,705,10,11,84,GridU_shirtHem
+48,shirt_RCollar,442,326,56,79,2409,GridU_Rlapel
+49,shirt_RTail,445,388,56,86,2123,GridU_Rtail GridU_Rfold
+50,shirt_RLoop,438,382,60,49,2113,GridU_Rloop
+51,shirt_LCollar,495,326,55,79,2368,GridU_Llapel
+52,shirt_LTail,491,388,56,86,2147,GridU_Ltail GridU_Lfold
+53,shirt_LLoop,495,382,59,49,2076,GridU_Lloop
+54,shirt_Knot,485,385,22,26,572,GridU_knot
+55,skirt_Pleat0,339,616,81,270,7648,GridU_pleat12Hip GridU_pleat12Hem GridU_pleat13Hem
+56,skirt_Pleat1,369,616,74,278,9695,GridU_pleat13Hip GridU_pleat13Hem GridU_pleat14Hem
+57,skirt_Pleat2,407,616,63,283,10984,GridU_pleat14Hip GridU_pleat14Hem GridU_pleat15Hem
+58,skirt_Pleat3,449,616,49,284,11914,GridU_pleat15Hip GridU_pleat15Hem GridU_pleat00Hem
+59,skirt_Pleat4,495,616,48,284,11580,GridU_pleat00Hip GridU_pleat00Hem GridU_pleat01Hem
+60,skirt_Pleat5,522,616,63,283,10986,GridU_pleat01Hip GridU_pleat01Hem GridU_pleat02Hem
+61,skirt_Pleat6,549,616,74,278,9869,GridU_pleat02Hip GridU_pleat02Hem GridU_pleat03Hem
+62,skirt_Pleat7,572,616,81,271,8275,GridU_pleat03Hip GridU_pleat03Hem GridU_pleat04Hem
+63,skirt_Band,395,600,202,38,6502,GridU_pleat00Band GridU_pleat14Band GridU_pleat02Band
