@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凪｜素体原画 v1 の照合</title><style>body{margin:3%;background:#f2f5f7;color:#152f43;font:16px/1.65 system-ui}h1{font-size:23px}button,select,a,label{font:inherit;padding:6px 10px;border:1px solid #bdcdd6;background:white;color:inherit;border-radius:5px;text-decoration:none}nav{display:flex;gap:6px;flex-wrap:wrap}section{display:grid;grid-template-columns:repeat(9,minmax(126px,1fr));overflow:auto;gap:4px}article{background:white;text-align:center;padding:6px}article a{padding:0;border:0}img{width:100%;height:39vh;object-fit:contain;display:block}article:first-child{border-top:4px solid #16817d}small{color:#9b4311}#strip{grid-template-columns:repeat(5,minmax(126px,1fr))}#strip img{height:25vh}</style>
+<h1>瀬尾 凪　素体原画 v1 ／ 主要動作点の照合</h1>
+<nav><button id="p">前へ</button><select id="s"></select><button id="n">次へ</button><label><input type="checkbox" id="first">時刻別初稿</label><a href="views.csv">部位別記録</a><a href="steps.csv">前後差</a><a href="hands.csv">右手</a></nav>
+<p id="note"></p><section id="grid"></section>
+<p>前後の主要動作点　<select id="v"></select>　数値は前の動作点からの頭部・上体・下半身の色分類変化率（%）。画像を押すと原寸表示。</p><section id="strip"></section>
+<script>
+const a=DATASET,d=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],e=k=>document.getElementById(k),s=e('s'),v=e('v');
+a.forEach(([r,b,c,h,m],i)=>s.add(new Option(m+' F'+r.pose.slice(-3),i)));d.forEach((n,i)=>v.add(new Option(n,i)));
+function card(i,j,l){let [r,b,c,h]=a[i],q=b[j],f=e('first').checked,u=q?'../imagegen-keys-v1/'+(f&&q.initial||q.file):'../../trio-key-art-v6/anchors/'+r.pose+'.png',t=q?(f&&q.initial?q.initialCheck:q.check)+(f||!q.sharedWith?'':' 共用 '+q.sharedWith):r.refScope=='crop'?'上半身':'全身';
+return '<article>'+l+'<a href="'+u+'"><img src="'+u+'"></a>'+(!q||!h.length?'':['head','arm','leg'].map(x=>Math.round(h[j][(f?'initial':'selected')+x])).join(' / '))+'<br><small>'+t+'</small></article>'}
+function show(i){i=Math.min(95,Math.max(0,i));s.value=i;let [r,b,c,h,m]=a[i];location.hash=r.pose;e('note').textContent=(r.offset?'参照は'+r.offset+'コマ差。':'同時刻参照。')+r.note+(c&&!e('first').checked?'　選定版正面の右手中心差 約'+Math.round(c.distance)+'px（身長320px換算）':'')+(e('first').checked?'　所見は選定版のもの。':'');e('grid').innerHTML=card(i,-1,'参照 F'+r.refFrame)+d.map((x,j)=>card(i,j,x)).join('');e('strip').innerHTML=[i-2,i-1,i,i+1,i+2].filter(k=>a[k]&&a[k][4]==m).map(k=>card(k,+v.value,(k==i?'● ':'')+a[k][0].pose)).join('')}
+e('p').onclick=()=>show(+s.value-1);e('n').onclick=()=>show(+s.value+1);e('first').onchange=v.onchange=s.onchange=()=>show(+s.value);show(a.findIndex(x=>x[0].pose==location.hash.slice(1)))
+</script></html>
