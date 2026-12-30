@@ -1,0 +1,16 @@
+front 31 missingUpper=488 skin=0 sameColorOpaque=94
+front 32 missingUpper=488 skin=0 sameColorOpaque=94
+left45 31 missingUpper=0 skin=0 sameColorOpaque=2
+left45 32 missingUpper=0 skin=0 sameColorOpaque=2
+left90 31 missingUpper=0 skin=0 sameColorOpaque=0
+left90 32 missingUpper=0 skin=0 sameColorOpaque=0
+left135 31 missingUpper=0 skin=0 sameColorOpaque=0
+left135 32 missingUpper=0 skin=0 sameColorOpaque=0
+back 31 missingUpper=924 skin=0 sameColorOpaque=1
+back 32 missingUpper=924 skin=0 sameColorOpaque=1
+right135 31 missingUpper=0 skin=0 sameColorOpaque=0
+right135 32 missingUpper=0 skin=0 sameColorOpaque=0
+right90 31 missingUpper=0 skin=0 sameColorOpaque=3
+right90 32 missingUpper=0 skin=0 sameColorOpaque=3
+right45 31 missingUpper=0 skin=0 sameColorOpaque=201
+right45 32 missingUpper=0 skin=0 sameColorOpaque=201
