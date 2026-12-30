@@ -1,0 +1,246 @@
+import java.awt.*;
+import java.awt.geom.*;
+import java.awt.image.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.List;
+import javax.imageio.ImageIO;
+import static java.lang.Math.*;
+import static java.nio.file.Files.*;
+
+class UniformBones {
+ static Path src=Path.of("../uniform-model-v45");
+ static String[] views={"front","left45","left90","left135","back","right135","right90","right45"}, items={"shirt","skirt","socks","shoes"};
+ static String[] marks="head neck chest waist Rshoulder Relbow Rwrist Rhand Rhip Rknee Rankle Rtoe Lshoulder Lelbow Lwrist Lhand Lhip Lknee Lankle Ltoe".split(" ");
+ static double[] cx=new double[8];
+ static int view;
+ static double c(){return cos(view*PI/4);}
+ static double s(){return sin(view*PI/4);}
+ record V(double x,double y,double z){
+  double u(){return cx[view]+x*c()-z*s();}
+  double depth(){return x*s()+z*c();}
+  V plus(double a,double b,double d){return new V(x+a,y+b,z+d);}
+  V at(V q,double t){return plus((q.x-x)*t,(q.y-y)*t,(q.z-z)*t);}
+  double dist(V q){return hypot(hypot(q.x-x,q.y-y),q.z-z);}
+ }
+ record Link(String from,String to,int group,double width,double thick){}
+ static Map<String,V> p=new LinkedHashMap<>();
+ static List<Link> bones=new ArrayList<>();
+ static V v(String name){return p.get(name);}
+ static int group=-1;
+ static void add(String from,String to,V pos,double w,double d){
+  if(p.putIfAbsent(to,pos)!=null||v(from)==null||v(from).dist(pos)<.01)throw new AssertionError(to);
+  bones.add(new Link(from,to,group,w,d));
+ }
+ static String f(String t,Object...args){return String.format(Locale.ROOT,t,args);}
+ static List<String> lines(String name)throws Exception{return readAllLines(src.resolve(name));}
+ static List<String> csv(String header){var a=new ArrayList<String>();a.add(header);return a;}
+ static void save(String name,List<String> rows)throws Exception{writeString(Path.of(name+".csv"),String.join("\n",rows)+"\n");}
+ static Map<String,V> fit=new LinkedHashMap<>();
+ static int row(int k){return 1+view*20+(view==5&&k>=4?(k<12?k+8:k-8):k);}
+ static void build()throws Exception{
+  var hem=lines("audit-v45/hem.csv");var j=lines("joints.csv");
+  for(view=0;view<8;view++)cx[view]=Double.parseDouble(hem.get(view+1).split(",")[1]);
+  for(int k=0;k<20;k++){
+   double xx=0,xz=0,zz=0,bx=0,bz=0,h=0,n=0;
+   for(view=0;view<8;view++){
+    String[] a=j.get(row(k)).split(",");
+    if(!a[0].equals(views[view]))throw new AssertionError();
+    double w=(view==0||view==4)?2.5:(view==5?.65:1)*((view==5?k>=12:a[6].equals("true"))?.45:1),x=Double.parseDouble(a[3])-cx[view];
+    xx+=w*c()*c();xz-=w*c()*s();zz+=w*s()*s();bx+=w*c()*x;bz-=w*s()*x;
+    h+=w*Double.parseDouble(a[4]);n+=w;
+   }
+   double det=xx*zz-xz*xz;
+   fit.put(marks[k],new V((bx*zz-bz*xz)/det,h/n,(bz*xx-bx*xz)/det));
+  }
+  p.put("waist",fit.get("waist"));
+  add("waist","chest",fit.get("chest"),0,0);add("chest","neck",fit.get("neck"),0,0);add("neck","head",fit.get("head"),0,0);
+  for(String a:new String[]{"R","L"}){
+   String parent="chest";
+   for(String b:"shoulder elbow wrist hand hip knee ankle toe".split(" ")){
+    if(b.equals("hip"))parent="waist";
+    add(parent,a+b,fit.get(a+b),0,0);parent=a+b;
+   }
+  }
+  group=0;
+  add("neck","collar",new V(0,351,25),86,74);
+  add("collar","knot",new V(0,398,84),20,18);
+  add("chest","placket",new V(0,484,78),17,5);
+  add("placket","tuck",new V(0,606,63),16,5);
+  add("tuck","shirtHem",new V(0,746,63),16,5);
+  for(int sign:new int[]{-1,1}){
+   String a=sign<0?"R":"L";
+   add("collar",a+"lapel",new V(sign*37,392,61),27,8);
+   add("knot",a+"loop",new V(sign*47,400,86),43,14);
+   add("knot",a+"fold",new V(sign*20,432,90),28,9);
+   add(a+"fold",a+"tail",new V(sign*33,463,88),37,6);
+   V shoulder=v(a+"shoulder"),elbow=v(a+"elbow"),wrist=v(a+"wrist");
+   add("collar",a+"yoke",shoulder.plus(0,-32,0),46,42);
+   add(a+"shoulder",a+"sleeve",shoulder.at(elbow,.43),75,70);
+   add(a+"sleeve",a+"bend",elbow,62,66);
+   add(a+"bend",a+"forearm",elbow.at(wrist,.67),57,55);
+   add(a+"forearm",a+"cuff",elbow.at(wrist,1-22/elbow.dist(wrist)),39,45);
+   add(a+"cuff",a+"edge",elbow.at(wrist,1+17/elbow.dist(wrist)),39,45);
+  }
+  for(int k=0;k<8;k++){
+   double t=k*PI/4;
+   add("waist","seam"+k,new V(99*sin(t),606,62*cos(t)),12,6);
+   add("seam"+k,"hidden"+k,new V(93*sin(t),746,56*cos(t)),12,6);
+  }
+  group=1;
+  for(int k=0;k<16;k++){
+   String a=f("pleat%02d",k);double t=k*PI/8,x=sin(t),z=cos(t);
+   add("waist",a+"Band",new V(110*x,606,80*z),40,8);
+   add(a+"Band",a+"Top",new V(114*x,640,86*z),41,7);
+   add(a+"Top",a+"Hip",new V(135*x,748,105*z),48,6);
+   add(a+"Hip",a+"Hem",new V((156+4*pow(sin(2*t),2))*x,891,(122.75+3.5*pow(sin(2*t),2))*z),55,5);
+  }
+  for(String a:new String[]{"R","L"}){
+   V foot=v(a+"ankle"),toe=v(a+"toe"),knee=v(a+"knee");
+   group=2;
+   add(a+"knee",a+"welt",knee.at(foot,(1167-knee.y)/(foot.y-knee.y)),78,82);
+   add(a+"welt",a+"calf",knee.at(foot,(1250-knee.y)/(foot.y-knee.y)),76,81);
+   add(a+"calf",a+"hose",foot,48,51);
+   add(a+"hose",a+"sockBall",foot.at(toe,.67).plus(0,10,0),69,46);
+   add(a+"sockBall",a+"sockToe",toe,67,38);
+   group=3;
+   add(a+"ankle",a+"heel",foot.plus(0,76,-30),64,54);
+   add(a+"heel",a+"heelBase",new V(foot.x,1525,foot.z-30),68,16);
+   add(a+"ankle",a+"instep",foot.at(toe,.47),68,48);
+   add(a+"instep",a+"strap",foot.at(toe,.60).plus(0,-8,0),70,14);
+   add(a+"instep",a+"vamp",foot.at(toe,.80),76,46);
+   add(a+"vamp",a+"shoeToe",toe.plus(0,0,13),73,33);
+   add(a+"heelBase",a+"sole",new V(toe.x,1525,toe.z+13),75,14);
+  }
+ }
+ static BufferedImage read(Path file)throws Exception{return ImageIO.read(file.toFile());}
+ static Graphics2D pen(BufferedImage b){
+  var g=b.createGraphics();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+  g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);return g;
+ }
+ static void png(BufferedImage b,String name)throws Exception{ImageIO.write(b,"png",Path.of(name+".png").toFile());}
+ static int[] palette={0x006f92,0x8045c2,0x08735b,0xb24713};
+ static void draw(Graphics2D g,int part){
+  if(part==-1||part==1){
+   g.setStroke(new BasicStroke(1.45f));g.setColor(new Color(0x764aaf));
+   for(String suffix:new String[]{"Band","Top","Hip","Hem"})for(int i=0;i<16;i++){
+    V a=v(f("pleat%02d",i)+suffix),b=v(f("pleat%02d",(i+1)%16)+suffix);
+    g.draw(new Line2D.Double(a.u(),a.y,b.u(),b.y));
+   }
+  }
+  var sorted=new ArrayList<>(bones);sorted.sort(Comparator.comparingDouble(l->v(l.to).depth()));
+  for(Link l:sorted){
+   if(l.group>=0&&part>=0&&part!=l.group)continue;
+   V a=v(l.from),b=v(l.to);boolean aux=l.group<0;
+   boolean far=b.depth()<v("waist").depth()-4;
+   float w=aux?1.7f:2.8f;
+   var seg=new Line2D.Double(a.u(),a.y,b.u(),b.y);
+   for(int k=0;k<2;k++){
+    g.setColor(k==0?new Color(255,255,255,158):aux?new Color(50,62,86,174):new Color(palette[l.group]));
+    g.setStroke(new BasicStroke(w+(k==0?2:0),1,1,10,far?new float[]{5,6}:null,0));g.draw(seg);
+   }
+   double r=aux?4:3;g.setColor(Color.WHITE);g.fill(new Ellipse2D.Double(b.u()-r,b.y-r,2*r,2*r));g.setStroke(new BasicStroke(1.6f));
+   g.setColor(aux?Color.DARK_GRAY:new Color(palette[l.group]));g.draw(new Ellipse2D.Double(b.u()-r,b.y-r,2*r,2*r));
+  }
+ }
+ static void export()throws Exception{
+  var nodes=csv("id,x,y,z");var links=csv("parent,child,group,length,widthGuide,depthGuide");
+  var obj=new ArrayList<String>();var keys=new ArrayList<>(p.keySet());
+  for(String id:keys){var q=v(id);nodes.add(f("%s,%.9f,%.9f,%.9f",id,q.x,q.y,q.z));obj.add(f("v %.9f %.9f %.9f",q.x,1525-q.y,q.z));}
+  for(Link l:bones){
+   links.add(f("%s,%s,%s,%.9f,%.2f,%.2f",l.from,l.to,l.group<0?"support":items[l.group],v(l.from).dist(v(l.to)),l.width,l.thick));
+   obj.add("g "+l.to);obj.add("l "+(keys.indexOf(l.from)+1)+" "+(keys.indexOf(l.to)+1));
+  }
+  if(p.size()!=bones.size()+1)throw new AssertionError();
+  save("nodes",nodes);save("bones",links);writeString(Path.of("uniform.obj"),String.join("\n",obj)+"\n");
+ }
+ static int color(BufferedImage im,int x,int y){return im.getRGB(x,y);}
+ static boolean solid(int c){return (c>>>24)>127;}
+ static double gap(BufferedImage b,int x,int y){
+  if(solid(color(b,x,y)))return 0;double d=200;
+  for(int i=x-100;i<=x+100;i++)for(int j=max(0,y-100);j<=min(1585,y+100);j++)if(solid(color(b,i,j)))d=min(d,hypot(i-x,j-y));
+  return d;
+ }
+ public static void main(String[] args)throws Exception{
+  build();export();createDirectories(Path.of("overlay"));createDirectories(Path.of("standing"));
+  var marks2=lines("joints.csv");var refs=lines("README.md").stream().filter(l->l.contains("[参照]")).map(l->l.split("\\]\\(")[1].split("\\)")[0]).toList();
+  var joints=csv("view,id,far,artX,artY,radius,boneX,boneY,depth,error,insideGuide,insideBody");
+  var mapping=csv("sourceSide,sourceName,matchedBone,asLabelledPx,matchedPx,sourceFar,estimatedFar");
+  var traces=csv("view,part,from,to,insideOf21,insideStandingOf21");
+  var projected=csv("view,part,id,x,y,depth,projectedLength,unprojectedLength,delta,centerInCloth,nearestClothPx,centerInStanding");
+  var summary=csv("view,part,clothPixels,observedX0,Y0,X1,Y1,width,height,controlPoints,onCloth,frontDepth,rearDepth");
+  var check=csv("view,measure,observedPx,projectedPx,deltaPx");
+  var parts=lines("audit-v45/parts.csv");var sections=lines("audit-v45/sections.csv");
+  var sheet=new BufferedImage(1680,1540,1);var page=pen(sheet);
+  double maxErr=0;
+  for(view=0;view<8;view++){
+   String name=views[view];var base=read(src.resolve("projection/"+name+".png"));
+   var ref=read(src.resolve(refs.get(view)));var art=new BufferedImage(992,1586,2);var h=pen(art);
+   double scale=new double[]{1.5532831001076426,1.0204513399153738,1.019830028328612,.9965421853388658,1.0006939625260236,.9951590594744122,1.013380281690141,1.0219081272084805}[view];
+   h.drawImage(ref,new int[]{0,-15,-3,-5,-1,7,0,-28}[view],new int[]{6,3,9,8,3,7,9,4}[view],(int)round(ref.getWidth()*scale),(int)round(ref.getHeight()*scale),null);
+   for(int k=0;k<20;k++){
+    var a=marks2.get(row(k)).split(",");V b=v(marks[k]);
+    int x=Integer.parseInt(a[3]),y=Integer.parseInt(a[4]),r=Integer.parseInt(a[5]);
+    double err=hypot(x-b.u(),y-b.y);
+    if(view==5&&k>=4){
+     var raw=v(marks[k<12?k+8:k-8]);
+     mapping.add(f("%s,%s,%s,%.2f,%.2f,%s,%b",a[1],a[2],marks[k],hypot(x-raw.u(),y-raw.y),err,a[6],k>=12));
+    }
+    joints.add(f("%s,%s,%s,%d,%d,%d,%.3f,%.3f,%.3f,%.3f,%b,%b",name,marks[k],view==5&&k>=4?String.valueOf(k>=12):a[6],x,y,r,b.u(),b.y,b.depth(),err,err<=r,solid(color(base,(int)round(b.u()),(int)round(b.y)))));
+   }
+   for(int part=0;part<4;part++){
+    String item=items[part];var image=read(src.resolve("art/"+name+"/"+item+".png"));
+    var mask=new BufferedImage(992,1586,2);int count=0,x0=992,x1=0,y0=1586,y1=0;
+    for(int y=0;y<1586;y++)for(int x=0;x<992;x++){
+     int a=color(image,x,y),b=color(base,x,y);
+     if(solid(a)&&(!solid(b)||max(abs((a&255)-(b&255)),max(abs((a>>8&255)-(b>>8&255)),abs((a>>16&255)-(b>>16&255))))>12)){
+      mask.setRGB(x,y,-1);count++;x0=min(x,x0);x1=max(x,x1);y0=min(y,y0);y1=max(y,y1);
+     }
+    }
+    int n=0,ok=0;double front=-1e5,rear=1e5;
+    for(Link l:bones)if(l.group==part||part==0&&l.group<0){
+     V a=v(l.from),b=v(l.to);double len=a.dist(b),xy=hypot(a.u()-b.u(),a.y-b.y),len3=hypot(xy,a.depth()-b.depth());maxErr=max(maxErr,abs(len-len3));
+     if(l.group>=0){
+      int coverage=0,standingHit=0;
+      for(int z=0;z<=20;z++){
+       V q=a.at(b,z/20.);int qx=(int)round(q.u()),qy=(int)round(q.y);
+       if(solid(color(mask,qx,qy)))coverage++;
+       if(solid(color(art,qx,qy)))standingHit++;
+      }
+      traces.add(f("%s,%s,%s,%s,%d,%d",name,item,l.from,l.to,coverage,standingHit));
+     }
+     int x=(int)round(b.u()),y=(int)round(b.y);boolean hit=solid(color(mask,x,y));
+     if(l.group>=0){n++;if(hit)ok++;front=max(front,b.depth());rear=min(rear,b.depth());}
+     projected.add(f("%s,%s,%s,%.4f,%.4f,%.4f,%.5f,%.8f,%.3g,%b,%.2f,%b",name,l.group<0?"support":item,l.to,b.u(),b.y,b.depth(),xy,len3,len3-len,hit,gap(mask,x,y),solid(color(art,x,y))));
+    }
+    summary.add(f("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.2f,%.2f",name,item,count,x0,y0,x1,y1,x1-x0+1,y1-y0+1,n,ok,front,rear));
+    var g=pen(image);draw(g,part);
+    for(int k=0;k<20;k++){
+     var a=marks2.get(row(k)).split(",");V b=v(marks[k]);int x=Integer.parseInt(a[3]),y=Integer.parseInt(a[4]),r=Integer.parseInt(a[5]);
+     g.setColor(hypot(x-b.u(),y-b.y)>r?Color.RED:new Color(0x976423));g.setStroke(new BasicStroke(1.4f));g.drawOval(x-r,y-r,2*r,2*r);
+     g.drawLine(x,y,(int)round(b.u()),(int)round(b.y));
+    }
+    g.dispose();png(image,"overlay/"+name+"-"+item);
+   }
+   draw(h,-1);h.dispose();png(art,"standing/"+name);
+   int x=view%4*420,y=view/4*770;
+   page.setColor(new Color(view%2==0?0xf0f5fa:0xfafafa));page.fillRect(x,y,420,770);
+   page.setColor(new Color(0x21334a));page.setFont(new Font("SansSerif",1,22));page.drawString(name,x+22,y+34);
+   page.drawImage(art,x+60,y+47,x+360,y+758,166,25,826,1586,null);
+   double lo=1e5,hi=-1e5;
+   for(int k=0;k<16;k++){double u=v(f("pleat%02dHem",k)).u();lo=min(lo,u);hi=max(hi,u);}
+   measure(check,"skirtWidth",Double.parseDouble(parts.get(2+4*view).split(",")[6]),hi-lo);
+   measure(check,"shirtUnderBand",140,v("shirtHem").y-v("tuck").y);
+   for(String row:sections)if(row.startsWith(name+",")){
+    var a=row.split(",");String side=a[1];double w=hypot(39*c(),45*s());
+    measure(check,side+"cuffWidth",Double.parseDouble(a[5]),w);
+    measure(check,side+"elbowWidth",Double.parseDouble(a[3]),hypot(62*c(),66*s()));
+    measure(check,side+"calfSpan",Double.parseDouble(a[8]),hypot(76*c(),81*s()));
+    measure(check,side+"soleY",Double.parseDouble(a[13]),v(side+"sole").y+7);
+   }
+  }
+  page.dispose();png(sheet,"overview");save("connections",joints);save("right135",mapping);save("traces",traces);save("projection",projected);save("coverage",summary);save("sections",check);
+  System.out.println(f("%d nodes %d links rotation error %.9g",p.size(),bones.size(),maxErr));
+ }
+ static void measure(List<String> out,String id,double art,double estimate){out.add(f("%s,%s,%.2f,%.2f,%.2f",views[view],id,art,estimate,estimate-art));}
+}
