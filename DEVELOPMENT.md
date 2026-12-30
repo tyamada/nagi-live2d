@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服動作原画 v2
+
+[全768枚の原画・骨格図と511コマの検査](development/uniform-motion-v2/README.md)。腰、右手首、靴底を調整し、右肘の残差を記録。
+
 ## 制服動作原画 v1
 
 [全768枚の原画・骨格図と511コマの検査](development/uniform-motion-v1/README.md)。斜め前の靴底とお礼の腰の差を記録。
