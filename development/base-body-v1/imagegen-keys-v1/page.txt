@@ -1,0 +1,26 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>凪｜素体原画 v1</title>
+<style>body{font:15px/1.65 system-ui;color:#172e46;background:#f1f5f8;margin:3vw}h1{font-size:24px}nav,aside{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,select,a{font:inherit;padding:6px 10px;border-radius:6px;background:white;color:inherit;border:1px solid #cdd9df;text-decoration:none}button,select{cursor:pointer}section{display:grid;grid-template-columns:repeat(8,minmax(135px,1fr));overflow:auto;margin:18px 0;gap:5px}article{text-align:center;background:white;padding:6px 0;border-radius:6px}article img{width:100%;height:40vh;object-fit:contain;display:block}article a{border:0;padding:0}small{color:#a54710}strong{padding:5px 10px;border-radius:4px}#seq img{height:29vh}#seq{grid-template-columns:repeat(5,minmax(135px,1fr))}p{max-width:80em}</style>
+<h1>瀬尾 凪　素体原画 <small>制作資料 v1</small></h1>
+<nav><select id=m></select><button id=prev>前へ</button><select id=t></select><button id=next>次へ</button><label><input type=checkbox id=first>時刻別初稿（左右誤りを含む）</label><a id=ref>着色原画</a><a href=manifest.csv>画像台帳</a></nav>
+<p>方向は体が向く画面側。白い丸と帯が関節・接続部の目印です。待機は既存原画です。手足は肌色です。下の識別図で本人の左右を確認できます。</p>
+<aside><strong style="background:#c7e7f8">本人右腕　青</strong><strong style="background:#fbd7c7">本人左腕　朱</strong><strong style="background:#a4e4dc">右脚　青緑・ミント</strong><strong style="background:#d5c7ef">左脚　紫・薄紫</strong>上体　薄灰 ／ 骨盤　濃灰</aside>
+<details style="margin-top:12px"><summary style="cursor:pointer">待機正面の関節・接続部・手足の識別図を開く</summary>
+<svg viewBox="0 0 992 1586" style="height:76vh;max-width:100%;background:white" id="guide"><image href="../front-v1/idle.png" width="992" height="1586"/></svg></details>
+<section id=grid></section>
+<nav>前後の主要動作点<select id=v></select><span>橙色は配色・端部の再確認候補。画像を押すと原寸表示。</span></nav><section id=seq></section>
+<script>
+const a=DATASET,names=['待機','あいさつ','説明','お礼','左右の重心移動','顔の左右往復','口の開閉'],dirs=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],mo=k=>k.split('-')[0],ms=[...new Set(a.map(x=>mo(x[0])))],el=k=>document.getElementById(k),m=el('m'),t=el('t'),v=el('v');
+for(const s of [0,1]){
+ const c=s?'#b53b2c':'#135ca5',l=s?'左':'右',u=s?833:159;
+ const marks=[['肩',383,407],['肘',360,607],['手首',312,803],['手',304,868],['股関節',426,756],['膝',434,1066],['足首',436,1437],['足',434,1503]];
+ if(!s)marks.push(['首',496,339],['上体',496,493],['腰',496,663],['骨盤',496,708]);
+ for(let [name,x,y] of marks){
+ const side=x!=496,col=side?c:'#455168'; if(s)x=992-x;
+ el('guide').insertAdjacentHTML('beforeend',`<path d="M${u} ${y}H${x}" stroke="${col}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${['手','足'].includes(name)?32:14}" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="4"/><text x="${u+(s?10:-10)}" y="${y+11}" fill="${col}" font-size="33" text-anchor="${s?'start':'end'}">${side?l:''}${name}</text>`);
+ }}
+names.forEach((x,i)=>m.add(new Option(x,ms[i])));dirs.forEach((x,i)=>v.add(new Option(x,i)));
+function frame(k){return k=='idle'?'待機':'F'+Number(k.slice(-3))+'　'+(Number(k.slice(-3))/30).toFixed(3)+'秒'}
+function card(x,j,label){const b=el('first').checked?2:0;return '<article>'+label+'<a href="'+x[1+b][j]+'"><img src="'+x[1+b][j]+'"></a><small>'+x[2+b][j].replace('leg','脚色').replace('arm','袖色').replace('edge','画像端').replace('size','寸法')+'</small></article>'}
+function show(i){i=Math.max(0,Math.min(i,a.length-1));const x=a[i];m.value=mo(x[0]);t.length=0;a.forEach(([k],j)=>{if(mo(k)==m.value)t.add(new Option(frame(k),j))});t.value=i;el('grid').innerHTML=dirs.map((d,j)=>card(x,j,d)).join('');el('seq').innerHTML=a.slice(Math.max(0,i-2),i+3).filter(z=>mo(z[0])==m.value).map(z=>card(z,+v.value,(z==x?'● ':'')+frame(z[0]))).join('');el('ref').href=i?'../../trio-key-art-v6/index.html#'+x[0]:'../front-v1/idle.png';location.hash=x[0]}
+m.onchange=()=>show(a.findIndex(x=>mo(x[0])==m.value));el("first").onchange=v.onchange=t.onchange=()=>show(+t.value);el('prev').onclick=()=>show(+t.value-1);el('next').onclick=()=>show(+t.value+1);show(a.findIndex(x=>x[0]==location.hash.slice(1)))
+</script></html>
