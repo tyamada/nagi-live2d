@@ -1,0 +1,5 @@
+version,view,remaining379to389,remaining335to398,hiddenSkin,upperChangesOutsideCollar
+v36,left90,0,0,0,0
+v36,right90,0,0,0,0
+v37,left90,0,0,0,0
+v37,right90,0,0,0,0
