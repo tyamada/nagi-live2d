@@ -110,6 +110,8 @@
 
 [制服の3D骨格 v8・8方向の重ね合わせ](development/uniform-skeleton-v8/README.md)
 
+[制服の3D骨格 v9・8方向の重ね合わせ](development/uniform-skeleton-v9/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
