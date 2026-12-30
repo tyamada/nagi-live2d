@@ -1,0 +1,400 @@
+import java.util.*;import java.io.*;import java.nio.file.*;import java.awt.*;import java.awt.image.*;import javax.imageio.*;import static java.lang.Math.*;
+class Wardrobe extends Draw {
+ static final double K=9;
+ static V vec(double x,double y,double z){return new V(x/K,-z/K,(1525-y)/K);}
+ static V read(String[] a,int i){return new V(Double.parseDouble(a[i]),Double.parseDouble(a[i+1]),Double.parseDouble(a[i+2]));}
+ static V convert(String[] a,int i){V v=read(a,i);return vec(v.x(),v.y(),v.z());}
+ static double len(V a){return sqrt(a.dot(a));}
+ static V rot(V a,V b,V q){V u=a.u(),v=b.u(),r=u.cross(v);return q.add(r.cross(q)).add(r.cross(r.cross(q)).m(1/(1+u.dot(v))));}
+ static Map<String,V> rest=new LinkedHashMap<>(),pose=new LinkedHashMap<>(),raw=new HashMap<>(),idle=new HashMap<>();
+ static V n(String k){return pose.get(k);}
+ static V r(String k){return rest.get(k);}
+ static V delta(String a,String b,String k,String j){return rot(idle.get(b).sub(idle.get(a)),raw.get(b).sub(raw.get(a)),r(j).sub(r(k)));}
+ static V torso(V q){V a=idle.get("Collar").sub(idle.get("Lumbar")),b=raw.get("Collar").sub(raw.get("Lumbar"));return rot(a,b.add(b.sub(a).m(id.startsWith("bow")?((.165-.014*pow(depth(),3)+.019*exp(-pow((Integer.parseInt(id.split("-")[1])-56)/5.,2)))-(.040+.019*exp(-pow((Integer.parseInt(id.split("-")[1])-56)/5.,2)))*pow(min(1,abs(b.y()-a.y())/16.5),2)):0)),q);}
+ static V root,frontPalm;
+ static double depth(){return pow(min(1,abs(root.y()-r("waist").y())/6.06),4);}
+ static V target(String j,String k){return r(j).add(raw.get(k).sub(idle.get(k)));}
+ static V garment(String j,String k){
+  V error=target(j,k).sub(n(j));
+  return error.m(.72*(1-exp(-pow(len(error)*K/6,2))));
+ }
+ static PrintWriter cloth;
+ static V upper(V q){return root.add(torso(q.sub(r("waist"))));}
+ static String[] sides={"R","L"};
+ static String[] core={"waist","chest","neck","head","Rshoulder","Relbow","Rwrist","Rhand","Rhip","Rknee","Rankle","Rtoe","Lshoulder","Lelbow","Lwrist","Lhand","Lhip","Lknee","Lankle","Ltoe"};
+ static String[] ref={"Lumbar","Chest","Neck","Head","Shoulder.R","Elbow.R","Wrist.R","Palm.R","Hip.R","Knee.R","Ankle.R","Toe.R","Shoulder.L","Elbow.L","Wrist.L","Palm.L","Hip.L","Knee.L","Ankle.L","Toe.L"};
+ static Map<String,V[]> motion=new HashMap<>();
+ static V filtered(String key,int i){
+  int f=Integer.parseInt(id.split("-")[1]);
+  String m=id.split("-")[0];
+  V q=raw.get(key);
+  double weight=m.equals("wave")?.24*exp(-pow((f-27)/4.,2)):.17*exp(-pow((f-10)/3.,2));
+  if(weight<.00001||f==0)return q;
+  V[] l=motion.get(m+String.format("-%03d",f-1)),h=motion.get(m+String.format("-%03d",f+1));
+  return h==null?q:q.add(l[i].add(h[i]).sub(q.m(2)).m(weight));
+ }
+ // Mean projected distance gradient over four opposite pairs of views.
+ static V balanced(V q){
+  double x=0,y=0,z=0,r=sqrt(q.dot(q)+.003);
+  for(int i=0;i<4;i++){
+   double a=i*PI/4,c=cos(a),d=sin(a),w=c*q.x()-d*q.y();
+   double t=r/sqrt(.003+w*w+q.z()*q.z());
+   x+=w*c*t;y-=w*d*t;z+=q.z()*t;
+  }
+  return new V(x,y,z).m(.38);
+ }
+ static void solve(){
+  pose.clear();root=r("waist").add(raw.get("Pelvis").sub(idle.get("Pelvis")));
+  boolean bow=id.startsWith("bow");
+  if(bow){
+   V shift=raw.get("Lumbar").sub(idle.get("Lumbar"));
+   root=r("waist").add(new V(shift.x(),shift.y(),shift.z()*(1.12-.27*pow(min(1,abs(shift.y())/6.06),4))));
+  }
+  V move=root.sub(r("waist"));
+  for(String key:rest.keySet())pose.put(key,key.startsWith("pleat")||key.startsWith("seam")||key.startsWith("hidden")?r(key).add(move):upper(r(key)));
+  if(bow){
+   V c=n("chest"),neck=n("neck"),target=r("neck").add(raw.get("Neck").sub(idle.get("Neck")));
+   V guide=target.sub(c);
+   double dist=len(guide)-len(neck.sub(c));
+   double ease=1-pow(min(1,abs(move.y())/6.06),4);
+   V offset=guide.add(Y.m(dist*.15*ease)).u().m(len(neck.sub(c))).add(c).sub(neck);
+   for(String key:rest.keySet())if(key.matches("neck|collar|knot|[RL](lapel|loop|fold|tail|yoke)"))pose.put(key,n(key).add(offset));
+   V axis=Z.add(move.m(1/14.));
+   for(String key:rest.keySet())if(key.startsWith("pleat")||key.startsWith("seam")||key.startsWith("hidden")){
+    String pivot=key.endsWith("Hem")?key.replace("Hem","Hip"):key;
+    pose.put(key,root.add(rot(Z,axis,r(pivot).sub(r("waist"))).add(r(key).sub(r(pivot)))));
+   }
+  }
+  pose.put("head",n("neck").add(delta("Neck","Head","neck","head")));
+  if(bow){
+   V target=r("head").add(raw.get("Head").sub(idle.get("Head")));
+   V neck=n("neck");
+   V aim=target.sub(neck);
+   double slack=len(r("head").sub(r("neck")))-len(aim);
+   double blend=1-pow(min(1,abs(move.y())/6.06),4);
+   aim=aim.add(Y.m(-slack*blend*(.24-.171*exp(-pow((Integer.parseInt(id.split("-")[1])-56)/5.,2)))));
+   pose.put("head",neck.add(aim.u().m(len(r("head").sub(r("neck"))))));
+  }
+  pose.put("shirtHem",n("tuck").add(r("shirtHem").sub(r("tuck"))));
+  for(String s:sides){
+   String a=s+"shoulder",e=s+"elbow",w=s+"wrist",h=s+"hand",hip=s+"hip",ank=s+"ankle",k=s+"knee";
+   String d="."+s;
+   if(bow){
+    V c=n("chest"),target=r(a).add(raw.get("Shoulder"+d).sub(idle.get("Shoulder"+d)));
+    double blend=exp(-pow((Integer.parseInt(id.split("-")[1])-56)/5.,2))*min(1,len(move));
+    blend+=.94*(1-blend)*pow(depth(),3);
+    V axis=n(a).sub(c);
+    pose.put(a,c.add(axis.add(target.sub(n(a)).m(blend)).u().m(len(axis))));
+   }
+   for(String j:new String[]{"elbow","bend","sleeve"})pose.put(s+j,n(a).add(delta("Shoulder"+d,"Elbow"+d,a,s+j)));
+   for(String j:new String[]{"wrist","forearm","cuff","edge"})pose.put(s+j,n(e).add(delta("Elbow"+d,"Wrist"+d,e,s+j)));
+   if(s.equals("R")&&(id.startsWith("wave")||id.startsWith("explain"))){
+    V start=n(a),u=n(e).sub(start),v=n(w).sub(n(e)),upper0=u,lower0=v;
+    V goal=r(w).add(filtered("Wrist.R",1).sub(idle.get("Wrist.R"))).sub(start);
+    V mid=r(e).add(filtered("Elbow.R",0).sub(idle.get("Elbow.R"))).sub(start);
+    V clav=start.sub(n("chest")),sh=clav;
+    double weight=id.startsWith("wave")?1.14:.804-.041*exp(-pow((Integer.parseInt(id.split("-")[1])-36.5)/6.,2));
+    boolean greeting=id.startsWith("wave");
+    double gap=abs(len(goal.sub(mid))-len(v))*K;
+    if(!greeting)weight=.782+.265*max(0,1-gap/18.84);
+    double gain=.91*(1-pow(min(1,gap/18.79),8));
+    double rate=greeting?1:1-.68*gain;
+    for(int it=0;it<(greeting?90:180);it++){
+     V joint=sh.sub(clav).add(u);
+     V err=goal.sub(joint).sub(v);
+     V elbowError=mid.sub(joint);
+     if(!greeting){
+      V ew=balanced(err),ee=balanced(elbowError);
+      err=err.add(Z.m(err.z()*.95));
+      elbowError=elbowError.add(Z.m(elbowError.z()*.95));
+      err=err.add(ew.sub(err).m(gain));
+      elbowError=elbowError.add(ee.sub(elbowError).m(gain));
+     }
+     V pull=err.add(elbowError.m(weight));
+     sh=sh.add(pull.add(clav.sub(sh).m(greeting?.50:.64-.51*pow(min(1,gap/18.84),5))).m(.18*rate)).u().m(len(clav));
+     u=u.add(pull.add(upper0.sub(u).m(.002)).m(.18*rate)).u().m(len(upper0));
+     v=v.add(err.add(lower0.sub(v).m(.002)).m(.25*rate)).u().m(len(lower0));
+    }
+    if(!greeting){
+     // Near full extension, limit the largest projected residual with a small angular correction.
+     V normal=Z.cross(goal.sub(mid)).u();
+     double theta=round(atan2(normal.y(),normal.x())*4/PI)*PI/4;
+     V side=new V(cos(theta),sin(theta),0);
+     double factor=.044*pow(cos(4*(theta-atan2(normal.y(),normal.x()))),2)*pow(min(1,gap/18.84),24);
+     V trial=v.sub(side.m(v.dot(side)*factor)).u().m(len(v));
+     V line=sh.add(u).add(v.sub(trial).m(.5)),axis=line.u();
+     double t=(clav.dot(clav)+line.dot(line)-u.dot(u))/(2*len(line));
+     sh=axis.m(t).add(sh.sub(axis.m(axis.dot(sh))).u().m(sqrt(max(0,clav.dot(clav)-t*t))));
+     u=line.sub(sh);
+     v=trial;
+    }
+    if(greeting){
+     V c=n("chest"),bone=c.sub(root);
+     V offset=bone.add(X.m(.45*(sh.x()-clav.x()))).u().m(len(bone)).sub(bone);
+     V line=sh.add(u).sub(offset),axis=line.u(),desired=clav.sub(offset);
+     double along=(clav.dot(clav)+line.dot(line)-u.dot(u))/(2*len(line));
+     V foot=axis.m(along),perp=desired.sub(axis.m(axis.dot(desired)));
+     sh=foot.add(perp.u().m(sqrt(max(0,clav.dot(clav)-along*along))));
+     u=line.sub(sh);
+     V neck=n("neck").sub(c),lift=neck.sub(offset).u().m(len(neck)).add(offset).sub(neck);
+     for(String key:rest.keySet())if(key.matches("neck|head|collar|knot|[RL](lapel|loop|fold|tail|yoke)"))pose.put(key,n(key).add(lift));
+     for(String key:new String[]{"chest","placket","tuck","shirtHem"})pose.put(key,n(key).add(offset));
+     V l=n("Lshoulder").sub(c);
+     pose.put("Lshoulder",n("chest").add(l.sub(offset).u().m(len(l))));
+    }
+
+    pose.put(a,n("chest").add(sh));
+    V old=n(e);
+    for(String j:new String[]{"elbow","bend","sleeve"})pose.put(s+j,n(a).add(rot(upper0,u,n(s+j).sub(start))));
+    for(String j:new String[]{"wrist","forearm","cuff","edge"})pose.put(s+j,n(e).add(rot(lower0,v,n(s+j).sub(old))));
+   }
+   // Bow clearance: move the forearm forward as the trunk bends.
+   if(id.startsWith("bow")){
+    double angle=-(.072-.023*depth()-.036*(1-pow(min(1,abs(move.y())/6.06),2)))*min(1,abs(torso(Z).y())/.47);
+    for(String j:new String[]{"wrist","forearm","cuff","edge"}){
+     V t=n(s+j).sub(n(e));
+     pose.put(s+j,n(e).add(new V(t.x(),cos(angle)*t.y()-sin(angle)*t.z(),sin(angle)*t.y()+cos(angle)*t.z())));
+    }
+   }
+   pose.put(h,n(w).add(delta("Wrist"+d,"Palm"+d,w,h)));
+   if(id.startsWith("explain")&&s.equals("R")){
+    V axis=n(h).sub(n(w));
+    V goal=r(h).add(raw.get("Palm.R").sub(idle.get("Palm.R"))).sub(n(w));
+    double mix=.68*(1-exp(-pow(len(n(w).sub(r(w)))/17,4)));
+    V adjusted=axis.m(1-mix).add(goal.m(mix)).u().m(len(axis));
+    // Guide with a common frontal palm axis when raised. Keep each rest offset at idle.
+    V common=rot(idle.get("Palm.R").sub(idle.get("Wrist.R")),raw.get("Palm.R").sub(raw.get("Wrist.R")),frontPalm);
+    V shared=common.m(1-mix).add(goal.add(frontPalm.sub(r(h).sub(r(w)))).m(mix)).u().m(len(axis));
+    V corrected=shared.add(r(h).sub(r(w)).sub(frontPalm));
+    V candidate=adjusted.add(corrected.sub(adjusted).m(.62)).add(goal.sub(adjusted).m(.30)).u().m(len(axis));
+    // Limit the change by the individual projection and common displacement residuals.
+    V best=adjusted;
+    for(int i=10;i>0;i--){
+     V trial=adjusted.add(candidate.sub(adjusted).m(i*.1)).u().m(len(axis));
+     if(len(trial.sub(corrected))<=len(adjusted.sub(corrected)) &&
+        len2(proj(trial).sub(proj(goal)))<=len2(proj(adjusted).sub(proj(goal)))){
+      best=trial;break;
+     }
+    }
+    pose.put(h,n(w).add(best));
+   }
+   // Sphere intersection preserves hip offset and hip-to-ankle span.
+   V u=r(ank).sub(root);double l=len(u),m=len(r(hip).sub(r("waist"))),b=len(r(ank).sub(r(hip)));
+   double f=(m*m+l*l-b*b)/(2*l);
+   V axis=u.u(),q=r(hip).sub(bow?root:r("waist"));
+   V joint=root.add(axis.m(f)).add(q.sub(axis.m(axis.dot(q))).u().m(sqrt(m*m-f*f)));
+   pose.put(hip,joint);
+   for(String j:new String[]{"knee","welt","calf"})pose.put(s+j,r(ank).add(rot(r(hip).sub(r(ank)),joint.sub(r(ank)),r(s+j).sub(r(ank)))));
+   for(String j:"ankle hose toe sockBall sockToe heel heelBase instep strap vamp shoeToe sole".split(" "))pose.put(s+j,r(s+j));
+  }
+  points.clear();points.putAll(raw);
+  for(int i=0;i<20;i++)points.put(ref[i],n(core[i]));
+  points.put("Collar",n("neck"));points.put("Pelvis",n("waist").add(new V(0,0,-12)));
+  for(String k:raw.keySet()){
+   if(k.startsWith("Ear")||k.startsWith("Eye")||k.equals("Chin")||k.equals("Crown"))points.put(k,n("head").add(raw.get(k).sub(raw.get("Head"))));
+   if(k.matches("(Index|Thumb|Middle|Little|Ring).*")){String palm="Palm"+k.substring(k.length()-2);points.put(k,p(palm).add(raw.get(k).sub(raw.get(palm))));}
+  }
+ }
+ static V[] shoe=new V[2116];static ArrayList<int[]> faces=new ArrayList<>();
+ static void boots(Path dir,String view)throws Exception{
+  faces.clear();int off=0;
+  for(String s:sides){int i=off;
+   for(String line:Files.readAllLines(dir.resolve(view+"-"+s+".obj"))){
+    String[] a=line.split(" ");
+    if(a[0].equals("v")){V q=read(a,1);double base=r(s+"sole").z()*K;
+     double height=q.y()-base;
+     double drop=min(1.1+3*((i-off)/32)/32.,max(0,height+.35))*min(1,max(0,(14-height)/8));
+     shoe[i++]=vec(q.x(),1525-q.y()+drop,q.z());}
+    if(a[0].equals("f"))faces.add(new int[]{off+Integer.parseInt(a[1])-1,off+Integer.parseInt(a[2])-1,off+Integer.parseInt(a[3])-1});
+   }off+=1058;
+  }
+ }
+ static void boots(){
+  V[] pr=new V[shoe.length];for(int i=0;i<pr.length;i++)pr[i]=proj(shoe[i]);
+  for(int[] f:faces){int i=f[0],t=(i%1058)/32,j=i%32;boolean right=i<1058;
+   int col=j<16?(right?0xff233b66:0xff5c345d):t>=14&&t<=16?0xfffee397:t>23?(right?0xff568cdb:0xffef8292):right?0xff386293:0xffb04b74;
+   tri(pr[i],pr[f[1]],pr[f[2]],col);}
+ }
+ static void quad(V a,V b,V c,V d,int col){tri(proj(a),proj(b),proj(c),col);tri(proj(c),proj(d),proj(a),col);}
+ static String[] ring={"Band","Top","Hip","Hem"};
+ static int[] colors={0x7896ed,0x73bce9,0x58cec9,0x9dda8c,0xffdf80,0xffb476,0xf98398,0xd997ce,0xab8bea,0x9186cd,0x8bb2db,0x8ad9c6,0xb0d978,0xf4bf75,0xf68b75,0xdd8bd7};
+ static V pleat(int i,int j){return n("pleat"+((i%16)<10?"0":"")+(i%16)+ring[j]);}
+ static void skirt(){
+  for(int i=0;i<16;i++)for(int j=0;j<3;j++){
+   V a=pleat(i,j),b=pleat(i+1,j),c=pleat(i+1,j+1),d=pleat(i,j+1);
+   V e=a.add(b.sub(a).m(.81)),f=d.add(c.sub(d).m(.81));
+   quad(a,e,f,d,j==0?0xff575489:colors[i]|0xff000000);quad(e,b,c,f,j==0?0xff575489:new Color(colors[i]).darker().getRGB());
+  }
+ }
+ static void shirt(){
+  V w=n("waist"),neck=n("neck");int pale=0xffbce5ef;
+  tube(w,neck,X,new double[][]{{-.025,11.4,8.2,pale},{.17,11.9,9.2,pale,-1},{.43,13.4,11.6,pale,-1.2},{.61,14,11.6,pale,-1.2},{.76,14.6,9.8,pale,-.9},{.84,14.2,8.5,pale},{.96,7.8,6.5,pale},{1,5.2,5.4,pale},{1,0,0,pale}});
+  tube(w,w.sub(Z),X,new double[][]{{-1,11.5,8.45,pale},{6,12.5,9.5,pale},{13.111,14.4,10.4,0xff9cd4df},{13.111,0,0,pale}});
+  V prev=null;
+  for(double[] a:new double[][]{{0,8.55},{.17,10.4},{.43,13.1},{.61,13.1},{.76,11},{.84,8.9},{.96,6.9}}){
+   V q=w.add(neck.sub(w).m(a[0])).add(torso(Y.m(-a[1])));
+   if(prev!=null){
+    link(prev,q,.79,.79,0xffe6d9fb);
+    quad(prev,q,q.add(torso(Y.m(3.3))),prev.add(torso(Y.m(3.3))),pale);
+   }
+   if(a[0]<.76)link(q.add(torso(Y.m(-.8))),q.add(torso(Y.m(-.88))),.41,.41,0xffffd568);prev=q;
+  }
+  tube(neck,neck.add(torso(Z)),X,new double[][]{{-4.4,7.6,7.8,0xffffefb9},{-.3,6.4,6.5,0xffffefb9},{.5,5.4,5.4,0xffedc78a}});
+  V knot=n("knot").add(torso(Y.m(-2.4)));
+  for(String s:sides){
+   boolean rt=s.equals("R");int col=rt?0xff86b7f5:0xffffab9a,cuff=rt?0xff4d86df:0xffe76b84;
+   V a=n(s+"shoulder"),b=n(s+"bend"),e=n(s+"edge"),k=n(s+"forearm");
+   if(rt&&id.startsWith("explain")){
+    V db=garment("Relbow","Elbow.R"),dw=garment("Rwrist","Wrist.R");
+    b=b.add(db);k=k.add(db.add(dw).m(.5));e=e.add(dw);
+    V end=n("Rwrist").add(dw);
+    cloth.printf("%s,%s,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f%n",id,view,
+      len2(proj(n("Relbow")).sub(proj(target("Relbow","Elbow.R")))),len2(proj(b).sub(proj(target("Relbow","Elbow.R")))),
+      len2(proj(n("Rwrist")).sub(proj(target("Rwrist","Wrist.R")))),len2(proj(end).sub(proj(target("Rwrist","Wrist.R")))),
+      K*len(db),K*len(dw));
+   }
+   link(a,b,4.65,3.74,col);link(b,k,3.85,3.58,col);
+   V ax=abs(e.sub(b).u().x())>.88?Y:X;
+   double rim=1-.19*len(n(s+"edge").sub(n(s+"bend")))/len(e.sub(b));
+   if(!rt||!id.startsWith("explain"))rim=.81;
+   tube(b,e,ax,new double[][]{{0,3.8,3.8,col},{.36,4.3,4.2,col},{.66,3.86,3.86,col},{rim-.005,3.05,3.05,col},{rim,2.7,2.7,cuff},{.99,2.65,2.65,cuff},{1,2.55,2.55,0xfffaf4dc},{1,0,0,cuff}});
+   V side=torso(X.m(rt?-1:1));
+   V lap=knot.add(side.m(6.3)).sub(torso(Y.m(1.4))).add(torso(Z.m(3)));
+   quad(lap,knot.add(torso(Z.m(4))),knot,knot.add(side.m(3)).sub(torso(Z.m(1.5))),0xfffff0c4);
+   link(knot,knot.add(torso(Y.m(5))),1.1,1.6,0xffffefb9);
+   V loop=knot.add(side.m(5.1)),tail=knot.add(side.m(3.6)).sub(torso(Z.m(7.5))).sub(torso(Y.m(3.9)));
+   link(knot,loop,1,2.45,rt?0xff47d4bf:0xfff179a0);
+   link(knot,tail,.95,1.42,rt?0xff9480d9:0xffa3d970);
+  }
+  link(knot.sub(torso(Y.m(1.4))),knot.sub(torso(Y.m(1.6))),1.52,1.52,0xffffbf47);
+ }
+ static void socks(){
+  for(String s:sides){
+   boolean rt=s.equals("R");int col=rt?0xff4c92ba:0xffac71b5;
+   V top=n(s+"welt"),ank=n(s+"ankle");
+   tube(top,ank,X,new double[][]{{0,0,0,col},{0,5.15,5.77,col},{.092,5.2,5.9,rt?0xff195695:0xff75397e},{.19,5,5.55,col},{.52,4,4.5,col},{.87,2.68,3,col},{1,2.7,3,col},{1.07,2.6,2.7,col}});
+   link(ank,n(s+"heel"),2.6,2.65,col);link(n(s+"heel"),n(s+"sockBall"),2.6,2.75,col);link(n(s+"sockBall"),n(s+"sockToe"),2.75,1.7,col);
+  }
+ }
+ static ArrayList<String[]> links=new ArrayList<>();
+ static PrintWriter issues,log,coords,steps,dim;
+ static String id,view;
+ static int px(V a){return (int)round(a.x());}
+ static int py(V a){return (int)round(a.y());}
+ static void overlay(BufferedImage im){
+  var g=im.createGraphics();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+  for(String[] row:links){
+   V a=proj(n(row[0])),b=proj(n(row[1]));int x=px(b),y=py(b);
+   int col=switch(row[2]){case "shirt"->0x0077bb;case "skirt"->0x7a329c;case "shoes"->0xea6300;case "socks"->0x007353;default->0x34375d;};
+   boolean far=b.z()<proj(root).z();
+   g.setColor(new Color(255,255,255,175));g.setStroke(new BasicStroke(4));g.drawLine(px(a),py(a),x,y);
+   g.setColor(new Color(col));g.setStroke(far?new BasicStroke(2,1,1,1,new float[]{5,5},0):new BasicStroke(2));g.drawLine(px(a),py(a),x,y);
+   int radius=row[2].equals("support")?6:4;g.fillOval(x-radius,y-radius,2*radius,2*radius);g.setColor(Color.WHITE);g.fillOval(x-2,y-2,4,4);
+  }g.dispose();
+ }
+ static BufferedImage picture(){
+  BufferedImage im=new BufferedImage(W,H,2);int[] dst=((DataBufferInt)im.getRaster().getDataBuffer()).getData();
+  for(int i=W;i<rgb.length-W;i++)if(rgb[i]!=0){
+   float z=depth[i],l=depth[i-1],r=depth[i+1],t=depth[i-W],d=depth[i+W];
+   boolean edge=min(min(l,r),min(t,d))<z-1.07||((rgb[i]!=rgb[i+1]||rgb[i]!=rgb[i+W])&&rgb[i]!=0xfff8c6bb&&rgb[i]!=F);
+   float light=(l-r+1.34f*(t-d))*4;int c=rgb[i];double k=light<-.58?.87:light<-.22?.94:light>.68?1.045:1;
+   dst[i]=edge?0xff38364c:0xff000000|(min(255,(int)((c>>16&255)*k))<<16)|(min(255,(int)((c>>8&255)*k))<<8)|min(255,(int)((c&255)*k));
+  }return im;
+ }
+ static void mini(BufferedImage sheet,BufferedImage im,int j,int w,int h,String label){
+  var g=sheet.createGraphics();g.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+  g.setColor(new Color(j%2==0?0xf6f8fc:0xe9eef6));g.fillRect(j*w,0,w,h);g.drawImage(im,j*w,22,w,h-22,null);g.setColor(new Color(0x233654));g.setFont(new Font("SansSerif",1,14));g.drawString(label,j*w+10,17);g.dispose();
+ }
+ static boolean rgbAtWaist(int c){return c==0xffbce5ef||c==0xff9cd4df||c==0xffe6d9fb||c==0xffffd568;}
+ static int[] owner=new int[W*H];static String[] parts={"shirt","skirt","socks","shoes"};
+ static void clear(){Arrays.fill(depth,-999);Arrays.fill(rgb,0);}
+ static void renderPose()throws Exception{
+  String name=id+"-"+view;clear();dressed=false;model();float[] skin=depth.clone();int[] base=rgb.clone();Arrays.fill(owner,0);
+  // Keep face, neck and hands visible. Body and tights remain available for component sheets.
+  clear();dressed=true;model();
+  for(int i=0;i<rgb.length;i++)if(rgb[i]!=0)owner[i]=5;
+  int[] atop=rgb;float[] front=depth;
+  var sheet=new BufferedImage(4*312,440,1);
+  int[] visible=new int[4],area=new int[4],over=new int[4];int[][] bounds=new int[4][4];double[][] range=new double[4][2];
+  for(int j=0;j<4;j++){
+   rgb=new int[W*H];depth=new float[W*H];clear();
+   switch(j){case 0->shirt();case 1->skirt();case 2->socks();case 3->boots();}
+   int[] box=bounds[j];box[0]=W;box[1]=H;range[j][0]=999;range[j][1]=-999;
+   for(int i=0;i<rgb.length;i++){
+    if(rgb[i]!=0){
+     area[j]++;int x=i%W,y=i/W;box[0]=min(box[0],x);box[1]=min(box[1],y);box[2]=max(box[2],x);box[3]=max(box[3],y);
+     range[j][0]=min(range[j][0],depth[i]);range[j][1]=max(range[j][1],depth[i]);
+     if(owner[i]>0)over[j]++;
+     if((j==1&&(owner[i]==1&&rgbAtWaist(atop[i])||atop[i]==B||atop[i]==0xff217f86||atop[i]==0xff805f9f))||(j==3&&owner[i]==3)||depth[i]>front[i]){atop[i]=rgb[i];front[i]=depth[i];owner[i]=j+1;}
+    }
+    if(skin[i]>depth[i]&&!(rgb[i]!=0&&(j>=2||j==1||j==0&&(base[i]==G||base[i]==B||base[i]==0xff417ac1||base[i]==0xffdf6656)))){rgb[i]=base[i];depth[i]=skin[i];}
+   }
+   mini(sheet,picture(),j,312,440,parts[j]);
+  }
+  ImageIO.write(sheet,"jpg",new File("parts/"+name+".jpg"));
+  depth=front;rgb=atop;
+  for(int a:owner)if(a>0&&a<5)visible[a-1]++;
+  for(int j=0;j<4;j++){
+   int[] b=bounds[j];dim.printf("%s,%s,%s,%d,%d,%d,%d,%.3f,%.3f,%d,%d,%d%n",id,view,parts[j],b[0],b[1],b[2]-b[0]+1,b[3]-b[1]+1,range[j][0],range[j][1],area[j],visible[j],over[j]);
+  }
+  BufferedImage im=picture();ImageIO.write(im,"png",new File("art/"+name+".png"));
+  int jointsOut=0;
+  for(String[] l:links){
+   V from=proj(n(l[0])),to=proj(n(l[1]));int off=0;
+   for(int h=0;h<=20;h++)if(!inside(im,from.add(to.sub(from).m(h/20.)),2))off++;
+   if(off>0)issues.printf("%s,%s,%s,%d%n",id,view,l[1],off);
+  }
+  int miss=0;double maxErr=0;String worst="-";
+  for(int i=0;i<20;i++){
+   V z=proj(n(core[i]));if(!inside(im,z,2))miss++;
+   double err=len2(z.sub(proj(r(core[i]))).sub(proj(raw.get(ref[i])).sub(proj(idle.get(ref[i])))));if(err>maxErr){maxErr=err;worst=core[i];}
+  }
+  log.printf("%s,%s,%d,%.2f,%s%n",id,view,miss,maxErr,worst);
+  overlay(im);var pic=new BufferedImage(888,1190,1);mini(pic,im,0,888,1190,name+"   /   3D");ImageIO.write(pic,"jpg",new File("bones/"+name+".jpg"));
+ }
+ static double len2(V q){return hypot(q.x(),q.y());}
+ public static void main(String[] args)throws Exception{
+  Locale.setDefault(Locale.US);ImageIO.setUseCache(false);
+  Path dir=Path.of(args[0]);view=args[1];int idx=Arrays.asList(views).indexOf(view);
+  C=cos(idx*PI/4);D=sin(idx*PI/4);
+  for(String l:Files.readAllLines(dir.resolve("combined/coordinates.csv"))){String[] a=l.split(",");if(a[0].equals(view))rest.put(a[1],convert(a,2));}
+  for(String l:Files.readAllLines(dir.resolve("bones.csv")))if(!l.startsWith("parent"))links.add(l.split(","));
+  Map<String,V> front=new HashMap<>();
+  for(String l:Files.readAllLines(dir.resolve("combined/coordinates.csv"))){String[] a=l.split(",");if(a[0].equals("front"))front.put(a[1],convert(a,2));}
+  frontPalm=front.get("Rhand").sub(front.get("Rwrist"));
+  cloth=new PrintWriter(view+"-cloth.csv");
+  boots(dir.resolve("combined"),view);
+  issues=new PrintWriter(view+"-issues.csv");log=new PrintWriter(view+"-check.csv");dim=new PrintWriter(view+"-parts.csv");coords=new PrintWriter(view+"-xyz.csv");steps=new PrintWriter(view+"-steps.csv");
+  String[] names=Files.readString(Path.of("names.txt")).strip().split(" ");
+  Map<String,V> prev=null,vel=new HashMap<>();
+  var input=Files.readAllLines(Path.of("input.txt"));
+  for(String line:input){
+   String[] f=line.split(" ");
+   motion.put(f[0],new V[]{read(f,13+3*Arrays.asList(names).indexOf("Elbow.R")),read(f,13+3*Arrays.asList(names).indexOf("Wrist.R"))});
+  }
+  for(String line:input){
+   String[] a=line.split(" ");id=a[0];int frame=Integer.parseInt(id.split("-")[1]);
+   boolean draw=a[1].equals("1")&&(args.length==2||Arrays.asList(args).contains(id));
+   open=Double.parseDouble(a[2]);blink=Double.parseDouble(a[3]);hx=read(a,4);hy=read(a,7);hz=read(a,10);
+   wave=id.startsWith("wave")?ease(frame,31,40,53,63):0;reach=id.startsWith("explain")?ease(frame,17,24,26,33):0;
+   for(int i=0;i<names.length;i++)raw.put(names[i],read(a,13+3*i));
+   if(idle.isEmpty())idle.putAll(raw);
+   if(frame==0){prev=null;vel.clear();}
+   solve();double drift=0,speed=0,acc=0,gap=0,restErr=0;String fast="-",jerk="-";
+   for(String[] l:links)drift=max(drift,abs(len(n(l[0]).sub(n(l[1])))*K-Double.parseDouble(l[3])));
+   for(String side:sides)for(String[] pair:new String[][]{{"bend","elbow"},{"hose","ankle"},{"sockToe","toe"}})gap=max(gap,K*len(n(side+pair[0]).sub(n(side+pair[1]))));
+   for(String key:rest.keySet()){
+    V v=n(key);restErr=max(restErr,len(v.sub(r(key)))*K);
+    if(draw){V p=proj(v);coords.printf("%s,%s,%s,%.5f,%.5f,%.5f,%.3f,%.3f,%.3f%n",id,view,key,v.x()*K,1525-v.z()*K,-v.y()*K,p.x(),p.y(),p.z()*K);}
+    if(prev!=null){V d=v.sub(prev.get(key));if(len(d)*K>speed){speed=len(d)*K;fast=key;}
+     if(vel.containsKey(key)&&len(d.sub(vel.get(key)))*K>acc){acc=len(d.sub(vel.get(key)))*K;jerk=key;}vel.put(key,d);}
+   }
+   double hem=len(n("shirtHem").sub(n("tuck")))*K;
+   if(!(drift<1e-6&&gap<1e-5&&abs(hem-140)<1e-6))throw new AssertionError(id+" "+drift+" "+gap);
+   steps.printf("%s,%s,%.10f,%.10f,%.6f,%.4f,%s,%.4f,%s,%.5f%n",id,view,drift,gap,hem,speed,fast,acc,jerk,restErr);
+   prev=new HashMap<>(pose);
+   if(draw)renderPose();
+  }
+  for(PrintWriter writer:new PrintWriter[]{cloth,issues,log,dim,coords,steps})writer.close();
+ }
+}

@@ -140,6 +140,8 @@
 
 [制服動作原画 v7・6動作96時刻×8方向](development/uniform-motion-v7/README.md)
 
+[制服動作原画 v8・6動作96時刻×8方向](development/uniform-motion-v8/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
