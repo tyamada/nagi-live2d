@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 原画着色版v3の比較調査 v1
+
+[全511コマの比較と頭頂、帯、目の検証](development/trio-preview-v3-audit-v1/README.md)
+
 ## 素体・ヘアー・制服の合成確認動画 v3 原画着色版
 
 [6動作・全511コマの確認資料](development/trio-preview-v3/README.md)

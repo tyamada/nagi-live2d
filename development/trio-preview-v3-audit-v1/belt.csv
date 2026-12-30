@@ -1,0 +1,82 @@
+id,bandRows,pleatRows,shirtRows,centerLayers
+bow-000,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-001,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-002,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-003,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-004,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-005,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-006,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-007,32,152,76,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-008,33,151,76,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 606:skirt_Band 639:skirt_Pleat4
+bow-009,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-010,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-011,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-012,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-013,34,151,75,530:shirt_Placket 549:shirt_Button167 559:shirt_Placket 602:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-014,35,150,75,530:shirt_Placket 549:shirt_Button167 559:shirt_Placket 602:shirt_Button183 605:skirt_Band 640:skirt_Pleat4
+bow-015,35,150,75,530:shirt_Placket 549:shirt_Button167 559:shirt_Placket 602:shirt_Button183 605:skirt_Band 640:skirt_Pleat4
+bow-016,36,150,74,530:shirt_Placket 550:shirt_Button167 560:shirt_Placket 602:shirt_Button183 604:skirt_Band 640:skirt_Pleat4
+bow-017,36,150,74,530:shirt_Placket 550:shirt_Button167 560:shirt_Placket 603:shirt_Button183 604:skirt_Band 640:skirt_Pleat4
+bow-018,37,149,74,530:shirt_Placket 551:shirt_Button167 561:shirt_Placket 604:skirt_Band 641:skirt_Pleat4
+bow-019,39,148,73,530:shirt_Placket 552:shirt_Button167 562:shirt_Placket 603:skirt_Band 642:skirt_Pleat4
+bow-020,40,147,73,530:shirt_Placket 553:shirt_Button167 563:shirt_Placket 603:skirt_Band 643:skirt_Pleat4
+bow-021,42,146,72,530:shirt_Placket 555:shirt_Button167 564:shirt_Placket 602:skirt_Band 644:skirt_Pleat4
+bow-022,44,145,71,530:shirt_Placket 556:shirt_Button167 566:shirt_Placket 601:skirt_Band 645:skirt_Pleat4
+bow-023,45,144,71,530:shirt_Placket 558:shirt_Button167 568:shirt_Placket 601:skirt_Band 619:skirt_Pleat4 620:skirt_Band 647:skirt_Pleat4
+bow-024,46,144,70,530:shirt_Placket 561:shirt_Button167 570:shirt_Placket 600:skirt_Band 619:skirt_Pleat4 621:skirt_Band 648:skirt_Pleat4
+bow-025,48,143,69,530:shirt_Placket 563:shirt_Button167 573:shirt_Placket 599:skirt_Band 619:skirt_Pleat4 622:skirt_Band 650:skirt_Pleat4
+bow-026,49,142,69,530:shirt_Placket 565:shirt_Button167 575:shirt_Placket 599:skirt_Band 619:skirt_Pleat4 623:skirt_Band 652:skirt_Pleat4
+bow-027,50,142,68,530:shirt_Placket 568:shirt_Button167 577:shirt_Placket 598:skirt_Band 619:skirt_Pleat4 624:skirt_Band 653:skirt_Pleat4
+bow-028,51,142,67,530:shirt_Placket 570:shirt_Button167 580:shirt_Placket 597:skirt_Band 619:skirt_Pleat4 626:skirt_Band 655:skirt_Pleat4
+bow-029,52,141,67,530:shirt_Button151 532:shirt_Placket 573:shirt_Button167 582:shirt_Placket 597:skirt_Band 619:skirt_Pleat4 627:skirt_Band 657:skirt_Pleat4
+bow-030,51,143,66,530:shirt_Button151 536:shirt_Placket 576:shirt_Button167 586:shirt_Placket 596:skirt_Band 618:skirt_Pleat4 630:skirt_Band 659:skirt_Pleat4
+bow-031,51,143,66,530:shirt_Placket 532:shirt_Button151 541:shirt_Placket 580:shirt_Button167 589:shirt_Placket 596:skirt_Band 618:skirt_Pleat4 633:skirt_Band 662:skirt_Pleat4
+bow-032,52,143,65,530:shirt_Placket 537:shirt_Button151 546:shirt_Placket 584:shirt_Button167 593:shirt_Placket 595:skirt_Band 618:skirt_Pleat4 636:skirt_Band 665:skirt_Pleat4
+bow-033,51,144,65,530:shirt_Placket 542:shirt_Button151 551:shirt_Placket 589:shirt_Button167 595:skirt_Band 618:skirt_Pleat4 640:skirt_Band 668:skirt_Pleat4
+bow-034,51,144,65,530:shirt_Placket 547:shirt_Button151 556:shirt_Placket 593:shirt_Button167 595:skirt_Band 618:skirt_Pleat4 643:skirt_Band 671:skirt_Pleat4
+bow-035,51,145,64,530:shirt_Placket 552:shirt_Button151 561:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 646:skirt_Band 674:skirt_Pleat4
+bow-036,50,146,64,530:shirt_LTail 538:shirt_Placket 557:shirt_Button151 565:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 649:skirt_Band 676:skirt_Pleat4
+bow-037,50,146,64,530:shirt_Knot 532:shirt_LTail 545:shirt_Placket 561:shirt_Button151 569:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 651:skirt_Band 678:skirt_Pleat4
+bow-038,52,145,63,530:shirt_Knot 538:shirt_LTail 550:shirt_Placket 564:shirt_Button151 572:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 652:skirt_Band 680:skirt_Pleat4
+bow-039,52,145,63,530:shirt_Knot 542:shirt_LTail 554:shirt_Placket 566:shirt_Button151 574:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 653:skirt_Band 681:skirt_Pleat4
+bow-040,51,146,63,530:shirt_Knot 543:shirt_LTail 555:shirt_Placket 567:shirt_Button151 575:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 654:skirt_Band 681:skirt_Pleat4
+bow-041,51,146,63,530:shirt_Knot 543:shirt_LTail 554:shirt_Placket 567:shirt_Button151 575:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 654:skirt_Band 681:skirt_Pleat4
+bow-042,52,145,63,530:shirt_Knot 541:shirt_LTail 553:shirt_Placket 566:shirt_Button151 574:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 653:skirt_Band 681:skirt_Pleat4
+bow-043,52,145,63,530:shirt_Knot 538:shirt_LTail 550:shirt_Placket 564:shirt_Button151 572:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 652:skirt_Band 680:skirt_Pleat4
+bow-044,51,146,63,530:shirt_Knot 535:shirt_LTail 547:shirt_Placket 563:shirt_Button151 571:shirt_Placket 593:skirt_Band 617:skirt_Pleat4 652:skirt_Band 679:skirt_Pleat4
+bow-045,51,145,64,530:shirt_Knot 531:shirt_LTail 543:shirt_Placket 560:shirt_Button151 568:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 650:skirt_Band 678:skirt_Pleat4
+bow-046,51,145,64,530:shirt_LTail 539:shirt_Placket 558:shirt_Button151 566:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 649:skirt_Band 677:skirt_Pleat4
+bow-047,51,145,64,530:shirt_LTail 534:shirt_Placket 555:shirt_Button151 563:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 647:skirt_Band 675:skirt_Pleat4
+bow-048,52,144,64,530:shirt_Placket 552:shirt_Button151 560:shirt_Placket 594:skirt_Band 617:skirt_Pleat4 645:skirt_Band 674:skirt_Pleat4
+bow-049,52,143,65,530:shirt_Placket 548:shirt_Button151 557:shirt_Placket 594:shirt_Button167 595:skirt_Band 618:skirt_Pleat4 643:skirt_Band 672:skirt_Pleat4
+bow-050,52,143,65,530:shirt_Placket 545:shirt_Button151 554:shirt_Placket 591:shirt_Button167 595:skirt_Band 618:skirt_Pleat4 641:skirt_Band 670:skirt_Pleat4
+bow-051,52,143,65,530:shirt_Placket 541:shirt_Button151 550:shirt_Placket 588:shirt_Button167 595:skirt_Band 618:skirt_Pleat4 639:skirt_Band 668:skirt_Pleat4
+bow-052,52,143,65,530:shirt_Placket 538:shirt_Button151 547:shirt_Placket 585:shirt_Button167 594:shirt_Placket 595:skirt_Band 618:skirt_Pleat4 637:skirt_Band 666:skirt_Pleat4
+bow-053,51,143,66,530:shirt_Placket 534:shirt_Button151 544:shirt_Placket 583:shirt_Button167 592:shirt_Placket 596:skirt_Band 618:skirt_Pleat4 635:skirt_Band 664:skirt_Pleat4
+bow-054,52,142,66,530:shirt_Placket 531:shirt_Button151 540:shirt_Placket 580:shirt_Button167 589:shirt_Placket 596:skirt_Band 618:skirt_Pleat4 632:skirt_Band 662:skirt_Pleat4
+bow-055,52,142,66,530:shirt_Button151 537:shirt_Placket 577:shirt_Button167 586:shirt_Placket 596:skirt_Band 618:skirt_Pleat4 630:skirt_Band 660:skirt_Pleat4
+bow-056,52,141,67,530:shirt_Button151 534:shirt_Placket 575:shirt_Button167 584:shirt_Placket 597:skirt_Band 619:skirt_Pleat4 628:skirt_Band 658:skirt_Pleat4
+bow-057,52,141,67,530:shirt_Button151 531:shirt_Placket 572:shirt_Button167 581:shirt_Placket 597:skirt_Band 619:skirt_Pleat4 626:skirt_Band 656:skirt_Pleat4
+bow-058,50,142,68,530:shirt_Placket 569:shirt_Button167 578:shirt_Placket 598:skirt_Band 619:skirt_Pleat4 625:skirt_Band 654:skirt_Pleat4
+bow-059,49,142,69,530:shirt_Placket 566:shirt_Button167 575:shirt_Placket 599:skirt_Band 619:skirt_Pleat4 623:skirt_Band 652:skirt_Pleat4
+bow-060,47,144,69,530:shirt_Placket 562:shirt_Button167 572:shirt_Placket 599:skirt_Band 619:skirt_Pleat4 622:skirt_Band 649:skirt_Pleat4
+bow-061,45,145,70,530:shirt_Placket 559:shirt_Button167 569:shirt_Placket 600:skirt_Band 619:skirt_Pleat4 621:skirt_Band 647:skirt_Pleat4
+bow-062,43,146,71,530:shirt_Placket 557:shirt_Button167 567:shirt_Placket 601:skirt_Band 619:skirt_Pleat4 620:skirt_Band 645:skirt_Pleat4
+bow-063,42,146,72,530:shirt_Placket 555:shirt_Button167 565:shirt_Placket 602:skirt_Band 644:skirt_Pleat4
+bow-064,41,147,72,530:shirt_Placket 554:shirt_Button167 564:shirt_Placket 602:skirt_Band 643:skirt_Pleat4
+bow-065,40,147,73,530:shirt_Placket 553:shirt_Button167 563:shirt_Placket 603:skirt_Band 643:skirt_Pleat4
+bow-066,39,148,73,530:shirt_Placket 552:shirt_Button167 562:shirt_Placket 603:skirt_Band 642:skirt_Pleat4
+bow-067,39,148,73,530:shirt_Placket 552:shirt_Button167 562:shirt_Placket 603:skirt_Band 642:skirt_Pleat4
+bow-068,37,149,74,530:shirt_Placket 551:shirt_Button167 561:shirt_Placket 604:skirt_Band 641:skirt_Pleat4
+bow-069,37,149,74,530:shirt_Placket 550:shirt_Button167 560:shirt_Placket 603:shirt_Button183 604:skirt_Band 641:skirt_Pleat4
+bow-070,36,150,74,530:shirt_Placket 550:shirt_Button167 560:shirt_Placket 603:shirt_Button183 604:skirt_Band 640:skirt_Pleat4
+bow-071,35,150,75,530:shirt_Placket 549:shirt_Button167 559:shirt_Placket 602:shirt_Button183 605:skirt_Band 640:skirt_Pleat4
+bow-072,34,151,75,530:shirt_Placket 549:shirt_Button167 559:shirt_Placket 602:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-073,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-074,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-075,34,151,75,530:shirt_Placket 548:shirt_Button167 558:shirt_Placket 601:shirt_Button183 605:skirt_Band 639:skirt_Pleat4
+bow-076,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-077,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-078,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-079,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
+bow-080,32,152,76,530:shirt_Placket 547:shirt_Button167 557:shirt_Placket 600:shirt_Button183 606:skirt_Band 638:skirt_Pleat4
