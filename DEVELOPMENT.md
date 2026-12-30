@@ -24,6 +24,10 @@
 
 [左右の斜め前・側面・斜め後ろ・背面の比較結果](development/trio-angles-v1/README.md)
 
+## 原画着色版 8方向の確認動画 v2
+
+[正面・左右の斜め前・側面・斜め後ろ・背面の比較結果](development/trio-angles-v2/README.md)
+
 ## 素体・ヘアー・制服の合成確認動画 v3 原画着色版
 
 [6動作・全511コマの確認資料](development/trio-preview-v3/README.md)

@@ -1,0 +1,18 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凪｜原画着色版・8方向</title>
+<style>body{background:#edf2f6;color:#173148;font:16px/1.5 Meiryo,sans-serif;margin:1em auto;max-width:1200px;padding:0 2%}h1{font-size:1.4em}button,select{border:1px solid #91a6ba;border-radius:6px;font:inherit;background:white;padding:.3em .7em;color:inherit;cursor:pointer;margin:.2em}button.on{background:#125e67;color:white}video{width:100%;height:65vh;background:white;display:block;margin:.5em 0}output{font-variant-numeric:tabular-nums}small{display:block;margin-top:1em}</style>
+<h1>瀬尾 凪　原画着色版 ｜ 8方向 v2</h1>
+<nav></nav><video controls playsinline src="Nagi-8views.mp4"></video>
+<select aria-label="表示方向"></select><button id="prev">−1コマ</button><button id="next">＋1コマ</button> <output></output>
+<small>比較では左が最寄りの原画、右が映像。Fは各動作の先頭から数えたコマ番号です。後方3方向は「お礼」以外、部位別の色分け原画で輪郭を確認できます。<br>© 2026 こまいろ日和 ／ 校内くらし試作部　<a href="../../LICENSE.md">CC BY 4.0</a></small>
+<script>
+const v=document.querySelector('video'),s=document.querySelector('select'),start=[0,82,167,248,351,448],names='あいさつ 説明 お礼 左右の重心移動 顔の左右往復 口の開閉'.split(' ');
+let current=()=>Math.min(510,Math.floor(v.currentTime*30+.0001));
+function go(f){v.currentTime=(Math.max(0,Math.min(510,f))+.1)/30}
+names.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>go(start[i]);document.querySelector('nav').append(b)});
+'8方向 原画比較 正面 左前45° 右前45° 左側面 右側面 左後ろ45° 右後ろ45° 背面'.split(' ').forEach((n,i)=>s.add(new Option(n,'Nagi-8views compare front left45 right45 left90 right90 left135 right135 back'.split(' ')[i])));
+s.onchange=()=>{let f=current(),play=!v.paused;v.onloadedmetadata=()=>{go(f);if(play)v.play()};v.src=s.value+'.mp4'};
+function step(n){v.pause();go(current()+n)}
+document.querySelector('#prev').onclick=()=>step(-1);document.querySelector('#next').onclick=()=>step(1);
+function update(){let f=current(),i=start.filter(a=>a<=f).length-1;document.querySelector('output').value=names[i]+'  F'+(f-start[i])+'   '+((f-start[i])/30).toFixed(3)+' 秒';document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));requestAnimationFrame(update)}update()
+</script></html>
