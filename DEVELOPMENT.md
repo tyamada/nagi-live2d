@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 素体・ヘアー・制服の合成確認動画 v2
+
+[6動作・全511コマの確認資料](development/trio-preview-v2/README.md)
+
 ## お礼のImageGen参照原画 v16
 
 [主要5時刻の8方向原画と髪の位置関係](development/hair-bow-imagegen-v16/README.md)。全40枚を比較。

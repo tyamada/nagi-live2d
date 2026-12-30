@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[素体・ヘアー・制服の合成確認動画 v2（6動作）](development/trio-preview-v2/README.md)
+
 [ヘアー動作原画 お礼のImageGen参照原画 v16・横髪の補正とF34→35の移動量、F42の二階差分、全81コマ・80区間の検査](development/hair-bow-imagegen-v16/README.md)
 
 [ヘアー動作原画 お礼のImageGen参照原画 v15・横髪の補正とF73→74の移動量、F68の二階差分、全81コマ・80区間の検査](development/hair-bow-imagegen-v15/README.md)
