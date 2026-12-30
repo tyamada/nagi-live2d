@@ -20,6 +20,10 @@
 
 [全511コマの比較と袖の境界、前髪、顎の輪郭の検証](development/trio-preview-v7/README.md)
 
+## 原画着色版 7方向の確認動画 v1
+
+[左右の斜め前・側面・斜め後ろ・背面の比較結果](development/trio-angles-v1/README.md)
+
 ## 素体・ヘアー・制服の合成確認動画 v3 原画着色版
 
 [6動作・全511コマの確認資料](development/trio-preview-v3/README.md)
