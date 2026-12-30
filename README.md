@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[制服メッシュ v6・袖の補完と素体・髪・制服の合成動画](development/uniform-mesh-v6/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
