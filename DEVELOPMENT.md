@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## お礼のImageGen参照原画 v16
+
+[主要5時刻の8方向原画と髪の位置関係](development/hair-bow-imagegen-v16/README.md)。全40枚を比較。
+
 ## お礼のImageGen参照原画 v15
 
 [主要5時刻の8方向原画と髪の位置関係](development/hair-bow-imagegen-v15/README.md)。全40枚を比較。

@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 お礼のImageGen参照原画 v16・横髪の補正とF34→35の移動量、F42の二階差分、全81コマ・80区間の検査](development/hair-bow-imagegen-v16/README.md)
+
 [ヘアー動作原画 お礼のImageGen参照原画 v15・横髪の補正とF73→74の移動量、F68の二階差分、全81コマ・80区間の検査](development/hair-bow-imagegen-v15/README.md)
 
 [ヘアー動作原画 お礼のImageGen参照原画 v14・横髪の補正とF72→73の移動量、F69の二階差分、全81コマ・80区間の検査](development/hair-bow-imagegen-v14/README.md)
