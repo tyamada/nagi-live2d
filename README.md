@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 お礼のImageGen参照原画 v3・奥の毛束と左右の前傾](development/hair-bow-imagegen-v3/README.md)
+
 [ヘアー動作原画 お礼のImageGen参照原画 v2・横髪と前傾の修正](development/hair-bow-imagegen-v2/README.md)
 
 [ヘアー動作原画 お礼のImageGen参照原画 v1・5時刻40枚](development/hair-bow-imagegen-v1/README.md)
