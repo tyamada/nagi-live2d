@@ -58,6 +58,8 @@
 
 [制服モデルの待機原画 v27・8方向32枚](development/uniform-model-v27/README.md)
 
+[制服モデルの待機原画 v28・8方向32枚](development/uniform-model-v28/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
