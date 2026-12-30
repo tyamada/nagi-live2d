@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 お礼のImageGen参照原画 v6・最深点と復帰時の髪と姿勢](development/hair-bow-imagegen-v6/README.md)
+
 [ヘアー動作原画 お礼のImageGen参照原画 v5・復帰時の頭部と横髪](development/hair-bow-imagegen-v5/README.md)
 
 [ヘアー動作原画 お礼のImageGen参照原画 v4・毛先の高さと復帰姿勢](development/hair-bow-imagegen-v4/README.md)
