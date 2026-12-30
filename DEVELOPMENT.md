@@ -24,6 +24,10 @@
 
 [左右の斜め前・側面・斜め後ろ・背面の比較結果](development/trio-angles-v1/README.md)
 
+## 8方向の比較用原画 v1
+
+[主要96時刻の原画台帳と収録範囲](development/trio-key-art-v1/README.md)
+
 ## 原画着色版 8方向の確認動画 v2
 
 [正面・左右の斜め前・側面・斜め後ろ・背面の比較結果](development/trio-angles-v2/README.md)
