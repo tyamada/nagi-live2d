@@ -1,0 +1,7 @@
+motion,frames,framesWithVoid,largestArmSkirtVoid,largestOtherVoid,minOverlap,maxOverlap,minHemCover,maxHemCover,minRCuffOverlap
+wave,82,59,0,2,83427,87920,26094,26094,92
+explain,85,74,0,2,85345,87920,26094,26094,128
+bow,81,69,485,3,87919,100355,25510,26543,280
+shift,103,27,0,1,87919,88010,26094,26186,304
+turn,97,0,0,0,87920,87920,26094,26094,304
+mouth,63,0,0,0,87920,87920,26094,26094,304

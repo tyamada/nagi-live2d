@@ -1,0 +1,225 @@
+package uniform;
+import com.live2d.cubism.doc.model.*;
+import com.live2d.cubism.doc.model.id.*;
+import com.live2d.cubism.doc.model.param.*;
+import com.live2d.cubism.doc.model.deformer.warp.*;
+import com.live2d.cubism.doc.model.deformer.rotation.*;
+import com.live2d.cubism.doc.model.drawable.artMesh.*;
+import com.live2d.cubism.doc.model.extension.textureInput.*;
+import com.live2d.cubism.doc.model.texture.modelImage.CModelImage;
+import com.live2d.cubism.doc.model.texture.textureAtlas.CTextureAtlas;
+import com.live2d.doc.CoordType;
+import com.live2d.graphics.CImageResource;
+import com.live2d.graphics3d.editableMesh.*;
+import com.live2d.graphics3d.rendering.RenderType;
+import com.live2d.graphics3d.type.GVector2;
+import com.live2d.type.*;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.nio.file.*;
+import java.util.*;
+import java.io.*;
+import javax.imageio.ImageIO;
+
+public class Weave {
+ static final double S=1442./1521;
+ static float X(double a){return (float)(592+(a-496)*S);}
+ static float Y(double b){return (float)(1529+(b-1525)*S);}
+ static String[] ids;
+ static CModelSource doc,base,bent;
+ static CModel idle,bow;
+ static CTextureAtlas atlas;
+ static int left=8,top=8,rowH;
+ static void apply(CModelSource src,CModel ins,String line){
+  String[] fields=line.split(" ");
+  for(int i=0;i<ids.length;i++)ins.getParameterSet().setValue(new CParameterId(ids[i]),Float.parseFloat(fields[i+1]));
+  src.updateModelInstances();
+ }
+ static double mix(double a,double b,double t){return a+(b-a)*Math.max(0,Math.min(1,t));}
+ static double dy(String name){
+  var id=new CDeformerId("GridU_"+name);
+  int ix=name.equals("pleat00Band")?9:11;
+  return ((CWarpDeformer)bow.getDeformer(id)).getCalculatedForm().getPositions()[ix]-((CWarpDeformer)idle.getDeformer(id)).getCalculatedForm().getPositions()[ix];
+ }
+ static double arc(double x,double y,boolean belt){
+  double t=Math.max(0,Math.min(1,(y-616)/278)),u=Math.abs(x-496)/mix(95,155,t);
+  double v=Math.min(4,Math.asin(Math.min(1,u))*8/Math.PI);
+  int k=Math.min(3,(int)v);
+  String suffix=belt?"Band":"Hem";
+  return mix(dy("pleat0"+k+suffix),dy("pleat0"+(k+1)+suffix),v-k);
+ }
+ static double bend(String name,double x,double y){
+  if(name.startsWith("skirt"))return mix(arc(x,y,true),arc(x,y,false),(y-619)/119);
+  double side=Math.min(1,Math.abs(x-496)/114.);
+  double shoulder=mix(dy("collar"),dy("Ryoke"),side);
+  double chest=mix(dy("placket"),dy("chest"),side);
+  double waist=mix(dy("tuck"),dy("seam2"),side*side);
+  if(y<460)return mix(shoulder,chest,(y-351)/109);
+  if(y<606)return mix(chest,waist,(y-460)/146);
+  return mix(waist,mix(dy("shirtHem"),dy("hidden2"),side*side),(y-606)/140);
+ }
+ static class Panel{
+  String name,parent;int x,y,w,h,tx,ty,index;CDrawableId id;int[] rgba,tri;float[] uv;
+  boolean flex;
+  Panel(String row,DataInputStream f)throws Exception{
+   String[] a=row.split(",");index=Integer.parseInt(a[0]);name=a[1];id=new CDrawableId("Uniform_"+name);
+   x=Integer.parseInt(a[2]);y=Integer.parseInt(a[3]);w=Integer.parseInt(a[4]);h=Integer.parseInt(a[5]);
+   parent=a[7].split(" ")[0];
+   if(name.endsWith("UpperArm"))parent=a[7].split(" ")[1];
+   flex=name.startsWith("skirt")||name.matches("shirt_.*(Chest|Waist|Yoke|HiddenHem|Placket|Button[0-9]+)");
+   if(name.equals("shirt_Placket")||name.endsWith("Button135"))parent="GridU_chest";
+   if(name.startsWith("skirt_"))parent="GridU_pleat00Band";
+   if(name.endsWith("Waist"))parent="GridU_chest";
+   rgba=new int[w*h];
+   for(int shift:new int[]{16,8,0,24})for(int i=0;i<w*h;i++)rgba[i]|=f.readUnsignedByte()<<shift;
+  }
+  int order(){return 200+index+(name.matches("shirt_[RL](Forearm|Wrist|Cuff|Snap)")?100:0);}
+  void build(){
+   if(left+w+8>2048){left=8;top+=rowH+16;rowH=0;}
+   tx=left;ty=top;rowH=Math.max(rowH,h);left+=w+16;
+   if(top+h>2040)throw new Error();
+   var im=new BufferedImage(w,h,2);im.setRGB(0,0,w,h,rgba,0,w);
+   var tex=CModelImage.Companion.a(doc,name,new CImageResource(im,false),"Uniform",new CModelImageGuid(UUID.randomUUID()));
+   var entry=new CTextureAtlas.ModelImageEntry(atlas,tex.getGuid(),new CAffine());
+   entry.setupWithModelImageLocalToAtlasTransform(new CAffine(AffineTransform.getTranslateInstance(tx,ty)));
+   atlas.getModelImages().add(entry);
+   var mesh=new CArtMeshSource(doc);mesh.setId(id);mesh.setLocalName(name);
+   var anchor=new CDeformerId(parent);
+   mesh.setTargetDeformerGuid(doc.getDeformerSource(anchor).getGuid());
+   doc.getRootPart().addChild(mesh,doc.getRootPart().getChildren().size());
+   var ext=new CTextureInputExtension(mesh);mesh.addExtension(ext,0);
+   ext.addTextureInput(new CTextureInput_ModelImage(ext,tex));
+   var region=new CTextureInput_TextureAtlasRegion(ext,atlas);
+   region.setAtlasLocalToCanvasTransform(new CAffine(new AffineTransform(S,0,0,S,X(x-tx),Y(y-ty))));
+   ext.addTextureInput(region);ext.setCurrentTextureInputData(region);
+   mesh.setTextureState(com.live2d.cubism.doc.model.drawable.TextureState.TEXTURE_ATLAS);mesh.setVisible(true);
+   var edit=new GEditableMesh2();edit.setCoordType(new CoordType("Canvas"));edit.setUseDelaunayTriangulation(false);
+   int pitch=name.endsWith("Elbow")?5:Math.min(12,Math.max(4,Math.min(w,h)/6)),nx=(w+pitch-1)/pitch,ny=(h+pitch-1)/pitch;
+   var pts=new LinkedHashMap<Integer,Integer>();var tris=new ArrayList<Integer>();var edges=new TreeSet<Long>();
+   for(int j=0;j<ny;j++)for(int i=0;i<nx;i++){
+    int l=w*i/nx,r=w*(i+1)/nx,t=h*j/ny,b=h*(j+1)/ny;
+    boolean hit=false;for(int u=t;u<b&&!hit;u++)for(int v=l;v<r;v++)if(rgba[u*w+v]>>>24!=0){hit=true;break;}
+    if(!hit)continue;
+    int[] corners={l+t*512,r+t*512,r+b*512,l+b*512};
+    int[] ix=new int[4];for(int k=0;k<4;k++)ix[k]=pts.computeIfAbsent(corners[k],v->pts.size());
+    int off=(i+j)%2;
+    for(int k:new int[]{0,1,2,2,3,0})tris.add(ix[(k+off)%4]);
+    for(int k=0;k<5;k++){
+     int a=ix[(k+off)%4],b2=ix[(k+off+(k==4?2:1))%4];
+     edges.add(((long)Math.min(a,b2)<<32)|Math.max(a,b2));
+    }
+   }
+   tri=tris.stream().mapToInt(n->n).toArray();uv=new float[pts.size()*2];float[] local=uv.clone(),low=uv.clone(),rounded=uv.clone(),folded=uv.clone();
+   for(var e:pts.entrySet()){
+    int u=x+e.getKey()%512,v=y+e.getKey()/512,i=e.getValue();
+    float a=X(u),b=Y(v);uv[i*2]=a;uv[i*2+1]=b;
+    edit.addPoint(a,b,MPoint2.PointType.NORMAL,i+1);
+    var q=idle.getDeformer(anchor).transformCanvasToLocal(new GVector2(a,b),new GVector2(),0);
+    local[i*2]=q.getX();local[i*2+1]=q.getY();
+    if(name.endsWith("Elbow")){
+     boolean right=name.contains("_R");
+     double end=mix(0,1,(v-598)/39.);
+     double center=(right?362:630)+(right?-1:1)*.24*(v-605);
+     double radial=Math.min(1,Math.abs(u-center)/33);
+     double drop=(15*radial*radial+3)*end;
+     double px=center+(u-center)*(1-.27*end*end)+(right?1:-1)*drop*.24;
+     var adj=idle.getDeformer(anchor).transformCanvasToLocal(new GVector2(X(px),Y(v-drop)),new GVector2(),0);
+     rounded[i*2]=adj.getX();rounded[i*2+1]=adj.getY();
+     double theta=Math.toRadians(right?-32.24:17.09)*mix(0,1,(v-591)/38.);
+     double cx=right?361.84:630.16,cy=605;
+     double xx=cx+(u-cx)*Math.cos(theta)-(v-cy)*Math.sin(theta);
+     double yy=cy+(u-cx)*Math.sin(theta)+(v-cy)*Math.cos(theta);
+     adj=idle.getDeformer(anchor).transformCanvasToLocal(new GVector2(X(xx),Y(yy)),new GVector2(),0);
+     folded[i*2]=adj.getX();folded[i*2+1]=adj.getY();
+    }
+    if(flex){
+     q=bow.getDeformer(anchor).transformCanvasToLocal(new GVector2(a,(float)(b+bend(name,u,v))),new GVector2(),0);
+     low[i*2]=q.getX();low[i*2+1]=q.getY();
+    }
+   }
+   for(long pair:edges)edit.addEdge((int)(pair>>32),(int)pair,MEdge.EdgeType.USER_TRIANGULATION,false,false);
+   edit.setNextPointUid(pts.size()+1);mesh.setEditableMesh(edit);mesh.setUvs(uv);mesh.setPositions(uv.clone());mesh.setIndices(tri);
+   var form=new CArtMeshForm(mesh,order(),1,local,new CoordType("DeformerLocal"));
+   mesh.getKeyforms().add(form);var grid=mesh.getKeyformGridSource();grid.setInitialKeyform(form.getGuid());form.setup(doc,mesh);grid.setup(mesh);
+   if(name.endsWith("Elbow")){
+    String driver=name.contains("_R")?"ParamU_Turn_ClothRforearm":"ParamU_Turn_Lforearm";
+    var joint=doc.getParameterSourceSet().getSources().stream().filter(z->z.getId().toString().equals(driver)).findFirst().orElseThrow();
+    grid.addKey(0,joint.getGuid());grid.addKey(1,joint.getGuid());
+    if(joint.getMinValue()<0)grid.addKey(joint.getMinValue(),joint.getGuid());
+    for(var key:grid.getKeyformsOnGrid())for(var q:key.a().a()){
+     float amount=1;float[] target=q.getValue()==0?local:q.getValue()<0||name.endsWith("LElbow")?folded:rounded;var val=local.clone();
+     for(int i=0;i<val.length;i++)val[i]+=amount*(target[i]-val[i]);
+     mesh.getKeyForm(key.b()).setPositions(val);
+    }
+   }
+   if(flex){
+    var par=doc.getParameterSourceSet().getSources().stream().filter(z->z.getId().toString().equals("ParamU_Lift_pleat00Band")).findFirst().orElseThrow();
+    grid.addKey(0,par.getGuid());grid.addKey(1,par.getGuid());
+    for(var key:grid.getKeyformsOnGrid())for(var q:key.a().a())mesh.getKeyForm(key.b()).setPositions(q.getValue()>0?low:local);
+   }
+  }
+ }
+ static void update(CTextureAtlas t)throws Exception{
+  var api=Class.forName("com.live2d.util.a.a");
+  t.getClass().getMethod("updateTexture",boolean.class,boolean.class,api).invoke(t,true,true,api.getMethod("e").invoke(null));
+ }
+ static void run(Path dev)throws Exception{
+  Locale.setDefault(Locale.ROOT);
+  var ps=dev.resolve("uniform-parts-v1");var rig=dev.resolve("uniform-rig-v1/NagiUniformRig.cmo3").toFile();
+  var panels=new ArrayList<Panel>();var rows=Files.readAllLines(ps.resolve("layers.csv"));rows.remove(0);
+  try(var f=new DataInputStream(new BufferedInputStream(new FileInputStream("pixels.bin")))){
+   for(var row:rows)panels.add(new Panel(row,f));
+  }
+  var poses=Files.readAllLines(Path.of("poses.txt"));ids=poses.remove(0).split(" ");
+  int control=Arrays.asList(ids).indexOf("ParamU_Lift_pleat00Band")+1;
+  base=CModelSource.Companion.a(rig,false);idle=base.createModelInstance(RenderType.NORMAL);base.updateModelInstances();
+  bent=CModelSource.Companion.a(rig,false);bow=bent.createModelInstance(RenderType.NORMAL);
+  apply(bent,bow,poses.stream().filter(line->line.startsWith("bow-")&&Float.parseFloat(line.split(" ")[control])==1).findFirst().orElseThrow());
+  doc=CModelSource.Companion.a(rig,false);atlas=new CTextureAtlas(doc,"Uniform",2048,2048);doc.getTextureManager().addTextureAtlas(atlas,0);
+  for(var p:panels)p.build();
+  doc.setup();update(atlas);
+  var out=new File("NagiUniformMesh-v1.cmo3");
+  if(!doc.saveModel(out,false))throw new IOException("save");
+  doc=CModelSource.Companion.a(out,false);var live=doc.createModelInstance(RenderType.NORMAL);doc.updateModelInstances();
+  var cache=doc.getTextureManager().getTextureAtlases().get(0);
+  if(cache.getCachedAtlasImage()==null)update(cache);
+  cache.getCachedAtlasImage().getImage().writeImage(new File("atlas.png"));
+  var img=ImageIO.read(new File("atlas.png"));
+  if(live.getAllDeformers().size()!=319||doc.getParameterSourceSet().getSources().size()!=258)throw new Error("rig");
+  try(var log=new PrintWriter("mesh.csv");var bin=new DataOutputStream(new BufferedOutputStream(new FileOutputStream("vertices.bin")))){
+   log.println("name,parent,order,vertices,triangles,atlasX,atlasY,textureDiff,idleMaxPx,bowCorrection");
+   for(var p:panels){
+    var mesh=live.getArtMesh(p.id);var src=mesh.getSource();
+    if(!Arrays.equals(src.getIndices(),p.tri)||!Arrays.equals(src.getUvs(),p.uv))throw new Error(p.name);
+    int diff=0;double max=0;
+    var pos=mesh.getCalculatedForm().getPositions();
+    for(int i=0;i<pos.length;i++){max=Math.max(max,Math.abs(p.uv[i]-pos[i]));bin.writeFloat(p.uv[i]);}
+    for(int i:p.tri)bin.writeInt(i);
+    for(int i=0;i<p.rgba.length;i++){
+     int c=img.getRGB(p.tx+i%p.w,p.ty+i/p.w);
+     if(c!=p.rgba[i]&&((c|p.rgba[i])>>>24)!=0)diff++;
+    }
+    log.println(p.name+","+p.parent+","+p.order()+","+p.uv.length/2+","+p.tri.length/3+","+p.tx+","+p.ty+","+diff+","+max+","+p.flex);
+   }
+   if(poses.size()!=511)throw new Error();
+   for(String line:poses){
+    apply(base,idle,line);apply(doc,live,line);
+    for(var d:idle.getAllDeformers()){
+     var copy=live.getDeformer(d.getId());
+     if(d instanceof CWarpDeformer w){
+      if(!Arrays.equals(w.getCalculatedForm().getPositions(),((CWarpDeformer)copy).getCalculatedForm().getPositions()))throw new Error("warp");
+     }else{
+      var a=((CRotationDeformer)d).getCalculatedForm();var b=((CRotationDeformer)copy).getCalculatedForm();
+      if(a.getOriginX()!=b.getOriginX()||a.getOriginY()!=b.getOriginY()||a.getScale()!=b.getScale()||a.getAngle()!=b.getAngle())throw new Error("axis");
+     }
+    }
+    for(var p:panels){if(live.getArtMesh(p.id).getCalculatedForm().getDrawOrder()!=p.order())throw new Error("order");}
+    for(var p:panels)for(float x:live.getArtMesh(p.id).getCalculatedForm().getPositions()){
+     if(!Float.isFinite(x))throw new Error(line.substring(0,10));bin.writeFloat(x);
+    }
+   }
+   System.out.println("PASS 511 x 319");
+  }
+ }
+ public static void main(String[] args){try{run(Path.of(args[0]));System.exit(0);}catch(Throwable e){e.printStackTrace();System.exit(1);}}
+}
