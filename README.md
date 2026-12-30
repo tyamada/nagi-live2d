@@ -168,6 +168,8 @@
 
 [制服メッシュ v3・右肩、上腕、手首とお礼の調整](development/uniform-mesh-v3/README.md)
 
+[制服メッシュ v4・左上腕とお礼の調整、素体との合成](development/uniform-mesh-v4/README.md)
+
 | 制作資料 | 内容 |
 |---|---|
 | [3Dボーン v2](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/) | 6つの動作、編集用モデル、分割PSD、[確認用ZIP](development/nagi-fullbody-new-art-v3-phase-3-v1/3d-bone-v2/nagi-3d-bone-v2-VTS.zip) |
