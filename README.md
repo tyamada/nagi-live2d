@@ -172,6 +172,8 @@
 
 [制服メッシュ v5・袖と肩の調整、手の重なり順](development/uniform-mesh-v5/README.md)
 
+[ヘアー動作原画 v13・お礼の左右側面と輪郭差27組の補正](development/hair-motion-v13/README.md)
+
 [ヘアー動作原画 v12・お礼の後ろ髪の湾曲断面と原画の比較](development/hair-motion-v12/README.md)
 
 [ヘアー動作原画 v11・お礼の後ろ髪・待機付近と起き上がりの補正](development/hair-motion-v11/README.md)
