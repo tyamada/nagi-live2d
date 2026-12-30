@@ -1,0 +1,17 @@
+sourceSide,sourceName,matchedBone,asLabelledPx,matchedPx,sourceFar,estimatedFar
+L,肩,Rshoulder,178.08,9.58,true,false
+L,肘,Relbow,189.30,4.86,true,false
+L,手首,Rwrist,233.32,9.79,true,false
+L,手,Rhand,258.31,8.88,true,false
+L,股,Rhip,112.33,14.15,true,false
+L,膝,Rknee,64.05,25.56,true,false
+L,足首,Rankle,51.62,8.51,true,false
+L,足先,Rtoe,66.27,0.00,true,false
+R,肩,Lshoulder,152.64,16.28,false,true
+R,肘,Lelbow,184.69,7.03,false,true
+R,手首,Lwrist,233.45,3.22,false,true
+R,手,Lhand,258.85,0.32,false,true
+R,股,Lhip,99.02,0.71,false,true
+R,膝,Lknee,102.71,16.02,false,true
+R,足首,Lankle,52.05,0.38,false,true
+R,足先,Ltoe,66.27,0.00,false,true
