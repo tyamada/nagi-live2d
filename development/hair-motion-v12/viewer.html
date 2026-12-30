@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>凪 ｜ お礼・後ろ髪の断面</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f7;color:#17334a;font:16px/1.65 "Yu Gothic",sans-serif;max-width:1120px;margin:auto;padding:3vw}h1{font-size:clamp(23px,3vw,36px);margin:4px 0 15px}small{letter-spacing:.13em;color:#497275}main{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}section{background:white;border-radius:14px;padding:22px;min-width:0}select{font:inherit;background:white;color:inherit;border:1px solid #afc4ca;padding:6px;border-radius:6px;margin:3px 10px 18px 4px}canvas{width:100%;display:block}img{width:100%;display:block}p{font-size:14px;color:#456174}b{color:#007673}strong{color:#b75a31}h2{margin:0;font-size:18px}table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #dfebea}th:first-child,td:first-child{text-align:left}@media(max-width:760px){main{grid-template-columns:1fr}}
+</style>
+<small>瀬尾 凪　/　ヘアー動作原画 v12</small><h1>お礼　後ろ髪の断面と原画</h1>
+<label>方向<select id="v"></select></label><label>骨<select id="k"></select></label><label>断面<select id="j"></select></label><label>時刻<select id="f"></select></label>
+<main><section><h2>中心線から後方への補正量（cm）</h2><p><strong>破線　v11</strong>　　<b>実線　v12</b></p><canvas width="960" height="540" id="graph"></canvas>
+<p>幅を8等分した位置。横軸は毛束の左端から右端。断面0は根元、17は毛先です。補正量は全時刻共通です。</p>
+<h2 id="label"></h2><table><thead><tr><th>平均絶対差</th><th>v11</th><th>v12</th></tr></thead><tbody id="stats"></tbody></table><p>選んだ毛束の頭部全体で、両版の投影と原画が重なる高さを比較。単位はpxです。</p></section>
+<section><h2>ボーン重ね合わせ</h2><a id="file"><img id="pic" alt="選択時刻と方向のボーン重ね合わせ"></a><p>画像を選ぶと全身を原寸で確認できます。<a id="plain">原画のみ</a></p></section></main>
+<script>
+const [D,C,B]=DATA_HERE;
+const el=id=>document.getElementById(id);
+function fill(id,opts,val){let m=el(id);opts.forEach(([a,b])=>m.add(new Option(b,a)));m.value=val;m.onchange=show}
+fill('v','front left45 left90 left135 back right135 right90 right45'.split(' ').map((a,i)=>[a,'正面 左前45° 左側面 左後ろ45° 背面 右後ろ45° 右側面 右前45°'.split(' ')[i]]),'left90');
+fill('j',Array.from({length:18},(_,i)=>[i,i]),3);
+fill('k',Array.from({length:10},(_,i)=>['B'+(i+1),'B'+(i+1)]),'B2');
+fill('f',[16,28,40,56,64].map(i=>['bow-0'+i,'F'+i+'　'+(i/30).toFixed(3)+'秒']),'bow-040');
+function show(){
+const [v,k,j,f]=['v','k','j','f'].map(n=>el(n).value),key=v+'-'+k,data=D[key][j],a=B[key],q=C[v+'-'+a+'-'+f],path=f+'-'+v+'.png';
+el('file').href=el('pic').src='bones/'+path;el('plain').href='art/'+path;
+el('label').textContent='原画の '+a+' と投影の差';
+el('stats').innerHTML=['左右の輪郭','中央位置','幅'].map((n,i)=>'<tr><td>'+n+'</td><td>'+q[2*i].toFixed(2)+'</td><td>'+q[2*i+1].toFixed(2)+'</td></tr>').join('');
+let ctx=el('graph').getContext('2d');ctx.clearRect(0,0,960,540);ctx.font='26px sans-serif';ctx.fillStyle='#466072';ctx.setLineDash([]);
+for(let y=0;y<=7;y++){ctx.fillText(y,16,486-62*y);ctx.fillStyle='#e0e9e9';ctx.fillRect(60,478-62*y,850,2);ctx.fillStyle='#466072'}
+for(let n=0;n<=8;n++)ctx.fillText(n,53+105*n,522);
+for(let m of [0,1]){ctx.strokeStyle=ctx.fillStyle=m?'#007673':'#bb5a31';ctx.lineWidth=5;ctx.setLineDash(m?[]:[16,10]);ctx.beginPath();data.forEach((r,i)=>ctx.lineTo(60+i*105,478-r[m]*62));ctx.stroke();data.forEach((r,i)=>{ctx.beginPath();ctx.arc(60+i*105,478-r[m]*62,6,0,Math.PI*2);ctx.fill()})}
+}show();
+</script></html>
