@@ -1,0 +1,6 @@
+group,diffPixels,alphaDiffPixels,maxAlpha,maxRGB,visibleDiffPixels,maxOnWhite
+socks,34,32,3,170,34,2
+shoes,14,14,3,128,14,2
+shirt,41,34,3,170,41,3
+skirt,17,17,3,170,17,2
+uniform,91,88,6,128,91,4
