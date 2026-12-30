@@ -180,6 +180,8 @@
 
 [原画着色版v6と原画比較（6動作・全511コマ）](development/trio-preview-v6/README.md)
 
+[原画着色版v7と原画比較（6動作・全511コマ）](development/trio-preview-v7/README.md)
+
 [素体・ヘアー・制服の合成確認動画 v3（原画着色版・6動作）](development/trio-preview-v3/README.md)
 
 [素体・ヘアー・制服の合成確認動画 v2（6動作）](development/trio-preview-v2/README.md)
