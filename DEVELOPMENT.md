@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## お礼のImageGen参照原画 v1
+
+[主要5時刻の8方向原画と髪の位置関係](development/hair-bow-imagegen-v1/README.md)。全40枚を比較。
+
 ## ヘアー動作原画 v15
 
 [お礼の後ろ髪の側面補正と身体表面の再検査](development/hair-motion-v15/README.md)。推定厚みで8方向81コマと80区間を検査。
