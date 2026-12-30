@@ -1,5 +1,9 @@
 # 凪素体・ヘアーモデル 開発計画 v1
 
+## 制服モデル v24
+
+[待機原画と制作計画](development/uniform-model-v24/README.md)。両肩の袖山と前腕のふくらみを調整し、全32枚と160点を照合。
+
 ## 制服モデル v23
 
 [待機原画と制作計画](development/uniform-model-v23/README.md)。正面・背面の袖山と前腕の外側を調整し、全32枚と160点を照合。
