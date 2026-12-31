@@ -1,0 +1,15 @@
+id,pose,view,part,v4,v5,判定,根拠,左隣方向の下端,右隣方向の下端
+17,idle,back,fringe,../component-imagegen-v1/hair/tiles/idle/0-4.png,../component-imagegen-v1/hair/tiles/idle/0-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,38,38
+19,idle,back,long,../component-imagegen-v1/hair/tiles/idle/2-4.png,../component-imagegen-v1/hair/tiles/idle/2-4.png,遮蔽推定・保持,真後ろで胸側に下りる束が肩と胴の陰に入る,72,77
+182,wave-030,right135,short,../component-imagegen-v1/hair/tiles/short1/0-5.png,sheets/tiles/ear/0-2.png,描画補完,F29とF34の耳前に橙があり、間の4枚のみ途切れる,29,31
+214,wave-031,right135,short,../component-imagegen-v1/hair/tiles/short1/1-5.png,sheets/tiles/ear/0-3.png,描画補完,F29とF34の耳前に橙があり、間の4枚のみ途切れる,36,29
+246,wave-032,right135,short,../component-imagegen-v1/hair/tiles/short1/2-5.png,sheets/tiles/ear/1-0.png,描画補完,F29とF34の耳前に橙があり、間の4枚のみ途切れる,36,31
+278,wave-033,right135,short,../component-imagegen-v1/hair/tiles/short1/3-5.png,sheets/tiles/ear/1-1.png,描画補完,F29とF34の耳前に橙があり、間の4枚のみ途切れる,34,35
+2865,mouth-009,back,fringe,../component-imagegen-v1/hair/tiles/fringe22/0-4.png,../component-imagegen-v1/hair/tiles/fringe22/0-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,26,26
+2897,mouth-013,back,fringe,../component-imagegen-v1/hair/tiles/fringe22/1-4.png,../component-imagegen-v1/hair/tiles/fringe22/1-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,26,26
+2929,mouth-020,back,fringe,../component-imagegen-v1/hair/tiles/fringe22/2-4.png,../component-imagegen-v1/hair/tiles/fringe22/2-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,25,26
+2961,mouth-028,back,fringe,../component-imagegen-v1/hair/tiles/fringe22/3-4.png,../component-imagegen-v1/hair/tiles/fringe22/3-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,25,26
+2993,mouth-036,back,fringe,../component-imagegen-v1/hair/tiles/fringe23/0-4.png,../component-imagegen-v1/hair/tiles/fringe23/0-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,28,26
+3025,mouth-045,back,fringe,../component-imagegen-v1/hair/tiles/fringe23/1-4.png,../component-imagegen-v1/hair/tiles/fringe23/1-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,28,25
+3057,mouth-048,back,fringe,../component-imagegen-v1/hair/tiles/fringe23/2-4.png,../component-imagegen-v1/hair/tiles/fringe23/2-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,28,26
+3089,mouth-053,back,fringe,../component-imagegen-v1/hair/tiles/fringe23/3-4.png,../component-imagegen-v1/hair/tiles/fringe23/3-4.png,遮蔽推定・保持,真後ろでは額が後頭部に隠れる。頭頂に見える縁の有無は未確定,28,25
