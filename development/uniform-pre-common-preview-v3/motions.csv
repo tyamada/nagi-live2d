@@ -1,0 +1,7 @@
+motion,name,start,count
+wave,あいさつ,0,82
+explain,説明,82,85
+bow,お礼,167,81
+shift,左右の重心移動,248,103
+turn,顔の左右往復,351,97
+mouth,口の開閉,448,63
