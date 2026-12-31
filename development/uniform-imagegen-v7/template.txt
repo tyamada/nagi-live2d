@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>凪｜制服原画 v7 の照合</title>
+<style>body{font:15px/1.6 system-ui;color:#162e46;background:#eef3f6;margin:2vw}h1{font-size:22px}a{color:#00656b}select,button,input{padding:6px;margin:4px}section{display:flex;overflow:auto;gap:6px}article{background:white;min-width:105px;flex:1;text-align:center;border-top:3px solid #ccc}img{width:100%;height:31vh;object-fit:contain}#views img{height:25vh}b{color:#803916}article.selected{border-color:#008786}</style>
+<h1>瀬尾凪　制服原画 v7 ｜ 素体と主要動作点</h1>
+<a href="README.md">検査報告</a>　<a id="source">原画v1の比較</a>　<a href="after.png">修正後の比較</a>　<a href="belts.csv">腰帯の測定</a>
+<p>画像番号 <input id="num" type="number" min="1" max="3880"><select id="filter"></select><button id="prev">前へ</button><button id="next">次へ</button> <span id="count"></span></p>
+<div id="summary"></div><section id="pair"></section><h3>同じ部位の8方向</h3><section id="views"></section>
+<script>
+const rows=DATASET,$=x=>document.getElementById(x),f=$('filter'),parts=['シャツ','スカート','リボン','ソックス','靴'],dirs=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],label={all:'全画像',bow:'お礼 F16 右側面リボン',colorOrder:'左右色の順序',rearBow:'背中のリボン',head:'頭部横差',upper:'上半身差',lower:'脚・足元差',belt:'腰帯（広域で確認済み）',swap:'前後の配色反転',colorChange:'リボン色面積の変化',width:'幅の変化'};
+for(let k in label)f.add(new Option(label[k],k));
+let n=0;function match(i){return f.value=='all'||rows[i][9].split('|').includes(f.value)}
+function show(i){
+if(!rows[i])return;n=i;location.hash=n+1;let r=rows[i],v=Math.floor(i/5)%8;
+$('num').value=n+1;$('source').href=r[8];$('count').textContent=rows.filter((x,j)=>match(j)).length+' 枚';
+$('summary').innerHTML=r[0]+'　'+dirs[v]+'　'+parts[i%5]+'　頭部横差 '+r[5]+' px　関節印候補 '+r[6]+' 組　距離中央値 '+(r[7]||'—')+' px　<b>'+r[9].split('|').map(t=>label[t]).join('・')+'</b>';
+function card(j,t,b=false){if(!rows[j])return '';let p=rows[j][b===2?10:b?4:3];return '<article class="'+(i==j?'selected':'')+'"><a href="'+p+'"><img src="'+p+'"></a><br><button onclick="show('+j+')">'+t+'</button></article>'}
+let a=card(i,'採用素体',true)+card(i,'v6',2);for(let j of [i-40,i,i+40])if(rows[j]&&rows[j][0].split('-')[0]==r[0].split('-')[0])a+=card(j,'v7 '+rows[j][0]);$('pair').innerHTML=a;
+$('views').innerHTML=dirs.map((t,k)=>card(i+5*(k-v),t)).join('')}
+function move(d){for(let j=1;j<=rows.length;j++){let k=(n+d*j+rows.length)%rows.length;if(match(k))return show(k)}}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);f.onchange=()=>show(rows.findIndex((r,j)=>match(j)));$('num').onchange=()=>show(+$('num').value-1);show(+location.hash.slice(1)-1>=0?+location.hash.slice(1)-1:0);
+</script></html>
