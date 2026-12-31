@@ -1,0 +1,13 @@
+joint,n,medianX,medianY,medianDistance,peakPose,peak
+Shoulder.R,83,3.0,16.4,17.2,wave-056,31.01
+Shoulder.L,89,-0.6,16.9,17.0,wave-038,26.71
+Elbow.R,44,2.8,7.5,9.8,wave-034,26.31
+Elbow.L,95,1.1,7.5,7.6,bow-040,20.89
+Wrist.R,23,5.6,16.0,17.0,explain-013,24.09
+Wrist.L,52,7.4,16.2,17.7,shift-085,23.99
+Hip.R,28,29.6,12.6,32.0,shift-085,44.07
+Hip.L,10,-25.7,13.1,28.4,bow-056,38.61
+Knee.R,95,0.1,-3.5,4.0,bow-056,10.87
+Knee.L,96,3.1,-3.7,5.0,bow-056,13.51
+Ankle.R,10,6.6,8.0,10.6,bow-056,13.98
+Ankle.L,11,-8.1,7.8,11.2,bow-040,18.96
