@@ -1,0 +1,37 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>凪 ｜ 部位別原画 01</title>
+<style>
+body{font:15px/1.6 system-ui;color:#16283e;background:#f2f4f6;margin:2.5vw}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}h1{font-size:23px;margin:0 auto 0 0}a,button,select{color:inherit;font:inherit;padding:5px 10px;background:white;border:1px solid #ccd4dd;border-radius:6px;text-decoration:none;cursor:pointer}small{color:#944018}section{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(133px,1fr);overflow:auto;gap:6px;margin:13px 0}article{background:white;border-radius:6px;text-align:center;padding:6px}article a{padding:0;border:none}article a{display:flex;height:35vh;justify-content:center;align-items:center}img{max-width:100%;max-height:100%;display:block}#seq a{height:26vh}h2{font-size:17px}#info{margin:9px 0;color:#455468}#grid article:first-child{border-top:3px solid #14837f}
+</style><header><h1>瀬尾 凪　部位別原画 ｜ 初稿 v1</h1><a href="hair/plan.md">髪の計画</a><a href="uniform/plan.md">制服の計画</a><a href="hair/manifest.csv">髪の台帳</a><a href="uniform/manifest.csv">制服の台帳</a></header>
+<p>髪は群別、制服は単品で表示。白い円は関節の目印です。画像を選ぶと原寸で開きます。本人右は青袖・青緑の脚、左は朱袖・紫の脚です。</p>
+<nav><select id=m></select><button id=prev>前へ</button><select id=t></select><button id=next>次へ</button><select id=part></select><select id=view></select><button id=flag>次の再確認候補</button><a id=body>素体の照合結果</a><a id=sheet>生成シート</a></nav>
+<div id=info></div><section id=grid></section>
+<h2>同じ時刻・方向の部位比較</h2><section id=parts></section>
+<h2>前後の主要動作点</h2><section id=seq></section>
+<p>橙の表示は再確認候補です。脚の色順は太ももの色の位置から判定しているため、衣服による遮蔽や色移りでも検出します。方向は画面に向かって立つ正面を基準にした体の向きです。</p>
+<script>
+const data=INPUT_DATA,dirs=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],labels=['前髪','短い横髪','長い横髪','後ろ髪','シャツ','スカート','リボン','ソックス','靴'],names=['待機','あいさつ','説明','お礼','左右の重心移動','顔の左右往復','口の開閉'],e=id=>document.getElementById(id),mo=i=>data[i*8][0].split('-')[0],motions=[...new Set(data.map(x=>x[0].split('-')[0]))],title=i=>i?'F'+data[8*i][0].slice(-3)+' ・ '+(Number(data[8*i][0].slice(-3))/30).toFixed(3)+'秒':'待機';
+for(const [k,l] of [['m',names],['part',labels],['view',dirs]])l.forEach((v,j)=>e(k).add(new Option(v,j)));
+function card(i,j,k,l){
+let a=data[i*8+j],q=k<0?['../base-body-v1/imagegen-keys-v1/'+a[+e("part").value<4?2:4],'','']:a[3][k];
+if(!q)return '<article>'+l+'<p>未作画</p></article>';
+return '<article>'+l+'<a href="'+q[0]+'"><img style="'+(q[3]?'clip-path:polygon('+q[3]+')':'')+'" alt="'+a[0]+' '+l+'" src="'+q[0]+'"></a><small>'+[q[1],q[2]].map(s=>({edge:'端部',size:'寸法',side:'手前の脚色',order:'脚色順',hidden:'脚色不明'})[s]||'').join(' ')+'</small></article>'}
+function show(i){
+i=Math.max(0,Math.min(96,i));let j=+e('view').value,k=+e('part').value,a=data[8*i+j],m=motions.indexOf(mo(i));
+e('m').value=m;e('t').length=0;for(let z=0;z<=96;z++)if(mo(z)==mo(i))e('t').add(new Option(title(z),z));e('t').value=i;
+e('grid').innerHTML=card(i,j,-1,'素体・'+dirs[j])+dirs.map((l,z)=>card(i,z,k,(j==z?'● ':'')+l)).join('');
+e('parts').innerHTML=labels.map((l,z)=>card(i,j,z,l)).join('');
+e('seq').innerHTML=[i-2,i-1,i,i+1,i+2].filter(z=>z>=0&&z<=96&&mo(z)==mo(i)).map(z=>card(z,j,k,(i==z?'● ':'')+title(z))).join('');
+e('body').href=i?'../base-body-v1/imagegen-review-v1/index.html#'+a[0]:'../base-body-v1/imagegen-keys-v1/index.html';
+e('sheet').hidden=!a[3][k];if(a[3][k])e('sheet').href=a[3][k][0].replace('/tiles/','/').split('/').slice(0,2).join('/')+'.png';
+e('info').textContent=names[m]+'　'+title(i)+'　'+labels[k]+'　'+dirs[j];location.hash=[i,j,k].join(',')}
+e('m').onchange=()=>show(data.findIndex(x=>x[0].split('-')[0]==motions[+e('m').value])/8);
+for(let id of ['t','view','part'])e(id).onchange=()=>show(+e('t').value);e('next').onclick=()=>show(+e('t').value+1);e('prev').onclick=()=>show(+e('t').value-1);
+e('flag').onclick=()=>{
+let current=(+e('t').value*8 + +e('view').value)*9 + +e('part').value;
+for(let n=1;n<=data.length*9;n++){
+let idx=(current+n)%(data.length*9),a=Math.floor(idx/9),k=idx%9,q=data[a][3][k];
+if(q&&(q[1]||q[2])){e('view').value=a%8;e('part').value=k;show(Math.floor(a/8));break}
+}};
+let [i,j,k]=location.hash.slice(1).split(',').map(Number);e('view').value=dirs[j]?j:0;e('part').value=labels[k]?k:0;show(Number.isInteger(i)?i:0)
+</script></html>
