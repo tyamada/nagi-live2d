@@ -1,0 +1,11 @@
+import java.nio.file.*;import javax.imageio.*;import java.io.*;
+class Sources extends Build{
+ public static void main(String[] args)throws Exception{
+ root=Path.of(args[0]);rows=Files.readAllLines(root.resolve("manifest.csv"));
+ var a=blank(1200,850);var g=a.createGraphics();int i=0;
+ for(int f=41;f<=45;f++){String p="wave-0"+f;int j=0;
+ for(String v:"left45 front right45".split(" ")){
+ for(int h=0;h<2;h++){
+ var b=h==0?get(p,v):fit(root.resolve("../../trio-key-art-v6/"+(j==1?"anchors/"+p:"full/"+p+"-"+v)+".png").toFile(),0);
+ int x=j*200+h*600;g.drawImage(b,x,i*170,x+200,i*170+170,0,30,200,200,null);}j++;}i++;}
+ ImageIO.write(a,"png",new File("ref.png"));}}
