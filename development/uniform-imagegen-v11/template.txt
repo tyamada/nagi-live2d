@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>凪｜制服と素体の位置合わせ</title>
+<style>body{background:#edf2f4;color:#173748;font:15px/1.6 system-ui;margin:auto;padding:2vw;max-width:1450px}h1{font-size:23px}h2{font-size:17px}a{color:#006766}button,input,select{font:inherit;padding:5px;border:1px solid #b7cbd2;background:white;border-radius:4px}button{cursor:pointer}section{display:flex;gap:6px;overflow:auto}article{background:white;text-align:center;flex:1;min-width:125px;padding:6px 0;border-top:3px solid #ccc}#focus article{min-width:205px}article.on{border-color:#008786}div{position:relative;aspect-ratio:260/320;overflow:hidden}img{position:absolute}strong{color:#97521c}input{vertical-align:middle}</style>
+<h1>瀬尾凪　制服 v11 と素体 v47</h1>
+<a href="README.md">検査報告</a>　<a href="alignment.csv">位置合わせ表</a>　<select id="filter"></select> <button id="prev">前へ</button> <input type="number" min="1" max="3880" id="num"> <button id="next">次へ</button> <span id="count"></span>
+<p id="summary"></p>
+<label>制服原画の不透明度 <input type="range" id="opacity" min="0" max="100" value="50"></label>　<label><input type="checkbox" checked id="adjust">位置補正を表示</label>
+<section id="focus"></section>
+<h2>同じ部位の8方向</h2><section id="views"></section>
+<h2>同じ方向の5部位</h2><section id="parts"></section>
+<script>
+const data=DATASET,$=id=>document.getElementById(id),dirs=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],names=['シャツ','スカート','リボン','ソックス','靴'],label={all:'全件',sleeve:'シャツの上体差',move:'位置補正あり',head:'頭部横差',upper:'上体差',lower:'脚部差',step:'前後の変化',belt:'腰帯の旧基準'};
+for(let k in label)$('filter').add(new Option(label[k],k));
+let n=0;
+function card(box,i,title,mode){
+ let r=data[i];if(!r)return;
+ let a=document.createElement('article'),d=document.createElement('div'),b=document.createElement('button');a.className=i===n?'on':'';b.textContent=title;b.onclick=()=>show(i);a.append(b,d);$(box).append(a);
+ function layer(body){
+ let im=new Image(),[x,y,w,h]=r[body?6:5],shift=mode===2&&!body&&$('adjust').checked;
+ im.onload=()=>Object.assign(im.style,{width:100*im.naturalWidth/w+'%',height:100*im.naturalHeight/h+'%',left:(-100*x/w+(shift?100*r[7]/260:0))+'%',top:(-100*y/h+(shift?100*r[8]/320:0))+'%'});
+ if(mode===2&&!body){im.className='overlay';im.style.opacity=$('opacity').value/100}
+ im.alt=title;im.src=r[body?4:3];d.append(im)}
+ if(mode)layer(true);if(mode!==1)layer(false)
+}
+function match(i){return $('filter').value==='all'||data[i][12].includes($('filter').value)}
+function show(i){
+ if(!data[i])return;n=i;location.hash=i+1;$('num').value=i+1;let r=data[i],v=Math.floor(i/5)%8;
+ $('count').textContent=data.filter((_,j)=>match(j)).length+' 枚';
+ $('summary').textContent=[r[0],dirs[v],names[i%5],'上体差 '+r[9]+'%','脚部差 '+r[10]+'%','対象の関節印 '+r[11]+'組','補正 X '+r[7]+' / Y '+r[8]+' px',...r[12].map(k=>label[k])].join('　');
+ for(let id of ['views','parts','focus'])$(id).replaceChildren();
+ card('focus',i,'素体 v47',1);card('focus',i,'制服原画',0);card('focus',i,'重ね合わせ',2);
+ for(let j of [i-40,i+40])if(data[j]&&data[j][0].split('-')[0]===r[0].split('-')[0])card('focus',j,(j<i?'前　':'次　')+data[j][0],2);
+ dirs.forEach((t,k)=>card('views',i+(k-v)*5,t,2));names.forEach((t,k)=>card('parts',i-i%5+k,t,2))
+}
+function move(s){for(let j=1;j<=data.length;j++){let k=(n+s*j+data.length)%data.length;if(match(k))return show(k)}}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('num').onchange=()=>show(Number($('num').value)-1);$('filter').onchange=()=>move(1);$('opacity').oninput=()=>document.querySelectorAll('.overlay').forEach(x=>x.style.opacity=$('opacity').value/100);$('adjust').onchange=()=>show(n);
+show((Number(location.hash.slice(1))||526)-1)
+</script></html>
