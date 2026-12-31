@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瀬尾凪 ｜ 髪と素体の照合 v11</title>
+<style>
+body{margin:2vw;background:#f2f5f6;color:#183041;font:15px/1.65 system-ui}nav,header{display:flex;align-items:center;flex-wrap:wrap;gap:9px}h1{font-size:22px;margin:0 auto 0 0}h2{font-size:17px}a{color:#065b70}select,button{background:white;color:inherit;border:1px solid #c3d0da;border-radius:6px;padding:6px;font:inherit;cursor:pointer}section{display:flex;gap:5px;overflow:auto}article{min-width:120px;flex:1;background:white;text-align:center;padding:5px;border-radius:7px}img{width:100%;height:32vh;object-fit:contain}small{display:block;color:#99401d}b{color:#007870}#grid img{height:26vh}#note{color:#843b15}
+</style><header><h1>瀬尾凪　髪と素体 ｜ 照合 v11</h1><a href="README.md">検査方法</a><a href="../hair-imagegen-review-v1/pairs.png">v1の例</a><a href="steps.csv">前後比較</a><a href="strands.csv">色帯の軌跡</a></header>
+<p>全身高320に換算した見かけの位置。上端・下端は髪色を抽出した範囲。頭の差は素体より右が正。画像を選ぶと原寸を表示します。</p>
+<nav><select id="time"></select><select id="view"></select><select id="part"></select><button id="prev">前へ</button><button id="next">次へ</button><button id="change">次の差し替え</button><button id="flag">次の候補</button></nav>
+<p id="note"></p><section id="row"></section><h2>選択した髪の8方向</h2><section id="grid"></section><h2>前後の主要動作点</h2><section id="seq"></section>
+<script>
+const rows=DATASET,dirs=['正面','左前45°','左側面','左後ろ45°','背面','右後ろ45°','右側面','右前45°'],parts=['前髪','短い横髪','長い横髪','後ろ髪'],names={idle:'待機',wave:'あいさつ',explain:'説明',bow:'お礼',shift:'左右の重心移動',turn:'顔の左右往復',mouth:'口の開閉'},e=id=>document.getElementById(id),tag=r=>names[r[0].split('-')[0]]+(r[0]=='idle'?'':' F'+r[0].slice(-3));
+for(let i=0;i<97;i++)e('time').add(new Option(tag(rows[i*32]),i));
+dirs.forEach((x,i)=>e('view').add(new Option(x,i)));parts.forEach((x,i)=>e('part').add(new Option(x,i)));
+function card(i,title,f=3){
+const r=rows[i],src=(f==13?'../component-imagegen-v1/':f==3||f==14||f==15||f==16||f==17||f==18||f==19||f==20||f==21||f==22?'':'../base-body-v1/imagegen-keys-v1/')+r[f];
+return '<article>'+title+'<a href="'+src+'"><img alt="'+tag(r)+'" src="'+src+'"></a>'+(f==3?'<b>'+(r[7]===''?'未検出':r[7]+'〜'+r[8])+'　幅 '+r[9]+'</b><br>頭の差 '+r[6]+'<small>'+r[12]+'</small>':'')+'</article>'}
+let pos=0;
+function show(n){
+pos=Math.max(0,Math.min(3103,n));let i=Math.floor(pos/32),v=Math.floor(pos%32/4),k=pos%4,r=rows[pos];
+e('time').value=i;e('view').value=v;e('part').value=k;location.hash=pos+1;
+e('note').textContent=tag(r)+'　'+dirs[v]+'　'+parts[k]+'　画像番号 '+(pos+1)+'　色帯断片 '+r[10]+'　頭を合わせた前時刻との色領域差 '+(r[11]===''?'比較なし':r[11]+'%');
+e('row').innerHTML=card(pos,'素体・採用',4)+card(pos,'髪 v1',13)+card(pos,'髪 v2',14)+card(pos,'髪 v3',15)+card(pos,'髪 v4',16)+card(pos,'髪 v5',17)+card(pos,'髪 v6',18)+card(pos,'髪 v7',19)+card(pos,'髪 v8',20)+card(pos,'髪 v9',21)+card(pos,'髪 v10',22)+(r[4]!=r[5]?card(pos,'素体・初稿',5):'')+parts.map((x,j)=>card(pos-k+j,x)).join('');
+e('grid').innerHTML=dirs.map((x,j)=>card(i*32+4*j+k,x)).join('');
+e('seq').innerHTML=[-64,-32,0,32,64].map(z=>pos+z).filter(j=>rows[j]&&rows[j][0].split('-')[0]==r[0].split('-')[0]).map(j=>card(j,(j==pos?'● ':'')+tag(rows[j]))).join('')}
+for(let id of ['time','view','part'])e(id).onchange=()=>show(e('time').value*32+e('view').value*4+Number(e('part').value));
+e('prev').onclick=()=>show(pos>=32?pos-32:pos);e('next').onclick=()=>show(pos<3072?pos+32:pos);
+e('flag').onclick=()=>{for(let j=1;j<=rows.length;j++){let n=(pos+j)%rows.length;if(rows[n][12])return show(n)}};
+e('change').onclick=()=>{for(let j=1;j<=rows.length;j++){let n=(pos+j)%rows.length;if(rows[n][3]!=rows[n][22])return show(n)}};
+show((parseInt(location.hash.slice(1))||1)-1);
+</script></html>
