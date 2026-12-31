@@ -1,0 +1,257 @@
+model,mesh,guide,parent,known,match,drivers,vertices
+body,ArtSourceFringe,RotBase,RotBase,1,listed,,187
+body,FillShoulderR,WarpCollar,WarpCollar,1,listed,ParamAElbowR,35
+body,FillShoulderL,WarpCollar,WarpCollar,1,listed,ParamAElbowL,33
+body,FillHipR,WarpKneeR,WarpKneeR,1,listed,ParamAKneeR,38
+body,FillHipL,WarpKneeL,WarpKneeL,1,listed,ParamAKneeL,38
+body,FillTorso,WarpCollar,WarpCollar,1,listed,ParamLChest,46
+body,FillUnderChin,WarpNeck,WarpNeck,1,listed,ParamLHead,46
+body,FillBehindCollar,WarpNeck,WarpNeck,1,listed,ParamLHead,48
+body,FillUnderHem,WarpPelvis,WarpPelvis,1,listed,ParamLChest,44
+body,FillInsideSleeveR,WarpElbowR,WarpElbowR,1,listed,ParamAElbowR,39
+body,FillInsideSleeveL,WarpElbowL,WarpElbowL,1,listed,ParamAElbowL,40
+body,FillKnucklesR,WarpPalmR,WarpPalmR,1,listed,ParamAPalmR+ParamAWristR+ParamPad+ParamCup,30
+body,FillKnucklesL,WarpPalmL,WarpPalmL,1,listed,ParamAPalmL,29
+body,FillElbowR,WarpElbowR,WarpElbowR,1,listed,ParamAWristR,30
+body,FillKneeR,WarpKneeR,WarpKneeR,1,listed,ParamAAnkleR,46
+body,FillElbowL,WarpElbowL,WarpElbowL,1,listed,ParamAWristL,30
+body,FillKneeL,WarpKneeL,WarpKneeL,1,listed,ParamAAnkleL,46
+body,FillWristR,WarpWristR,WarpWristR,1,listed,ParamAPalmR,22
+body,FillWristL,WarpWristL,WarpWristL,1,listed,ParamAPalmL,21
+body,FillToeRootR,WarpBallR,WarpBallR,1,listed,ParamAAnkleR,29
+body,FillToeRootL,WarpBallL,WarpBallL,1,listed,ParamAAnkleL,29
+body,FillHeelR,WarpHeelR,WarpHeelR,1,listed,ParamAAnkleR,21
+body,FillHeelL,WarpHeelL,WarpHeelL,1,listed,ParamAAnkleL,21
+body,FillIndexJoint1R,WarpIndexMidR,WarpPalmR,1,different,ParamAIndexMidR+ParamAWristR+ParamPad+ParamCup,4
+body,FillMiddleJoint1R,WarpMiddleMidR,WarpPalmR,1,different,ParamAMiddleMidR+ParamAWristR+ParamPad+ParamCup,8
+body,FillMiddleJoint2R,WarpMiddleEndR,WarpPalmR,1,different,ParamAMiddleEndR+ParamAWristR+ParamPad+ParamCup,10
+body,FillRingJoint1R,WarpRingMidR,WarpPalmR,1,different,ParamARingMidR+ParamAWristR+ParamPad+ParamCup,8
+body,FillRingJoint2R,WarpRingEndR,WarpPalmR,1,different,ParamARingEndR+ParamAWristR+ParamPad+ParamCup,8
+body,FillLittleJoint1R,WarpLittleMidR,WarpPalmR,1,different,ParamALittleMidR+ParamAWristR+ParamPad+ParamCup,6
+body,FillThumbJoint2R,WarpThumbMidR,WarpPalmR,1,different,ParamAThumbMidR+ParamAWristR+ParamPad+ParamCup,10
+body,FillIndexJoint1L,WarpIndexMidL,WarpPalmL,1,different,ParamAIndexMidL,6
+body,FillMiddleJoint1L,WarpMiddleMidL,WarpPalmL,1,different,ParamAMiddleMidL,8
+body,FillMiddleJoint2L,WarpMiddleEndL,WarpPalmL,1,different,ParamAMiddleEndL,10
+body,FillRingJoint1L,WarpRingMidL,WarpPalmL,1,different,ParamARingMidL,8
+body,FillRingJoint2L,WarpRingEndL,WarpPalmL,1,different,ParamARingEndL,8
+body,FillLittleJoint1L,WarpLittleMidL,WarpPalmL,1,different,ParamALittleMidL,4
+body,FillLittleJoint2L,WarpLittleEndL,WarpPalmL,1,different,ParamALittleEndL,4
+body,FillThumbJoint2L,WarpThumbMidL,WarpPalmL,1,different,ParamAThumbMidL,10
+body,FillIndexJoint2R,WarpIndexEndR,WarpPalmR,1,different,ParamAIndexEndR+ParamAWristR+ParamPad+ParamCup,4
+body,FillLittleJoint2R,WarpLittleEndR,WarpPalmR,1,different,ParamALittleEndR+ParamAWristR+ParamPad+ParamCup,4
+body,FillIndexJoint2L,WarpIndexEndL,WarpPalmL,1,different,ParamAIndexEndL,4
+body,ArtAnkleR,WarpHeelR,WarpHeelR,1,listed,,36
+body,ArtAnkleL,WarpHeelL,WarpHeelL,1,listed,,36
+body,ArtFootR,WarpBallR,WarpBallR,1,listed,,130
+body,ArtFootL,WarpBallL,WarpBallL,1,listed,,124
+body,ArtToe3R,WarpToeR,WarpToeR,1,listed,,21
+body,ArtToe3L,WarpToeL,WarpToeL,1,listed,,21
+body,ArtToe2DistR,WarpToe2TipR,WarpToe2TipR,1,listed,,36
+body,ArtToe1DistR,WarpToe1TipR,WarpToe1TipR,1,listed,,70
+body,ArtToe1DistL,WarpToe1TipL,WarpToe1TipL,1,listed,,73
+body,ArtToe2DistL,WarpToe2TipL,WarpToe2TipL,1,listed,,36
+body,ArtToe4DistR,WarpToe4TipR,WarpToe4TipR,1,listed,,32
+body,ArtToe4DistL,WarpToe4TipL,WarpToe4TipL,1,listed,,32
+body,ArtToe5DistL,WarpToe5TipL,WarpToe5TipL,1,listed,,43
+body,ArtToe5DistR,WarpToe5TipR,WarpToe5TipR,1,listed,,37
+body,ArtToe1ProxR,WarpToe1BaseR,WarpToe1BaseR,1,listed,,40
+body,ArtToe1ProxL,WarpToe1BaseL,WarpToe1BaseL,1,listed,,40
+body,ArtToe2ProxR,WarpToe2BaseR,WarpToe2BaseR,1,listed,,16
+body,ArtToe2ProxL,WarpToe2BaseL,WarpToe2BaseL,1,listed,,16
+body,ArtToe4ProxR,WarpToe4BaseR,WarpToe4BaseR,1,listed,,12
+body,ArtToe4ProxL,WarpToe4BaseL,WarpToe4BaseL,1,listed,,12
+body,ArtToe5ProxR,WarpToe5BaseR,WarpToe5BaseR,1,listed,,17
+body,ArtToe5ProxL,WarpToe5BaseL,WarpToe5BaseL,1,listed,,18
+body,V2KneeR,,RotAnkleR,1,extra,ParamAAnkleR,106
+body,V2KneeL,,RotAnkleL,1,extra,ParamAAnkleL,106
+body,ArtShinR,WarpAnkleR,WarpAnkleR,1,listed,,195
+body,ArtShinL,WarpAnkleL,WarpAnkleL,1,listed,,193
+body,ArtThighR,WarpKneeR,WarpKneeR,1,listed,ParamAKneeR,223
+body,ArtThighL,WarpKneeL,WarpKneeL,1,listed,ParamAKneeL,223
+body,ArtWaistband,WarpPelvis,WarpPelvis,1,listed,,195
+body,V2Web,,WarpPalmR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamAElbowR,56
+body,V2Elbow,,RotWristR,1,extra,ParamAWristR+ParamAElbowR,73
+body,ArtForearmR,WarpWristR,WarpWristR,1,listed,ParamAWristR,103
+body,ArtForearmL,WarpWristL,WarpWristL,1,listed,,103
+body,ArtUpperArmR,WarpElbowR,WarpElbowR,1,listed,,54
+body,ArtUpperArmL,WarpElbowL,WarpElbowL,1,listed,,55
+body,V2Wrist,,RotPalmR,1,extra,ParamAWristR+ParamPad+ParamCup,48
+body,V2Crease,,RotWristR,1,extra,ParamAWristR+ParamAElbowR,88
+body,ArtPalmR,WarpPalmR,WarpPalmR,1,listed,ParamAWristR+ParamPad+ParamCup+ParamAElbowR,101
+body,ArtPalmL,WarpPalmL,WarpPalmL,1,listed,,97
+body,ArtLittleProxR,WarpLittleMidR,WarpPalmR,1,different,ParamALittleMidR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,35
+body,ArtLittleProxL,WarpLittleMidL,WarpPalmL,1,different,ParamALittleMidL,32
+body,ArtLittleMidR,WarpLittleEndR,WarpPalmR,1,different,ParamALittleEndR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,16
+body,ArtLittleMidL,WarpLittleEndL,WarpPalmL,1,different,ParamALittleEndL,16
+body,ArtLittleDistR,WarpLittleTipR,WarpPalmR,1,different,ParamALittleTipR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,18
+body,ArtLittleDistL,WarpLittleTipL,WarpPalmL,1,different,ParamALittleTipL,18
+body,V2ThumbBaseR,,RotThumbBaseR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLThumbBaseR+ParamVThumbBaseR,31
+body,V2IndexBaseR,,RotIndexBaseR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLIndexBaseR+ParamVIndexBaseR,31
+body,V2MiddleBaseR,,RotMiddleBaseR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLMiddleBaseR,31
+body,V2RingBaseR,,RotRingBaseR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLRingBaseR,31
+body,V2LittleBaseR,,RotLittleBaseR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLLittleBaseR,31
+body,V2Cap,,RotElbowR,1,extra,ParamAElbowR,92
+body,ArtIndexProxR,WarpIndexMidR,WarpPalmR,1,different,ParamAIndexMidR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,18
+body,ArtIndexProxL,WarpIndexMidL,WarpPalmL,1,different,ParamAIndexMidL,17
+body,ArtIndexMidR,WarpIndexEndR,WarpPalmR,1,different,ParamAIndexEndR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,15
+body,ArtIndexMidL,WarpIndexEndL,WarpPalmL,1,different,ParamAIndexEndL,13
+body,ArtIndexDistR,WarpIndexTipR,WarpPalmR,1,different,ParamAIndexTipR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,15
+body,ArtIndexDistL,WarpIndexTipL,WarpPalmL,1,different,ParamAIndexTipL,15
+body,ArtRingDistR,WarpRingTipR,WarpPalmR,1,different,ParamARingTipR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,31
+body,ArtRingProxR,WarpRingMidR,WarpPalmR,1,different,ParamARingMidR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,21
+body,ArtRingProxL,WarpRingMidL,WarpPalmL,1,different,ParamARingMidL,23
+body,ArtRingDistL,WarpRingTipL,WarpPalmL,1,different,ParamARingTipL,34
+body,ArtRingMidR,WarpRingEndR,WarpPalmR,1,different,ParamARingEndR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,29
+body,ArtRingMidL,WarpRingEndL,WarpPalmL,1,different,ParamARingEndL,28
+body,V2Spread,,RotPalmR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLPalmR,128
+body,ArtMiddleProxR,WarpMiddleMidR,WarpPalmR,1,different,ParamAMiddleMidR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,21
+body,ArtMiddleProxL,WarpMiddleMidL,WarpPalmL,1,different,ParamAMiddleMidL,24
+body,ArtMiddleDistR,WarpMiddleTipR,WarpPalmR,1,different,ParamAMiddleTipR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,41
+body,ArtMiddleDistL,WarpMiddleTipL,WarpPalmL,1,different,ParamAMiddleTipL,42
+body,ArtMiddleMidR,WarpMiddleEndR,WarpPalmR,1,different,ParamAMiddleEndR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,38
+body,ArtMiddleMidL,WarpMiddleEndL,WarpPalmL,1,different,ParamAMiddleEndL,37
+body,V2ThumbMidR,,RotThumbMidR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLThumbMidR,31
+body,V2ThumbTipR,,RotThumbTipR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLThumbTipR,31
+body,V2IndexMidR,,RotIndexMidR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLIndexMidR,31
+body,V2IndexEndR,,RotIndexEndR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLIndexEndR,31
+body,V2IndexTipR,,RotIndexTipR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLIndexTipR,31
+body,V2MiddleMidR,,RotMiddleMidR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLMiddleMidR,31
+body,V2MiddleEndR,,RotMiddleEndR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLMiddleEndR,31
+body,V2MiddleTipR,,RotMiddleTipR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLMiddleTipR,31
+body,V2RingMidR,,RotRingMidR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLRingMidR,31
+body,V2RingEndR,,RotRingEndR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLRingEndR,31
+body,V2RingTipR,,RotRingTipR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLRingTipR,31
+body,V2LittleMidR,,RotLittleMidR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLLittleMidR,31
+body,V2LittleEndR,,RotLittleEndR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLLittleEndR,31
+body,V2LittleTipR,,RotLittleTipR,1,extra,ParamAWristR+ParamPad+ParamCup+ParamLLittleTipR,31
+body,ArtShirtWaist,WarpChest,WarpChest,1,listed,,164
+body,ArtShirtChest,WarpCollar,WarpCollar,1,listed,ParamAElbowR+ParamLHead,235
+body,ArtThumbDistR,WarpThumbTipR,WarpPalmR,1,different,ParamAThumbTipR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,51
+body,ArtThumbDistL,WarpThumbTipL,WarpPalmL,1,different,ParamAThumbTipL,52
+body,ArtThumbProxR,WarpThumbMidR,WarpPalmR,1,different,ParamAThumbMidR+ParamAWristR+ParamPad+ParamCup+ParamAElbowR,47
+body,ArtThumbProxL,WarpThumbMidL,WarpPalmL,1,different,ParamAThumbMidL,48
+body,ArtShirtHem,WarpLumbar,WarpLumbar,1,listed,,49
+body,ArtSleeveR,WarpElbowR,WarpElbowR,1,listed,ParamAElbowR+ParamLHead,60
+body,ArtSleeveL,WarpElbowL,WarpElbowL,1,listed,ParamLHead,60
+body,ArtSleeveHemR,WarpElbowR,WarpElbowR,1,listed,ParamAElbowR+ParamLHead,50
+body,ArtSleeveHemL,WarpElbowL,WarpElbowL,1,listed,ParamLHead,50
+body,ArtCollar,WarpCollar,WarpCollar,1,listed,ParamLHead,33
+body,ArtNeck,WarpNeck,WarpNeck,1,listed,ParamLHead,112
+body,ArtNeckShadow,WarpNeck,WarpNeck,1,listed,ParamLHead,34
+body,V2EarJoinR,,WarpCrown,1,extra,ParamAHead,83
+body,V2EarJoinL,,WarpCrown,1,extra,ParamAHead,83
+body,V2NeckBase,,WarpCrown,1,extra,ParamLHead+ParamAHead,134
+body,ArtEarR,WarpEarR,WarpEarR,1,listed,ParamLHead+ParamAHead,59
+body,ArtEarL,WarpEarL,WarpEarL,1,listed,ParamLHead+ParamAHead,58
+body,V2EarLightR,,WarpEarR,1,extra,ParamAHead,50
+body,V2EarLightL,,WarpEarL,1,extra,ParamAHead,50
+body,FillTempleR,WarpHead,WarpCrown,1,different,ParamAEarR,37
+body,FillTempleL,WarpHead,WarpCrown,1,different,ParamAEarL,37
+body,FillBehindEyes,WarpHead,WarpCrown,1,different,ParamBlink+ParamLHead+ParamAHead+ParamLHead,34
+body,FillBehindEyes2,WarpHead,WarpCrown,1,different,ParamBlink+ParamLHead+ParamAHead+ParamLHead,18
+body,FillBehindNose,WarpHead,WarpCrown,1,different,ParamNoseSide+ParamLHead+ParamAHead+ParamLHead,20
+body,FillBehindBrows,WarpHead,WarpCrown,1,different,ParamNoseSide+ParamLHead+ParamAHead+ParamLHead,25
+body,FillBehindLips,WarpHead,WarpCrown,1,different,ParamMouth+ParamLHead+ParamAHead+ParamLHead,22
+body,FillBehindLips2,WarpHead,WarpCrown,1,different,ParamMouth+ParamLHead+ParamAHead+ParamLHead,6
+body,V2JawJoin,,WarpCrown,1,extra,ParamAHead+ParamLHead,76
+body,V2CheekR,,WarpCrown,1,extra,ParamLHead+ParamAHead,51
+body,V2CheekL,,WarpCrown,1,extra,ParamLHead+ParamAHead,51
+body,V2SocketR,,WarpCrown,1,extra,ParamAHead+ParamLHead+ParamBlink,98
+body,V2SocketL,,WarpCrown,1,extra,ParamAHead+ParamLHead+ParamBlink,98
+body,V2LowerBed,,WarpCrown,1,extra,ParamMouth+ParamAHead+ParamLHead,71
+body,V2Forehead,,WarpCrown,1,extra,ParamLHead+ParamAHead,44
+body,ArtJaw,WarpChin,WarpCrown,1,different,ParamLHead+ParamAHead,39
+body,ArtCranium,WarpCrown,WarpCrown,1,listed,ParamLHead+ParamAHead,106
+body,ArtFace,WarpHead,WarpCrown,1,different,ParamLHead+ParamAHead,116
+body,V2DomeTone,,WarpCrown,1,extra,ParamLHead+ParamAHead,71
+body,V2BrowBedR,,WarpCrown,1,extra,ParamAHead+ParamLHead,54
+body,V2BrowBedL,,WarpCrown,1,extra,ParamAHead+ParamLHead,54
+body,V2Muzzle,,WarpCrown,1,extra,ParamMouth+ParamAHead+ParamLHead,77
+body,V2EyeBedR,,WarpCrown,1,extra,ParamBlink+ParamAHead+ParamLHead,89
+body,V2EyeBedL,,WarpCrown,1,extra,ParamBlink+ParamAHead+ParamLHead,89
+body,ArtNose,WarpNose,WarpNose,1,listed,ParamNoseSide,20
+body,ArtLipLower,WarpLips,WarpLips,1,listed,ParamMouth+ParamLipsSide,24
+body,ArtLipUpper,WarpLips,WarpLips,1,listed,ParamMouth+ParamLipsSide,24
+body,ArtScleraR,WarpLidR,WarpLidR,1,listed,ParamEyeSideR+ParamBlink,26
+body,ArtScleraL,WarpLidL,WarpLidL,1,listed,ParamEyeSideL+ParamBlink,26
+body,V2Oral,,WarpLips,1,extra,ParamMouth+ParamLipsSide,80
+body,ArtLidFoldR,WarpLidR,WarpLidR,1,listed,ParamEyeSideR+ParamBlink,20
+body,ArtLidFoldL,WarpLidL,WarpLidL,1,listed,ParamEyeSideL+ParamBlink,17
+body,ArtIrisR,WarpEyeR,WarpLidR,1,different,ParamEyeSideR+ParamBlink,44
+body,ArtIrisL,WarpEyeL,WarpLidL,1,different,ParamEyeSideL+ParamBlink,46
+body,ArtPupilR,WarpEyeR,WarpLidR,1,different,ParamEyeSideR+ParamBlink,9
+body,ArtPupilL,WarpEyeL,WarpLidL,1,different,ParamEyeSideL+ParamBlink,9
+body,ArtGlintR,WarpEyeR,WarpLidR,1,different,ParamEyeSideR+ParamBlink,14
+body,ArtGlintL,WarpEyeL,WarpLidL,1,different,ParamEyeSideL+ParamBlink,18
+body,ArtLowerLashR,WarpLidR,WarpLidR,1,listed,ParamEyeSideR+ParamBlink,17
+body,ArtLowerLashL,WarpLidL,WarpLidL,1,listed,ParamEyeSideL+ParamBlink,14
+body,ArtUpperLashR,WarpLidR,WarpLidR,1,listed,ParamEyeSideR+ParamBlink,22
+body,ArtUpperLashL,WarpLidL,WarpLidL,1,listed,ParamEyeSideL+ParamBlink,21
+body,ArtBrowL,WarpEyeL,WarpCrown,1,different,ParamLHead+ParamAHead,24
+body,ArtBrowR,WarpEyeR,WarpCrown,1,different,ParamLHead+ParamAHead,24
+body,V2ClosedR,,WarpLidR,1,extra,ParamBlink+ParamLHead+ParamEyeSideR,22
+body,V2ClosedL,,WarpLidL,1,extra,ParamBlink+ParamLHead+ParamEyeSideL,22
+uniform,socks_RCalf,GridU_Rcalf,GridU_Rcalf,1,listed,,106
+uniform,socks_RHose,GridU_Rhose,GridU_Rhose,1,listed,,484
+uniform,socks_RWelt,GridU_Rwelt,GridU_Rwelt,1,listed,,138
+uniform,socks_RFoot,GridU_RsockBall,GridU_RsockBall,1,listed,,91
+uniform,socks_RSockToe,GridU_RsockToe,GridU_RsockToe,1,listed,,86
+uniform,socks_LCalf,GridU_Lcalf,GridU_Lcalf,1,listed,,106
+uniform,socks_LHose,GridU_Lhose,GridU_Lhose,1,listed,,484
+uniform,socks_LWelt,GridU_Lwelt,GridU_Lwelt,1,listed,,138
+uniform,socks_LFoot,GridU_LsockBall,GridU_LsockBall,1,listed,,91
+uniform,socks_LSockToe,GridU_LsockToe,GridU_LsockToe,1,listed,,86
+uniform,shoes_RUpper,GridU_Rinstep GridU_Rheel,GridU_Rinstep,1,listed,,91
+uniform,shoes_RSole,GridU_Rsole GridU_RheelBase,GridU_Rsole,1,listed,,101
+uniform,shoes_RVamp,GridU_Rvamp GridU_RshoeToe,GridU_Rvamp,1,listed,,87
+uniform,shoes_RStrap,GridU_Rstrap,GridU_Rstrap,1,listed,,136
+uniform,shoes_LUpper,GridU_Linstep GridU_Lheel,GridU_Linstep,1,listed,,91
+uniform,shoes_LSole,GridU_Lsole GridU_LheelBase,GridU_Lsole,1,listed,,101
+uniform,shoes_LVamp,GridU_Lvamp GridU_LshoeToe,GridU_Lvamp,1,listed,,87
+uniform,shoes_LStrap,GridU_Lstrap,GridU_Lstrap,1,listed,,136
+uniform,shirt_RShoulder,GridU_Rsleeve,GridU_Rsleeve,1,listed,,246
+uniform,shirt_RUpperArm,GridU_Rsleeve GridU_ClothRbend,GridU_ClothRbend,1,listed,,284
+uniform,shirt_RElbow,GridU_ClothRbend,GridU_ClothRbend,1,listed,,166
+uniform,shirt_RForearm,GridU_ClothRforearm,GridU_ClothRforearm,1,listed,,714
+uniform,shirt_RWrist,GridU_ClothRcuff,GridU_ClothRcuff,1,listed,,68
+uniform,shirt_RCuff,GridU_ClothRedge,GridU_ClothRedge,1,listed,,100
+uniform,shirt_RSnap,GridU_ClothRedge,GridU_ClothRedge,1,listed,,16
+uniform,shirt_LShoulder,GridU_Lsleeve,GridU_Lsleeve,1,listed,,94
+uniform,shirt_LUpperArm,GridU_Lsleeve GridU_Lbend,GridU_Lbend,1,listed,,84
+uniform,shirt_LElbow,GridU_Lbend,GridU_Lbend,1,listed,,167
+uniform,shirt_LForearm,GridU_Lforearm,GridU_Lforearm,1,listed,,334
+uniform,shirt_LWrist,GridU_Lcuff,GridU_Lcuff,1,listed,,67
+uniform,shirt_LCuff,GridU_Ledge,GridU_Ledge,1,listed,,100
+uniform,shirt_LSnap,GridU_Ledge,GridU_Ledge,1,listed,,16
+uniform,shirt_RYoke,GridU_Ryoke,GridU_Ryoke,1,listed,,95
+uniform,shirt_LYoke,GridU_Lyoke,GridU_Lyoke,1,listed,,95
+uniform,shirt_RChest,GridU_chest GridU_Ryoke,GridU_chest,1,listed,,165
+uniform,shirt_LChest,GridU_chest GridU_Lyoke,GridU_chest,1,listed,,165
+uniform,shirt_RWaist,GridU_seam7 GridU_seam6,GridU_chest,1,different,,83
+uniform,shirt_LWaist,GridU_seam1 GridU_seam2,GridU_chest,1,different,,84
+uniform,shirt_RHiddenHem,GridU_hidden7 GridU_hidden6 GridU_hidden0,GridU_hidden7,1,listed,,123
+uniform,shirt_LHiddenHem,GridU_hidden1 GridU_hidden2 GridU_hidden0,GridU_hidden1,1,listed,,125
+uniform,shirt_Placket,GridU_placket GridU_tuck,GridU_chest,1,different,,372
+uniform,shirt_HiddenPlacket,GridU_shirtHem,GridU_shirtHem,1,listed,,216
+uniform,shirt_Button135,GridU_placket,GridU_chest,1,different,,16
+uniform,shirt_Button151,GridU_tuck,GridU_tuck,1,listed,,16
+uniform,shirt_Button167,GridU_tuck,GridU_tuck,1,listed,,16
+uniform,shirt_Button183,GridU_shirtHem,GridU_shirtHem,1,listed,,16
+uniform,shirt_Button199,GridU_shirtHem,GridU_shirtHem,1,listed,,16
+uniform,shirt_Button215,GridU_shirtHem,GridU_shirtHem,1,listed,,16
+uniform,shirt_RCollar,GridU_Rlapel,GridU_Rlapel,1,listed,,153
+uniform,shirt_RTail,GridU_Rtail GridU_Rfold,GridU_Rtail,1,listed,,62
+uniform,shirt_RLoop,GridU_Rloop,GridU_Rloop,1,listed,,66
+uniform,shirt_LCollar,GridU_Llapel,GridU_Llapel,1,listed,,143
+uniform,shirt_LTail,GridU_Ltail GridU_Lfold,GridU_Ltail,1,listed,,62
+uniform,shirt_LLoop,GridU_Lloop,GridU_Lloop,1,listed,,64
+uniform,shirt_Knot,GridU_knot,GridU_knot,1,listed,,56
+uniform,skirt_Pleat0,GridU_pleat12Hip GridU_pleat12Hem GridU_pleat13Hem,GridU_pleat00Band,1,different,,113
+uniform,skirt_Pleat1,GridU_pleat13Hip GridU_pleat13Hem GridU_pleat14Hem,GridU_pleat00Band,1,different,,137
+uniform,skirt_Pleat2,GridU_pleat14Hip GridU_pleat14Hem GridU_pleat15Hem,GridU_pleat00Band,1,different,,191
+uniform,skirt_Pleat3,GridU_pleat15Hip GridU_pleat15Hem GridU_pleat00Hem,GridU_pleat00Band,1,different,,275
+uniform,skirt_Pleat4,GridU_pleat00Hip GridU_pleat00Hem GridU_pleat01Hem,GridU_pleat00Band,1,different,,242
+uniform,skirt_Pleat5,GridU_pleat01Hip GridU_pleat01Hem GridU_pleat02Hem,GridU_pleat00Band,1,different,,191
+uniform,skirt_Pleat6,GridU_pleat02Hip GridU_pleat02Hem GridU_pleat03Hem,GridU_pleat00Band,1,different,,138
+uniform,skirt_Pleat7,GridU_pleat03Hip GridU_pleat03Hem GridU_pleat04Hem,GridU_pleat00Band,1,different,,116
+uniform,skirt_Band,GridU_pleat00Band GridU_pleat14Band GridU_pleat02Band,GridU_pleat00Band,1,listed,,341
