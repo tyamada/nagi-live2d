@@ -1,0 +1,260 @@
+static int zone;
+ static ArrayList<Section> parts=new ArrayList<>();
+ record Section(int z,V a,V u,V v,V w,double[][] rings,double len,double radius){
+  void test(V p,double[] result,int offset){
+   double dx=p.x-a.x,dy=p.y-a.y,dz=p.z-a.z;
+   if(dx*dx+dy*dy+dz*dz>radius*radius)return;
+   double t=(dx*w.x+dy*w.y+dz*w.z)/len;
+   if(t<rings[0][0]||t>rings[rings.length-1][0])return;
+   int j=1;while(j<rings.length-1&&t>rings[j][0])j++;
+   double[] l=rings[j-1],r=rings[j];double k=(t-l[0])/(r[0]-l[0]);
+   double rx=l[1]*(1-k)+r[1]*k,ry=l[2]*(1-k)+r[2]*k;
+   double x=dx*u.x+dy*u.y+dz*u.z,y=dx*v.x+dy*v.y+dz*v.z-(l.length>4?l[4]:0)*(1-k)-(r.length>4?r[4]:0)*k;
+   double pad=.2+(z==2?(t<.32||t>.91?.55:.25):z==4&&t<.544?.65:0);
+   double depth=(1-Math.sqrt(x*x/((rx+pad)*(rx+pad))+y*y/((ry+pad)*(ry+pad))))*(Math.min(rx,ry)+pad);
+   result[offset+z]=Math.max(result[offset+z],depth);
+  }
+ }
+ static void tube(V a,V b,V axis,double[][] profile){
+  V w=b.sub(a),v=w.u().cross(axis).u(),u=v.cross(w.u());double l=w.dot(w),r=0;
+  for(double[] row:profile)r=Math.max(r,Math.hypot(row[0]*Math.sqrt(l),Math.max(row[1],row[2])+(row.length>4?Math.abs(row[4]):0)+1));
+  parts.add(new Section(zone,a,u,v,w,profile,l,r));
+ }
+ static HashMap<String,String> data=new HashMap<>();static String[] names;
+ static V next(Scanner s){return new V(s.nextDouble(),s.nextDouble(),s.nextDouble());}
+ static void pose(String id){
+  var s=new Scanner(data.get(id.equals("idle")?"wave-000":id)).useLocale(Locale.ROOT);
+  open=s.nextDouble();blink=s.nextDouble();hx=next(s);hy=next(s);hz=next(s);
+  for(String n:names)points.put(n,next(s));
+  int i=id.equals("idle")?0:Integer.parseInt(id.split("-")[1]);
+  wave=id.startsWith("wave")?ease(i,31,40,53,63):0;reach=id.startsWith("explain")?ease(i,17,24,26,33):0;
+  parts.clear();model();
+ }
+ static String[] views={"front","left45","left90","left135","back","right135","right90","right45"};
+ static class Row{
+  V a,b,ray; double adjust,target,lo,hi,initial;
+  Section[] near;
+  Row(V a,V b,V ray){this.a=a;this.b=b;this.ray=ray;}
+  void prepare(){
+   V mid=a.add(b).m(.5),half=a.sub(mid);
+   double radius=Math.sqrt(half.dot(half));
+   ArrayList<Section> list=new ArrayList<>();
+   for(Section p:parts){
+    if(p.z==0)continue;
+    V r=p.a.sub(mid);double t=r.dot(ray);
+    if(r.dot(r)-t*t<=Math.pow(p.radius+radius,2))list.add(p);
+   }
+   near=list.toArray(Section[]::new);
+  }
+  double collision(double shift,double[] all){
+   double[] r=all==null?new double[8]:all;
+   V start=a.add(ray.m(shift/scale)),step=b.sub(a).m(1./16);
+   for(int j=0;j<=16;j++){
+    V pt=start.add(step.m(j));
+    for(Section z:all==null?near:partsArray)z.test(pt,r,0);
+   }
+   double x=0;for(int i=1;i<8;i++)x=Math.max(x,r[i]);
+   return x;
+  }
+  double escape(double start,int sign){
+   double x=start;
+   for(int i=0;i<500;i++){
+    double depth=collision(x,null);
+    if(depth<=0)return x;
+    x+=sign*Math.max(.85,depth*scale*.85);
+   }
+   throw new Error();
+  }
+ }
+ static Section[] partsArray;
+ static V position(double x,double y,double z,double c,double s){
+  return new V(((x-592)*c+z*s)/scale,((x-592)*s-z*c)/scale,(1529-y)/scale);
+ }
+ static String last="";
+ static void activate(String id){
+  if(!id.equals(last)){pose(id);last=id;partsArray=parts.toArray(Section[]::new);}
+ }
+ static class Lock{
+  String id,k,v;int vi;boolean fitted;Row[] rows=new Row[129];
+  double[] prior=new double[8],finals=new double[8];
+  Lock(String id,String v,String k){
+   this.id=id;this.v=v;this.k=k;vi=Arrays.asList(views).indexOf(v);fitted=k.equals("B2")||k.equals("B6");
+  }
+  void setup(){
+   for(int j=1;j<129;j+=2){
+    Row l=rows[j-1],r=rows[j+1];Row q=rows[j]=new Row(l.a.add(r.a).m(.5),l.b.add(r.b).m(.5),l.ray);
+    q.initial=(l.initial+r.initial)/2;
+   }
+   for(Row r:rows){r.prepare();r.collision(0,prior);}
+  }
+  void optimize(Lock[] group){
+   if(fitted){
+    for(int j=0;j<129;j++){
+     Row r=rows[j];V mean=new V(0,0,0);
+     for(Lock q:group){Row t=q.rows[j];mean=mean.add(t.a.add(t.b).m(1./16));}
+     double delta=mean.sub(r.a.add(r.b).m(.5)).dot(r.ray)*scale;
+     double goal=delta*.48-.18*r.initial;
+     if(v.equals("left90")&&k.equals("B2")&&r.initial< -80)goal=Math.max(goal,Math.min(36,-r.initial-80));
+     goal=Math.min(40,Math.max(-40,goal));
+     double sign=Math.signum(goal),accepted=0;
+     for(double step=1;step<=Math.abs(goal)+1;step+=2){
+      double x=sign*Math.min(step,Math.abs(goal));
+      if(r.collision(x,null)>0)break;
+      accepted=x;
+     }
+     r.target=accepted;
+     r.lo=Math.min(0,accepted);r.hi=Math.max(0,accepted);
+    }
+   }else{
+    double plus=0,minus=0;
+    for(Row r:rows){
+     r.hi=r.escape(0,1);r.lo=r.escape(0,-1);
+     plus+=r.hi*r.hi;minus+=r.lo*r.lo;
+    }
+   }
+  }
+ }
+ static BufferedReader input(String p)throws Exception{return new BufferedReader(new InputStreamReader(new java.util.zip.GZIPInputStream(new FileInputStream(p))));} static void main(String[] args)throws Exception{
+  var lines=Files.readAllLines(Path.of("joints.txt"));names=lines.remove(0).split(" ");
+  for(String l:lines)data.put(l.split(" ")[0],l.substring(l.indexOf(" ")+1));
+  var map=new HashMap<String,Lock>();var f=input(args[0]+"/hair-motion-v18/ribbons.csv.gz");f.readLine();
+  String line;
+  while((line=f.readLine())!=null){
+   var r=line.split(",");var z=map.computeIfAbsent(r[0]+r[1]+r[2],t->new Lock(r[0],r[1],r[2]));
+   double ang=z.vi*Math.PI/4,c=Math.cos(ang),s=Math.sin(ang);
+   double y=Double.parseDouble(r[4]),l=Double.parseDouble(r[5]),u=Double.parseDouble(r[6]),dep=Double.parseDouble(r[9]);
+   var row=new Row(position(l,y,dep,c,s),position(u,y,dep,c,s),new V(s,-c,0));
+   row.initial=Double.parseDouble(r[8]);z.rows[2*Integer.parseInt(r[3])]=row;
+  }
+  f.close();
+  var main=new HashSet<String>();
+  for(String x:Files.readAllLines(Path.of(args[0]+"/hair-motion-v18/audit.csv")))main.add(x.split(",")[0]);
+  f=input(args[0]+"/hair-motion-v17/bones.csv.gz");f.readLine();
+  var list=new ArrayList<Lock>();
+  var groups=new LinkedHashMap<String,Lock[]>();
+  while((line=f.readLine())!=null){
+   V[] pts=new V[17];double[] width=new double[17];String[] a=null;
+   for(int j=0;j<17;j++){
+    a=(j==0?line:f.readLine()).split(",");
+    pts[j]=new V(Double.parseDouble(a[5])/scale,-Double.parseDouble(a[7])/scale,(1529-Double.parseDouble(a[6]))/scale);
+    width[j]=Double.parseDouble(a[13])/(2*scale);
+   }
+   activate(a[0]);var z=map.get(a[0]+a[1]+a[3]);
+   if(z==null){
+    z=new Lock(a[0],a[1],a[3]);
+    double ang=z.vi*Math.PI/4;V ray=new V(Math.sin(ang),-Math.cos(ang),0);
+    for(int j=0;j<=64;j++){
+     int i=Math.min(15,j/4);double t=j*.25-i;
+     V c=pts[i].m(1-t).add(pts[i+1].m(t)),dir=pts[i+1].sub(pts[i]).u();
+     V cross=dir.cross(a[3].startsWith("L")||a[3].startsWith("S")?hx:hy);
+     if(cross.dot(cross)<1e-8)cross=dir.cross(hz);
+     V edge=cross.u().m(width[i]*(1-t)+width[i+1]*t);
+     z.rows[2*j]=new Row(c.sub(edge),c.add(edge),ray);
+    }
+   }
+   list.add(z);groups.computeIfAbsent(z.id+z.k,key->new Lock[8])[z.vi]=z;
+  }
+  System.out.println("chains "+list.size());
+  for(Lock[] group:groups.values()){
+   activate(group[0].id);
+   for(Lock z:group)z.setup();for(Lock z:group){z.optimize(group);for(Row r:z.rows)r.near=null;}
+  }
+  System.out.println("solved");finish(list);
+ }
+ static void finish(ArrayList<Lock> list)throws Exception{
+  Map<String,ArrayList<Lock>> tracks=new HashMap<>();
+  for(Lock z:list)tracks.computeIfAbsent(z.id.split("-")[0]+z.v+z.k,h->new ArrayList<>()).add(z);
+  for(var chain:tracks.values()){
+   if(!chain.get(0).fitted){
+    chain.sort(Comparator.comparing(z->z.id));
+    double left=0,right=0;
+    for(Lock z:chain)for(Row r:z.rows){left+=r.lo*r.lo;right+=r.hi*r.hi;}
+    int sign=left<right?-1:1;
+    for(Lock z:chain)for(Row r:z.rows)r.adjust=sign==1?r.hi:r.lo;
+    continue;
+   }
+   chain.sort(Comparator.comparing(z->z.id));
+   for(int n=0;n<10;n++){
+    for(int i=0;i<chain.size();i++){
+     Lock z=chain.get(i);
+     for(int j=0;j<129;j++){
+      Row r=z.rows[j];double x=r.target,w=1;
+      for(int h:new int[]{-1,1}){
+       if(j+h>=0&&j+h<=128){x+=2*z.rows[j+h].adjust;w+=2;}
+       if(i+h>=0&&i+h<chain.size()){
+        Lock u=chain.get(i+h);
+        double gap=Math.abs(Integer.parseInt(z.id.split("-")[1])-Integer.parseInt(u.id.split("-")[1]));
+        x+=u.rows[j].adjust*2/gap;w+=2/gap;
+       }
+      }
+      r.adjust=Math.max(r.lo,Math.min(r.hi,x/w));
+     }
+    }
+   }
+  }
+  for(int pass=0;pass<8;pass++){
+   boolean changed=false;
+   for(var chain:tracks.values()){
+    if(chain.get(0).fitted)continue;
+    int sign=0;
+    for(Lock z:chain)for(Row r:z.rows)if(r.adjust!=0)sign=r.adjust>0?1:-1;
+    if(sign==0)continue;
+    for(int way:new int[]{1,-1}){
+     Lock last=null;
+     for(int i=0;i<chain.size();i++){
+      Lock z=chain.get(way==1?i:chain.size()-1-i);
+      double gap=last==null?0:Math.abs(Integer.parseInt(last.id.split("-")[1])-Integer.parseInt(z.id.split("-")[1]));
+      for(int j=0;j<=128;j++){
+       int h=way==1?j:128-j;Row r=z.rows[h];double val=sign*r.adjust;
+       if(j>0)val=Math.max(val,sign*z.rows[h-way].adjust-2);
+       if(last!=null)val=Math.max(val,sign*last.rows[h].adjust-2.8*gap);
+       if(val>sign*r.adjust+1e-6){r.adjust=sign*val;changed=true;}
+      }
+      last=z;
+     }
+    }
+   }
+   if(!changed)break;
+   for(Lock z:list)if(!z.fitted){
+    activate(z.id);
+    for(Row r:z.rows)if(r.adjust!=0){
+     r.prepare();r.adjust=r.escape(r.adjust,r.adjust>0?1:-1);r.near=null;
+    }
+   }
+  }
+  for(var chain:tracks.values())if(chain.get(0).fitted){
+   for(int pass=0;pass<3;pass++)for(int way:new int[]{1,-1}){
+    Lock prev=null;
+    for(int i=0;i<chain.size();i++){
+     Lock z=chain.get(way==1?i:chain.size()-1-i);
+     if(z.prior[0]==0)for(Row r:z.rows)r.adjust=0;
+     for(int j=0;j<=128;j++){
+      int h=way==1?j:128-j;Row r=z.rows[h];double mag=Math.abs(r.adjust);
+      if(prev!=null)mag=Math.min(mag,Math.max(0,Math.signum(r.adjust)*prev.rows[h].adjust+1.8*Math.abs(Integer.parseInt(z.id.split("-")[1])-Integer.parseInt(prev.id.split("-")[1]))));
+      if(j>0)mag=Math.min(mag,Math.max(0,Math.signum(r.adjust)*z.rows[h-way].adjust+2));
+      r.adjust=Math.copySign(mag,r.adjust);
+     }
+     prev=z;
+    }
+   }
+  }
+  var out=new PrintWriter("contact.csv");
+  var del=new DataOutputStream(new BufferedOutputStream(new java.util.zip.GZIPOutputStream(new FileOutputStream("offsets.bin.gz"))));
+  out.println("pose,view,bone,peakDelta,peakShift,oldHead,oldNeck,oldTorso,oldEar,oldUpper,oldForearm,oldHand,oldLeg,head,neck,torso,ear,upper,forearm,hand,leg");
+  for(Lock z:list){
+   activate(z.id);double max=0,peak=0;
+   for(Row r:z.rows){
+    r.adjust=(float)r.adjust;
+    if(z.fitted){
+     r.prepare();if(r.collision(r.adjust,null)>0)r.adjust=0;r.near=null;
+    }
+    r.collision(r.adjust,z.finals);
+    del.writeFloat((float)r.adjust);
+    max=Math.max(max,Math.abs(r.adjust));peak=Math.max(peak,Math.abs(r.initial+r.adjust));
+   }
+   out.print(z.id+","+z.v+","+z.k+","+max+","+peak);
+   for(double[] a:new double[][]{z.prior,z.finals})for(double x:a)out.print(","+Math.round(x*1000000)/100000.);
+   out.println();
+  }
+  out.close();del.close();
+ }
