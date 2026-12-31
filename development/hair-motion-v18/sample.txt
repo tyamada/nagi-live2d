@@ -1,0 +1,73 @@
+static int zone;
+ static ArrayList<Section> parts=new ArrayList<>();
+ record Section(int z,V a,V u,V v,V w,double[][] rings,double len,double radius){
+  void test(V p,double[] result,int offset){
+   double dx=p.x-a.x,dy=p.y-a.y,dz=p.z-a.z;
+   if(dx*dx+dy*dy+dz*dz>radius*radius)return;
+   double t=(dx*w.x+dy*w.y+dz*w.z)/len;
+   if(t<rings[0][0]||t>rings[rings.length-1][0])return;
+   int j=1;while(j<rings.length-1&&t>rings[j][0])j++;
+   double[] l=rings[j-1],r=rings[j];double k=(t-l[0])/(r[0]-l[0]);
+   double rx=l[1]*(1-k)+r[1]*k,ry=l[2]*(1-k)+r[2]*k;
+   double x=dx*u.x+dy*u.y+dz*u.z,y=dx*v.x+dy*v.y+dz*v.z-(l.length>4?l[4]:0)*(1-k)-(r.length>4?r[4]:0)*k;
+   double pad=.2+(z==2?(t<.32||t>.91?.55:.25):z==4&&t<.544?.65:0);
+   double depth=(1-Math.sqrt(x*x/((rx+pad)*(rx+pad))+y*y/((ry+pad)*(ry+pad))))*(Math.min(rx,ry)+pad);
+   result[offset+z]=Math.max(result[offset+z],depth);
+  }
+ }
+ static void tube(V a,V b,V axis,double[][] profile){
+  V w=b.sub(a),v=w.u().cross(axis).u(),u=v.cross(w.u());double l=w.dot(w),r=0;
+  for(double[] row:profile)r=Math.max(r,Math.hypot(row[0]*Math.sqrt(l),Math.max(row[1],row[2])+(row.length>4?Math.abs(row[4]):0)+1));
+  parts.add(new Section(zone,a,u,v,w,profile,l,r));
+ }
+ static HashMap<String,String> data=new HashMap<>();static String[] names;
+ static V next(Scanner s){return new V(s.nextDouble(),s.nextDouble(),s.nextDouble());}
+ static void pose(String id){
+  var s=new Scanner(data.get(id.equals("idle")?"wave-000":id)).useLocale(Locale.ROOT);
+  open=s.nextDouble();blink=s.nextDouble();hx=next(s);hy=next(s);hz=next(s);
+  for(String n:names)points.put(n,next(s));
+  int i=id.equals("idle")?0:Integer.parseInt(id.split("-")[1]);
+  wave=id.startsWith("wave")?ease(i,31,40,53,63):0;reach=id.startsWith("explain")?ease(i,17,24,26,33):0;
+  parts.clear();model();
+ }
+ public static void main(String[] args)throws Exception{
+  var lines=Files.readAllLines(Path.of("joints.txt"));names=lines.remove(0).split(" ");
+  for(String l:lines)data.put(l.split(" ")[0],l.substring(l.indexOf(" ")+1));
+  var in=Files.newBufferedReader(Path.of("grid.txt"));
+  var out=new PrintWriter("contact.csv");
+  out.println("pose,view,bone,row,head,neck,torso,ear,upper,forearm,hand,leg,minus,plus");
+  boolean verify=Files.exists(Path.of("depth.txt"));
+  var corr=verify?Files.newBufferedReader(Path.of("depth.txt")):null;
+  String last="",line;
+  String[] views={"front","left45","left90","left135","back","right135","right90","right45"};
+  while((line=in.readLine())!=null){
+   var r=line.split(" ");if(!last.equals(r[0])){last=r[0];pose(last);}
+   double ang=Arrays.asList(views).indexOf(r[1])*Math.PI/4,c=Math.cos(ang),s=Math.sin(ang);
+   double y=Double.parseDouble(r[4]),l=Double.parseDouble(r[5]),u=Double.parseDouble(r[6]),dep=Double.parseDouble(r[7]);
+   if(verify)dep+=Double.parseDouble(corr.readLine());
+   V ray=new V(s,-c,0);
+   double[] res=new double[8]; double left=0,right=0;
+   boolean b2=r[2].equals("B2");
+   for(int h=0;h<=16;h++){
+    double x=l+(u-l)*h/16-592;
+    V pt=new V((x*c+dep*s)/scale,(x*s-dep*c)/scale,(1529-y)/scale);
+    for(Section a:parts){
+     a.test(pt,res,0);
+     if(!(b2?(a.z==4||a.z==3||a.z==2||a.z==5):a.z==2))continue;
+     double[] test=new double[8];a.test(pt,test,0);
+     if(test[a.z]<=0)continue;
+     for(int sign:new int[]{-1,1}){
+      double dist=0;
+      do{
+       dist+=.1;test[a.z]=0;a.test(pt.add(ray.m(sign*dist)),test,0);
+      }while(test[a.z]>0&&dist<45);
+      if(sign<0)left=Math.max(left,dist);else right=Math.max(right,dist);
+     }
+    }
+   }
+   out.print(last+","+r[1]+","+r[2]+","+r[3]);
+   for(double x:res)out.print(","+Math.round(x*10000)/1000.);
+   out.println(","+Math.round(left*scale*100)/100.+","+Math.round(right*scale*100)/100.);
+  }
+  out.close();
+ }
