@@ -1,0 +1,5 @@
+frame,joint,oldClassDiff,newClassDiff,oldRGBDiff,newRGBDiff
+57,elbow,24,24,3395,3395
+57,wrist,22,22,3620,3620
+58,elbow,27,27,3189,3189
+58,wrist,27,27,4225,4225
