@@ -1,0 +1,447 @@
+package nagi;
+import com.live2d.cubism.doc.model.*;
+import com.live2d.cubism.doc.model.id.*;
+import com.live2d.cubism.doc.model.param.*;
+import com.live2d.cubism.doc.model.deformer.warp.*;
+import com.live2d.cubism.doc.model.deformer.rotation.*;
+import com.live2d.cubism.doc.model.drawable.artMesh.*;
+import com.live2d.cubism.doc.model.extension.textureInput.*;
+import com.live2d.cubism.doc.model.texture.modelImage.CModelImage;
+import com.live2d.cubism.doc.model.texture.textureAtlas.CTextureAtlas;
+import com.live2d.doc.CoordType;
+import com.live2d.graphics.CImageResource;
+import com.live2d.graphics3d.editableMesh.*;
+import com.live2d.graphics3d.rendering.RenderType;
+import com.live2d.graphics3d.type.GVector2;
+import com.live2d.type.*;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.nio.file.*;
+import java.util.*;
+import java.io.*;
+import javax.imageio.ImageIO;
+
+import static java.lang.Math.*;
+public class Face {
+ static CModelSource doc;
+ static CTextureAtlas atlas;
+ static CWarpDeformerSource head;
+ static int left=8,top=8,rowH;
+ static Map<String,CParameterSource> params=new LinkedHashMap<>();
+ static Map<String,Set<String>> states=new LinkedHashMap<>();
+ static ArrayList<Panel> panels=new ArrayList<>();
+ static void param(String name,float lo,float hi,float def){
+  var p=new CParameterSource();p.setGuid(new CParameterGuid(UUID.randomUUID()));p.setId(new CParameterId(name));p.setName(name);
+  p.setMinValue(lo);p.setMaxValue(hi);p.setDefaultValue(def);p.setDecimalPlaces(4);
+  int i=params.size();doc.getParameterSourceSet().add(p,i);doc.getRootParameterGroup().add(p,i);params.put(name,p);
+ }
+ static boolean light;
+ static void rig(boolean compact){
+  light=compact;
+  doc=new CModelSource("Nagi Face v13",true);doc.getCanvas().setPixelSize(520,462);
+  param("ParamAngleX",-32,32,0);param("ParamEyeOpen",0,1.2f,1);param("ParamMouthOpenY",0,1,0);
+  param("ParamBrowY",-1,1,0);param("ParamEyeBallX",-1,1,0);
+  param("ParamLipY",0,3,0);param("ParamTipLag",-1,1,0);param("ParamFringe",0,1,0);
+  doc.setup();
+  head=new CWarpDeformerSource(doc);int count=compact?8:14,N=count+1;head.setCol(count);head.setRow(count);head.setQuadTransform(true);
+  head.setId(new CDeformerId("FaceTurn"));head.setLocalName("FaceTurn");
+  var form=new CWarpDeformerForm();form.setGuid(new CFormGuid(UUID.randomUUID()));form.setPositions(new float[2*N*N]);form.setOpacity(1);
+  head.getKeyforms().add(form);doc.getRootPart().addChild(head,0);
+  var grid=head.getKeyformGridSource();grid.setInitialKeyform(form.getGuid());form.setup(doc,head);grid.setup(head);
+  for(float k:new float[]{-32,-24,-16,-8,0,8,16,24,32})grid.addKey(k,params.get("ParamAngleX").getGuid());
+  for(var key:grid.getKeyformsOnGrid()){
+   double a=toRadians(key.a().a().iterator().next().getValue());
+   float[] data=new float[2*N*N];
+   for(int i=0;i<N*N;i++){
+    double x=(i%N-count/2)*280./count,y=40+i/N*280./count;
+    double side=x*signum(a);
+    double z=13+61*exp(-pow(x/89,2)-pow((y-228)/146,2))+9*exp(-pow(x/38,2)-pow((y-225)/27,2));
+    z+=9*exp(-pow(x/48,2)-pow((y-295)/33,2));
+    z-=.29*max(0,side-26);
+    // A narrower far eye opening, with a forward nasal ridge and lip plane.
+    double turn=abs(a)/toRadians(32);
+    double cheek=exp(-pow(x/89,2)-pow((y-220)/64,2));
+    double push=(a>0?9.2:6.4)*cheek*turn*turn;
+    double eye=exp(-pow((y-194)/21,2));
+    double sx=signum(a)*(push+turn*turn*eye*(2+max(-3,min(3,side/16))));
+    double lip=a>0?turn*turn*exp(-pow((y-260)/23,2)-pow(x/42,2)):0;
+    sx+=lip*3.6;
+    // Temper cranial motion away from the nose and lips.
+    sx-=sin(a)*turn*(14*max(0,min(1,(abs(x)-42)/40))*max(0,min(1,(190-y)/45))+(a<0?8:0)*(1-exp(-pow(x/36,2)-pow((y-239)/51,2)))*max(0,min(1,(y-230)/20)));
+    // Reduce the lateral drift of the scalp above the brow, leaving facial landmarks alone.
+    double cap=max(0,min(1,(140-y)/50));
+    sx-=sin(a)*5*cap*cap*(3-2*cap);
+    if(a<0) sx-=turn*turn*eye*1.5;
+    // Profile correction in mesh pixels at 32 degrees. Sample from crown to nose.
+    double[] arc=compact?new double[]{0,5,15,21.5,1.4,0}:new double[]{0,1.8,6,11.5,16,16,11.4,2.6,-2.3,0};
+    int row=i/N;
+    double relief=row<arc.length?arc[row]:0;
+    // Fade toward the ears. Keep the bridge, lips and the neutral key unchanged.
+    double falloff=exp(-pow(x/84,4));
+    double yaw=sin(a)/sin(toRadians(32));
+    double socket=exp(-pow((abs(x)-40)/25,2));
+    double farSide=max(0,min(1,side/42));
+    double recess=(compact?3.7:1.3)*socket*eye;
+    sx+=yaw*(relief*falloff-recess-turn*eye*farSide*1.6);
+    // Carry orbital skin with the eye, without moving the nasal column.
+    double reach=max(0,a/toRadians(32));
+    double sideFit=(x<0?8.2:2.7)*min(1,abs(x)/28)*exp(-pow((abs(x)-45)/42,4));
+    double band=exp(-pow((y-176)/40,4));
+    double fit=reach*reach*band*sideFit;
+    sx+=fit;
+    data[2*i]=(float)(260+x*(.32+.68*cos(a))+z*sin(a)+sx);
+    data[2*i+1]=(float)(y+fit*(x<0?.13:.66)+(a<0?-1.8*turn*eye:0)-(compact?2.25:2.38)*lip+sin(a)*x*.026+.115*turn*eye*(194-y)-abs(sin(a))*3*exp(-pow((y-208)/45,2)));
+   }
+   head.getKeyForm(key.b()).setPositions(data);
+  }
+  doc.setup();
+ }
+ static class Panel{
+  String name;int x,y,w,h,tx,ty,index;CDrawableId id;int[] rgba,tri;float[] uv;BufferedImage image;
+  Panel(Path dir,String[] row,int i)throws Exception{
+   index=i;name=row[1];id=new CDrawableId("Face_"+name);
+   x=Integer.parseInt(row[2]);y=Integer.parseInt(row[3]);image=packed.containsKey(name)?packed.get(name):ImageIO.read(dir.resolve(row[7]).toFile());
+   w=image.getWidth();h=image.getHeight();rgba=image.getRGB(0,0,w,h,null,0,w);
+   // Bake the same soft lip shading in both atlas layouts, in original canvas coordinates.
+   if(name.startsWith("Alt023"))for(int j=0;j<rgba.length;j++){
+    int c=rgba[j];if((c>>>24)==0)continue;
+    double dx=(x+j%w+.5-260.5)/14.5,dy=(y+j/w+.5-259.5)/5.5;
+    double t=max(0,1-dx*dx-dy*dy);
+    double weight=pow(t,.35)*(1-.36*t*t);
+    int red=(int)round((c>>16&255)*(1-.041*weight));
+    int green=(int)round((c>>8&255)*(1-.090*weight));
+    int blue=(int)round((c&255)*(1-.108*weight));
+    rgba[j]=(c&0xff000000)|(red<<16)|(green<<8)|blue;
+   }
+  }
+  void build(){
+   if(left+w+8>2048){left=8;top+=rowH+16;rowH=0;}
+   tx=left;ty=top;rowH=Math.max(rowH,h);left+=w+16;
+   if(top+h>2040)throw new Error();
+   var im=new BufferedImage(w,h,2);im.setRGB(0,0,w,h,rgba,0,w);
+   var tex=CModelImage.Companion.a(doc,name,new CImageResource(im,false),"Face",new CModelImageGuid(UUID.randomUUID()));
+   var entry=new CTextureAtlas.ModelImageEntry(atlas,tex.getGuid(),new CAffine());
+   entry.setupWithModelImageLocalToAtlasTransform(new CAffine(AffineTransform.getTranslateInstance(tx,ty)));
+   atlas.getModelImages().add(entry);
+   var mesh=new CArtMeshSource(doc);mesh.setId(id);mesh.setLocalName(name);
+   var anchor=new CDeformerId("FaceTurn");
+   mesh.setTargetDeformerGuid(doc.getDeformerSource(anchor).getGuid());
+   doc.getRootPart().addChild(mesh,doc.getRootPart().getChildren().size());
+   var ext=new CTextureInputExtension(mesh);mesh.addExtension(ext,0);
+   ext.addTextureInput(new CTextureInput_ModelImage(ext,tex));
+   var region=new CTextureInput_TextureAtlasRegion(ext,atlas);
+   region.setAtlasLocalToCanvasTransform(new CAffine(new AffineTransform(1,0,0,1,x-tx,y-ty)));
+   ext.addTextureInput(region);ext.setCurrentTextureInputData(region);
+   mesh.setTextureState(com.live2d.cubism.doc.model.drawable.TextureState.TEXTURE_ATLAS);mesh.setVisible(true);
+   var edit=new GEditableMesh2();edit.setCoordType(new CoordType("Canvas"));edit.setUseDelaunayTriangulation(false);
+
+   int pitch=max(2,min(7,min(w,h)/4)),nx=(w+pitch-1)/pitch,ny=(h+pitch-1)/pitch;
+   var pts=new LinkedHashMap<Integer,Integer>();var tris=new ArrayList<Integer>();var edges=new TreeSet<Long>();
+   var xs=new TreeSet<Integer>();var ys=new TreeSet<Integer>();
+   for(int i=0;i<=nx;i++)xs.add(w*i/nx);
+   for(int j=0;j<=ny;j++)ys.add(h*j/ny);
+   var xxGrid=xs.toArray(Integer[]::new);var yyGrid=ys.toArray(Integer[]::new);
+   for(int j=0;j<ys.size()-1;j++)for(int i=0;i<xs.size()-1;i++){
+    int l=xxGrid[i],r=xxGrid[i+1],t=yyGrid[j],b=yyGrid[j+1];
+    boolean hit=false;for(int u=t;u<b&&!hit;u++)for(int v=l;v<r;v++)if(rgba[u*w+v]>>>24!=0){hit=true;break;}
+    if(!hit)continue;
+    int[] corners={l+t*512,r+t*512,r+b*512,l+b*512};
+    int[] ix=new int[4];for(int k=0;k<4;k++)ix[k]=pts.computeIfAbsent(corners[k],v->pts.size());
+    int off=(i+j)%2;
+    for(int k:new int[]{0,1,2,2,3,0})tris.add(ix[(k+off)%4]);
+    for(int k=0;k<5;k++){
+     int a=ix[(k+off)%4],b2=ix[(k+off+(k==4?2:1))%4];
+     edges.add(((long)Math.min(a,b2)<<32)|Math.max(a,b2));
+    }
+   }
+   tri=tris.stream().mapToInt(n->n).toArray();uv=new float[pts.size()*2];float[] local=uv.clone();
+   for(var e:pts.entrySet()){
+    int u=x+e.getKey()%512,v=y+e.getKey()/512,i=e.getValue();
+    uv[2*i]=u;uv[2*i+1]=v;
+    edit.addPoint(u,v,MPoint2.PointType.NORMAL,i+1);
+    local[2*i]=(u-120)/280f;local[2*i+1]=(v-40)/280f;
+   }
+   for(long pair:edges)edit.addEdge((int)(pair>>32),(int)pair,MEdge.EdgeType.USER_TRIANGULATION,false,false);
+   edit.setNextPointUid(pts.size()+1);mesh.setEditableMesh(edit);mesh.setUvs(uv);mesh.setPositions(uv.clone());mesh.setIndices(tri);
+   var form=new CArtMeshForm(mesh,450-index,1,local,new CoordType("DeformerLocal"));
+   mesh.getKeyforms().add(form);var grid=mesh.getKeyformGridSource();grid.setInitialKeyform(form.getGuid());form.setup(doc,mesh);grid.setup(mesh);
+
+   String[] eyes={"013","009","053","020"},mouth={"023","048","045","028"};
+   boolean base=on("053"),isEye=false,isMouth=false;
+   for(String s:eyes)if(on(s)!=base)isEye=true;
+   for(String s:mouth)if(on(s)!=base)isMouth=true;
+   boolean ear=name.contains("Ear");
+   boolean nose=name.startsWith("Nose");
+   boolean bangs=name.equals("FrontLocks");
+   if(name.equals("FringeCast"))for(float v:new float[]{-1,-.54f,0,1})grid.addKey(v,params.get("ParamTipLag").getGuid());
+   if(bangs)for(float v:new float[]{-1,0,1})grid.addKey(v,params.get("ParamTipLag").getGuid());
+   if(bangs)for(float v:new float[]{0,1})grid.addKey(v,params.get("ParamFringe").getGuid());
+   boolean ocular=name.equals("FillEdges")||name.matches("[LR]_(Iris.*|Catchlight|Pupil|UpperLash|LashTail|LowerLid|LidFold|LidJoin|Sclera|WhiteShadow|FillEdge|FillSclera|UnderEye)");
+   boolean shade=name.equals("FringeCast");
+   boolean orbit=name.matches("R_(UpperLash|LidFold|LashTail|LidJoin)");
+   if(bangs||ocular||shade||ear||nose)for(float v:new float[]{-32,-28,-24,-16,0,16,24,28,32})grid.addKey(v,params.get("ParamAngleX").getGuid());
+   if(isEye)for(float v:new float[]{0,.21f,.29f,.5f,.67f,.83f,1,1.1f,1.2f})grid.addKey(v,params.get("ParamEyeOpen").getGuid());
+   if(isMouth)for(float v:new float[]{0,.02f,.04f,.10f,.18f,.26f,.34f,.42f,.56f,.65f,.74f,.86f,1})grid.addKey(v,params.get("ParamMouthOpenY").getGuid());
+   if(isMouth&&name.startsWith("Alt"))for(float v:new float[]{0,3})grid.addKey(v,params.get("ParamLipY").getGuid());
+   boolean iris=name.matches(".*_(Iris.*|Catchlight|Pupil)"),brow=name.endsWith("BrowJoin");
+   if(iris||brow)for(float v:new float[]{-1,0,1})grid.addKey(v,params.get(iris?"ParamEyeBallX":"ParamBrowY").getGuid());
+   for(var key:grid.getKeyformsOnGrid()){
+    float[] val=local.clone();float opacity=base?1:0;
+    for(var k:key.a().a()){
+     float v=k.getValue();
+     if(k.getParameterGuid().equals(params.get("ParamLipY").getGuid())){
+      for(int i=1;i<val.length;i+=2)val[i]+=v/280;
+     }else if(bangs){
+      if(k.getParameterGuid().equals(params.get("ParamFringe").getGuid()))opacity=v;
+      else if(k.getParameterGuid().equals(params.get("ParamTipLag").getGuid())){
+       for(int i=0;i<val.length;i+=2){
+        double x=uv[i],y=uv[i+1];
+        double tip=exp(-pow((x-249)/29,2))*max(0,min(1,(y-142)/55));
+        val[i]+=v*5.7*tip/280;
+        val[i+1]-=v*1.35*tip/280;
+       }
+      }
+      else for(int i=0;i<val.length;i+=2){
+       double u=uv[i],y=uv[i+1],t=max(0,-v/32.);
+       double inner=exp(-pow((u-249)/30,2)),outer=exp(-pow((u-180)/24,2));
+       double w=max(0,min(1,(y-80)/118));
+       val[i]+=t*w*((light?-1.7:.65)*outer-(5+10*max(0,min(1,(y-174)/25)))*inner)/280;
+      }
+     }else if(shade&&k.getParameterGuid().equals(params.get("ParamAngleX").getGuid())){
+      float t=max(0,min(1,(-v-16)/16));
+      opacity=.35f*t*t*(3-2*t);
+     }else if(shade){
+      continue;
+     }else if(ocular&&k.getParameterGuid().equals(params.get("ParamAngleX").getGuid())){
+      float t=max(0,min(1,(-v-18)/14));
+      if(orbit)for(int i=0;i<val.length;i+=2)val[i+1]+=t*t*(3-2*t)*2.9f/280;
+      double w=pow(max(0,v/32.),3);
+      for(int i=0;i<val.length;i+=2){
+       boolean near=uv[i]<260;
+       double u=uv[i]-(near?220:300),dy=uv[i+1]-194;
+       double dx=near?-.65-.045*u:.04*u;
+       double negative=pow(max(0,-v/32.),3);
+       if(near){
+        val[i]+=negative*(1.3+.08*u)/280;
+        val[i+1]+=negative*(.9-.085*dy)/280;
+       }
+       if(!near){
+        double rise=min(1,max(0,(-v-22)/10.));
+        double fit=rise*rise*(3-2*rise);
+        val[i]+=fit*(-.048*u)/280;
+        val[i+1]+=fit*(-.045*dy)/280;
+       }
+       if(!near){
+        val[i]+=w*(-.7+.035*u)/280;
+        val[i+1]+=w*(-.1-.02*dy)/280;
+       }
+       if(iris)dx+=near?-.10*u:.03*u;
+       double a=min(1,max(0,v/24.)),peak=a*a*(3-2*a);
+       if(near&&iris){
+        val[i]+=peak*(light?.88-.125*u:.70-.138*u)/280;
+        val[i+1]+=peak*(light?-.42+.072*dy:.48+.045*dy)/280;
+       }
+       if(near&&orbit){
+        double tail=exp(-pow((u+28)/6,2));
+        val[i]+=peak*(1.72+1.2*tail)/280;
+        val[i+1]+=peak*(-1.25*tail)/280;
+       }
+       if(near&&orbit)val[i+1]+=peak*((light?-.05:.63)-(light?.047:.038)*u+(light?1.5:.5)*exp(-pow((u+22)/9,2)))/280;
+       val[i]+=w*dx/280;
+       val[i+1]+=w*((near?-.55:0)-.075*dy)/280;
+      }
+     }else if(nose){
+      for(int i=0;i<val.length;i+=2){
+       float ridge=max(0,1-abs(uv[i+1]-230)/11);
+       float reach=max(0,(-v-16)/16);
+       val[i]+=(v/32*(5*ridge-1)-reach*(1+2*ridge))/280;
+       val[i+1]-=reach*1.5f/280;
+      }
+     }else if(ear){
+      float far=max(0,v*(name.startsWith("R_")?-1:1));
+      float t=max(0,min(1,(far-6)/22));
+      opacity=far<17?1:far<26?.25f:0;
+      for(int i=0;i<val.length;i+=2){
+       float pivot=name.startsWith("R_")?181:339;
+       val[i]+=t*.46f*(pivot-uv[i])/280f;
+      }
+     }else if(k.getParameterGuid().equals(params.get("ParamEyeOpen").getGuid())){
+      opacity=mixAt(v,new float[]{0,.5f,1,1.2f},eyes);
+      if(!name.equals("AltEyeSkin")&&name.startsWith("Alt")){
+       float rest=name.startsWith("Alt013")?0:name.startsWith("Alt009")?.5f:1.2f;
+       float delta=max(-.36f,min(.36f,v-rest));
+       for(int i=1;i<val.length;i+=2)val[i]+=delta*(.52f*(uv[i]-197)-2.5f)/280f;
+      }
+     }else if(k.getParameterGuid().equals(params.get("ParamMouthOpenY").getGuid())){
+      opacity=mixAt(v,new float[]{0,.04f,.18f,.42f,1},new String[]{"053","023","048","045","028"});
+      if(name.startsWith("Alt023")&&!name.contains("Shadow")){
+       float w=max(0,1-abs(v-.04f)/.04f);
+       for(int i=1;i<val.length;i+=2)val[i]+=(uv[i]-258)*w*.6f/280;
+      }
+      if(v>=.42f && (name.startsWith("Alt045")||name.startsWith("Alt028"))){
+       float t=max(0,min(1,(v-.61f)/.18f));
+       opacity=name.startsWith("Alt045")?1-t:t;
+      }
+      if(name.startsWith("Alt")&&!name.startsWith("Alt023")){
+       float rest=name.startsWith("Alt028")?1:name.startsWith("Alt045")?.42f:.18f;
+       float scale=max(.52f,min(1.6f,(.1f+v)/(.1f+rest)));
+       for(int i=1;i<val.length;i+=2){
+        val[i]+=(uv[i]-259)*(scale-1)*.79f/280;
+        if(rest>=.42f){
+         float t=max(0,(v-.42f)/.58f);
+         float width=(27+8*t)/(rest==1?35:27);
+         val[i-1]+=(uv[i-1]-260)*(width-1)/280;
+         val[i]+=(t-(rest==1?1:0))*2/280;
+        }
+       }
+      }
+     }
+     else for(int i=0;i<val.length;i+=2)val[i+(iris?0:1)]+=v*(iris?4:-4)/280f;
+    }
+    if(ocular)for(var k:key.a().a())if(k.getParameterGuid().equals(params.get("ParamAngleX").getGuid())){
+     float blend=min(1,abs(k.getValue())/20f);
+     if(name.endsWith("_Sclera")||name.endsWith("_FillSclera"))opacity*=1-.26f*blend;
+     if(name.endsWith("_UpperLash")||name.endsWith("_LashTail"))opacity*=1-.058f*blend;
+    }
+    if(shade)for(var k:key.a().a())if(k.getParameterGuid().equals(params.get("ParamTipLag").getGuid()))
+     opacity*=(light?1.99f:2.36f)*min(1,max(0,-k.getValue()/.54f));
+    var f=mesh.getKeyForm(key.b());f.setPositions(val);f.setOpacity(opacity);
+   }
+  }
+  float mixAt(float v,float[] keys,String[] poses){
+   int j=1;while(j<keys.length-1&&v>keys[j])j++;
+   float t=(v-keys[j-1])/(keys[j]-keys[j-1]);
+   boolean l=on(poses[j-1]),r=on(poses[j]);
+   if(l==r)return l?1:0;
+   float x=l?1-t:t;
+   return min(1,x*1.43f);
+  }
+  boolean on(String s){return states.get(s).contains(name);}
+ }
+ static void update(CTextureAtlas t)throws Exception{
+  var api=Class.forName("com.live2d.util.a.a");
+  t.getClass().getMethod("updateTexture",boolean.class,boolean.class,api).invoke(t,true,true,api.getMethod("e").invoke(null));
+ }
+ static Map<String,BufferedImage> packed=new LinkedHashMap<>();
+ static LinkedHashMap<String,String[]> pack(Path dir,LinkedHashMap<String,String[]> rows)throws Exception{
+  var result=new LinkedHashMap<String,String[]>();
+  var groups=new LinkedHashMap<String,ArrayList<String[]>>();
+  for(var row:rows.values()){
+   String id=row[1];
+   if(id.endsWith("_FillEdge")){
+    groups.computeIfAbsent("FillEdges",k->new ArrayList<>()).add(row);
+    continue;
+   }
+   if(id.endsWith("_FillBrow")){
+    groups.computeIfAbsent("FillBrows",k->new ArrayList<>()).add(row);
+    continue;
+   }
+   if(!id.startsWith("Alt")||id.equals("AltEyeSkin")){result.put(id,row);continue;}
+   String label=id.substring(0,6);
+   if(id.matches("Alt0(09|13|20)_.*")){
+    label+=id.substring(6,8);
+    label+=id.matches(".*_(Iris.*|Pupil|Catchlight)")?"_Pupil":"_Lids";
+   }
+   groups.computeIfAbsent(label,k->new ArrayList<>()).add(row);
+  }
+  var merged=new LinkedHashMap<String,String[]>();
+  try(var out=new PrintWriter("groups.csv")){
+   out.println("mesh,layer");
+   for(var entry:groups.entrySet()){
+    var layers=entry.getValue();String id=entry.getKey();
+    var im=new BufferedImage(520,462,2);int x=520,y=462,r=0,b=0;
+    for(var row:layers){
+     out.println(id+","+row[1]);
+     int u=Integer.parseInt(row[2]),v=Integer.parseInt(row[3]);
+     var source=ImageIO.read(dir.resolve(row[7]).toFile());
+     x=min(x,u);y=min(y,v);r=max(r,u+source.getWidth());b=max(b,v+source.getHeight());
+     for(int j=0;j<source.getHeight();j++)for(int i=0;i<source.getWidth();i++){
+      int c=source.getRGB(i,j);if(c==0)continue;
+      if(im.getRGB(u+i,v+j)!=0)throw new Error("overlap");
+      im.setRGB(u+i,v+j,c);
+     }
+    }
+    for(var st:states.values()){
+     boolean on=st.contains(layers.get(0)[1]);
+     for(var row:layers)if(st.contains(row[1])!=on)throw new Error("visibility");
+     if(on)st.add(id);
+    }
+    packed.put(id,im.getSubimage(x,y,r-x,b-y));merged.put(id,new String[]{id.startsWith("Fill")?"Support":"Variant",id,""+x,""+y});
+   }
+  }
+  merged.putAll(result);return merged;
+ }
+ static void run(Path dev,String[] args)throws Exception{
+  var dir=dev.resolve("trio-face-parts-v2");
+  var rows=new LinkedHashMap<String,String[]>();
+  for(String r:Files.readAllLines(dir.resolve("layers.csv"))){var a=r.split(",");if(!a[1].equals("id"))rows.put(a[1],a);}
+  for(String r:Files.readAllLines(dir.resolve("visibility.csv"))){var a=r.split(",");states.computeIfAbsent(a[0],k->new HashSet<>()).add(a[1]);}
+  boolean compact=args.length>1&&args[1].equals("free");
+  if(compact)rows=pack(dir,rows);
+  // A separate feathered fringe shadow, removable when compositing real hair.
+  var shadow=new BufferedImage(64,54,2);
+  for(int j=0;j<54;j++)for(int i=0;i<64;i++){
+   double u=(i-29+.16*j)/31.,v=(j-33)/24.;
+   double mask=pow(max(0,1-u*u-v*v),1.1);
+   shadow.setRGB(i,j,((int)round(255*mask*min(1,j/16.))<<24)|0x50415c);
+  }
+  // Use the registered F53 alpha cutout to preserve the eye openings.
+  var original=ImageIO.read(dev.resolve("trio-key-art-v6/full/mouth-053-front.png").toFile());
+  var cut=ImageIO.read(dev.resolve("trio-face-parts-v1/mouth-053.png").toFile());
+  var fringe=new BufferedImage(260,228,2);
+  for(int y=12;y<240;y++)for(int x=130;x<390;x++){
+   int c=original.getRGB(x,y),r=c>>16&255,b=c&255;
+   if(r>182||b-r<5&&r>95||(cut.getRGB(x,y)>>>24)>90)continue;
+   double taper=y<=88?0: y<=177?36*pow((y-88)/89.,1.65):36+(y-177)*.56;
+   if(x<130+taper||x>390-taper)continue;
+   if(y>203&&x>211&&x<308)continue;
+   if(y>=158&&y<=174&&x>188&&x<325&&(cut.getRGB(x,y+7)>>>24)>128&&b-r<12)continue;
+   fringe.setRGB(x-130,y-12,c);
+  }
+  packed.put("FrontLocks",fringe);
+  rows.put("FrontLocks",new String[]{"Cast","FrontLocks","130","12"});
+  packed.put("FringeCast",shadow);
+  rows.put("FringeCast",new String[]{"Cast","FringeCast","194","155"});
+  rig(compact);atlas=new CTextureAtlas(doc,"Face",2048,2048);doc.getTextureManager().addTextureAtlas(atlas,0);
+  for(String group:"Cast Variant Clean Original Support".split(" "))for(var row:rows.values())if(row[0].equals(group)){
+   var p=new Panel(dir,row,panels.size());panels.add(p);p.build();
+  }
+  doc.setup();update(atlas);File out=new File(compact?"NagiFace-Free-v13.cmo3":"NagiFace-v13.cmo3");
+  if(!doc.saveModel(out,false))throw new IOException();
+  doc=CModelSource.Companion.a(out,false);var live=doc.createModelInstance(RenderType.NORMAL);doc.updateModelInstances();
+  var cache=doc.getTextureManager().getTextureAtlases().get(0);
+  if(cache.getCachedAtlasImage()==null)update(cache);
+  cache.getCachedAtlasImage().getImage().writeImage(new File("atlas.png"));
+  var img=ImageIO.read(new File("atlas.png"));
+  try(var log=new PrintWriter("mesh.csv");var bin=new DataOutputStream(new BufferedOutputStream(new FileOutputStream("motion.bin")))){
+   log.println("layer,vertices,triangles,x,y,w,h,atlasX,atlasY,textureDiff,restError");
+   for(var p:panels){
+    var m=live.getArtMesh(p.id);var src=m.getSource();
+    if(!Arrays.equals(src.getIndices(),p.tri)||!Arrays.equals(src.getUvs(),p.uv))throw new Error(p.name);
+    int diff=0;float err=0;var pos=m.getCalculatedForm().getPositions();
+    for(int i=0;i<pos.length;i++){err=max(err,abs(p.uv[i]-pos[i]));bin.writeFloat(p.uv[i]);}
+    for(int i:p.tri)bin.writeInt(i);
+    for(int i=0;i<p.rgba.length;i++){int c=img.getRGB(p.tx+i%p.w,p.ty+i/p.w);if(c!=p.rgba[i]&&((c|p.rgba[i])>>>24)!=0)diff++;}
+    log.println(p.name+","+pos.length/2+","+p.tri.length/3+","+p.x+","+p.y+","+p.w+","+p.h+","+p.tx+","+p.ty+","+diff+","+err);
+   }
+   for(String row:Files.readAllLines(Path.of("controls.csv")).subList(1,161)){
+    var a=row.split(",");int j=1;
+    for(String name:params.keySet())live.getParameterSet().setValue(new CParameterId(name),Float.parseFloat(a[j++]));
+    doc.updateModelInstances();
+    if(live.getArtMesh(panels.get(0).id).getCalculatedForm().getOpacity()!=0)throw new Error("default");
+    live.getParameterSet().setValue(new CParameterId("ParamFringe"),1);
+    doc.updateModelInstances();
+    if(live.getArtMesh(panels.get(0).id).getCalculatedForm().getOpacity()<.99999f)throw new Error("fringe "+row);
+    for(var p:panels){
+     var m=live.getArtMesh(p.id);var f=m.getCalculatedForm();
+     bin.writeFloat(f.getOpacity());
+     var tint=f.getMultiplyColor();
+     bin.writeFloat(tint==null?1:tint.getR());bin.writeFloat(tint==null?1:tint.getG());bin.writeFloat(tint==null?1:tint.getB());
+     for(float v:f.getPositions())bin.writeFloat(v);
+    }
+   }
+  }
+  System.out.println("OK "+panels.size());
+ }
+ public static void main(String[] args){try{run(Path.of(args[0]),args);System.exit(0);}catch(Throwable e){e.printStackTrace();System.exit(1);}}
+}
