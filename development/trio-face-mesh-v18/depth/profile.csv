@@ -1,0 +1,9 @@
+view,level,cropY,skinX,forwardPxRelativeToEye
+left90,forehead,103,61,3
+left90,brow,146,55,9
+left90,eye,178,64,0
+left90,nose,202,51,13
+right90,forehead,96,224,4
+right90,brow,139,228,8
+right90,eye,169,220,0
+right90,nose,194,234,14
