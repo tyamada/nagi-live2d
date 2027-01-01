@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>凪｜合成確認版 v28</title>
+<style>
+body{margin:2vh auto;width:min(97%,1250px);font:16px system-ui;color:#192f48;background:#f4f6f9}h1{font-size:1.4rem}select,button,a{color:#173953;background:#fff;padding:8px;border:1px solid #abc;border-radius:6px;font:inherit}video{display:block;width:100%;height:70vh;margin:12px 0;background:#172d42}input{width:48%}nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}output{font-variant-numeric:tabular-nums}</style>
+<h1>瀬尾 凪　合成確認版 v28</h1>
+<nav><select id="motion" aria-label="動作"><option value="all">全6動作</option><option value="wave">あいさつ</option><option value="explain">説明</option><option value="bow">お礼</option><option value="shift">左右の重心移動</option><option selected value="turn">顔の左右往復</option><option value="mouth">口の開閉</option></select>
+<select id="view" aria-label="方向"><option value="eight">8方向同時</option><option value="front">正面</option><option value="left45">左前45°</option><option value="left90">左側面</option><option value="left135">左後ろ45°</option><option value="back">背面</option><option value="right135">右後ろ45°</option><option value="right90">右側面</option><option value="right45">右前45°</option></select><a id="direct">動画を開く</a><a id="keys">比較図</a></nav>
+<video id="v" controls muted playsinline></video><nav><button onclick="step(-1)">前のコマ</button><input type="range" id="seek" min="0" max="510" value="0" aria-label="コマ"><button onclick="step(1)">次のコマ</button><output id="pos"></output></nav>
+<p>左右は本人基準。30 fps。8方向同時の比較図は重点箇所、各方向の比較表は上が原画、下が合成。制服は部位色。映像の冒頭は各動作のF0です。</p>
+<p><a href="faces.png">顔と髪</a> / <a href="surface.png">髪なし</a> / <a href="art.png">原画</a> / <a href="old.png">v27</a> / <a href="new.png">v28</a> / <a href="focus.png">3方向比較</a> / <a href="start.png">F9〜18</a> / <a href="oblique.png">F24斜め前</a> / <a href="first.png">F24右側面</a> / <a href="eye.png">F72の目</a> / <a href="peak.png">F72</a> / <a href="return.png">F79〜88</a> / <a href="crossL.png">F48左前</a> / <a href="crossR.png">F48右前</a> / <a href="blink.png">閉眼</a> / <a href="turn-strip.png">左側面の回転</a> / <a href="mouth-strip.png">横顔の表情</a> / <a href="README.md">検査結果</a></p><p>© 2026 こまいろ日和／校内くらし試作部　CC BY 4.0</p>
+<script>
+const el=id=>document.getElementById(id),m=el('motion'),s=el('view'),player=el('v'),seek=el('seek');
+function jump(f){player.pause();seek.value=f;player.currentTime=(+seek.value+.1)/30;show()}
+function step(d){jump(+seek.value+d)}
+function show(){let f=Math.min(+seek.max,Math.floor(player.currentTime*30+.001));seek.value=f;el('pos').textContent=(m.selectedIndex?'F':'通算 ')+f+' / '+seek.max}
+function load(reset){let f=reset?0:+seek.value;let file=(m.value=='all'?s.value:m.value+(s.value=='eight'?'':'-'+s.value))+'.mp4';el('direct').href=file;el('keys').href=s.value=='eight'?'faces.png':s.value+'-keys.jpg';player.onloadedmetadata=()=>{seek.max=Math.round(player.duration*30)-1;jump(f)};player.src=file}
+m.onchange=()=>load(true);s.onchange=()=>load(false);seek.oninput=()=>jump(seek.value);player.ontimeupdate=show;load(true)
+</script></html>
