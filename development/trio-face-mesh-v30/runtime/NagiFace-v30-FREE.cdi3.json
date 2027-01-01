@@ -1,0 +1,47 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "ParamAngleX"
+		},
+		{
+			"Id": "ParamEyeOpen",
+			"GroupId": "",
+			"Name": "ParamEyeOpen"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "ParamMouthOpenY"
+		},
+		{
+			"Id": "ParamBrowY",
+			"GroupId": "",
+			"Name": "ParamBrowY"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "ParamEyeBallX"
+		},
+		{
+			"Id": "ParamLipY",
+			"GroupId": "",
+			"Name": "ParamLipY"
+		},
+		{
+			"Id": "ParamTipLag",
+			"GroupId": "",
+			"Name": "ParamTipLag"
+		},
+		{
+			"Id": "ParamFringe",
+			"GroupId": "",
+			"Name": "ParamFringe"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": []
+}
