@@ -1,0 +1,5 @@
+edition,version,brightPixels,referenceBrightPixels,maxBrightRun,referenceMaxRun
+full,22,8,8,6,6
+full,23,8,8,6,6
+free,22,8,8,6,6
+free,23,8,8,6,6
