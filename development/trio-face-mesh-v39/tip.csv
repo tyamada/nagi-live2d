@@ -1,0 +1,9 @@
+pose,hairIoU,hairMismatch,earGradientMAE,earLumaMAE,earInteriorN
+turn-012,,0,,,0
+turn-023,,0,,,0
+turn-024,,0,,,0
+turn-036,,0,,,0
+turn-048,0.0000,44,27.7247,61.1966,178
+turn-060,0.2765,212,14.3430,38.8815,734
+turn-072,0.0964,478,8.4439,13.3555,1021
+turn-084,0.4790,149,14.3044,36.4339,772
