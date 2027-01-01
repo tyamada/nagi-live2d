@@ -1,0 +1,26 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "NagiFace.moc3",
+    "Textures": [
+      "NagiFace.2048/texture_00.png"
+    ],
+    "DisplayInfo": "NagiFace.cdi3.json",
+    "Motions": {
+      "turn": [
+        {
+          "File": "turn.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "mouth": [
+        {
+          "File": "mouth.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ]
+    }
+  }
+}
