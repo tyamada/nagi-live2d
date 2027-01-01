@@ -1,0 +1,17 @@
+id,pose,view,nominalAngle,file,sheet,row,column,sha256,bodyV47,fringeV22
+0,idle,front,0,art/idle-front.png,idle.png,0,0,495271e2e26c8f7934dc893a7d3ee780f9397ab97162624aafae592d366e2f53,../front-v1/idle.png,../component-imagegen-v1/hair/tiles/front/0-0.png
+1,idle,left45,-45,art/idle-left45.png,idle.png,0,1,32b3f7d1d0d55dc49b749d03d94b2f9d5d5db6cbc1cb79cc898ffe4b731dd756,../idle-v1/left45.png,../hair-imagegen-v2/sheets/tiles/idle/1-1.png
+2,idle,left90,-90,art/idle-left90.png,idle.png,0,2,8b2c31069a62f15822f149d8a832999f72a2ff820f582a25291ec04a2d3985fd,../idle-v1/left90.png,../hair-imagegen-v2/sheets/tiles/idle/1-2.png
+3,idle,left135,-135,art/idle-left135.png,idle.png,0,3,615dcf50b5d5924c24a0434039a090c458d007d4fa61c5e76e5e1d636200d609,../idle-v1/left135.png,../hair-imagegen-v2/sheets/tiles/idle/1-3.png
+4,idle,back,180,art/idle-back.png,idle.png,1,0,86af7a8a2bf169c816d767448239d447509fc42e5eaf6a2f94bb6640190fc2de,../idle-v1/back.png,../component-imagegen-v1/hair/tiles/idle/0-4.png
+5,idle,right135,135,art/idle-right135.png,idle.png,1,1,35805660ac8a5d8ed984b804a900da27bd8275256efab0201c7df890f4950f33,../idle-v1/right135.png,../hair-imagegen-v2/sheets/tiles/idle/1-5.png
+6,idle,right90,90,art/idle-right90.png,idle.png,1,2,affd3813c75cce2642b4a4386827b5fd92b6e82e987626719912c2a6424105ad,../idle-v1/right90.png,../hair-imagegen-v2/sheets/tiles/idle/1-6.png
+7,idle,right45,45,art/idle-right45.png,idle.png,1,3,b66ae8992b4c6d22205fa53a7f5c5de027f01785e36793b25b01160f607af4cd,../idle-v1/right45.png,../hair-imagegen-v2/sheets/tiles/idle/1-7.png
+8,turn-012,front,-12,art/turn-012-front.png,turn.png,0,0,58af159547f06e10b4b390e09b01fc9db5b115a5af84f0a8b403305864cf3c76,../imagegen-keys-v1/keys/turn-012-front.png,../component-imagegen-v1/hair/tiles/fringe20/0-0.png
+9,turn-023,front,-31,art/turn-023-front.png,turn.png,0,1,ec9829deeb477d55ed8551b350819cfdbc72ab600c4af911b8b08c77337ce934,../imagegen-keys-v2/keys/turn-023-front.png,../component-imagegen-v1/hair/tiles/fringe20/1-0.png
+10,turn-024,front,-31.2,art/turn-024-front.png,turn.png,0,2,c3a3f3ccfc5f7fae85ed46a504a78d0d1a8071b9392cc4925616a6f2e9a51342,../imagegen-keys-v2/keys/turn-024-front.png,../component-imagegen-v1/hair/tiles/fringe20/2-0.png
+11,turn-036,front,-15,art/turn-036-front.png,turn.png,0,3,2a188b7030afdbf91449f19c7232e7897b161d461b8b00468aa2e652dc6dc1c2,../imagegen-keys-v1/keys/turn-036-front.png,../component-imagegen-v1/hair/tiles/fringe20/3-0.png
+12,turn-048,front,0,art/turn-048-front.png,turn.png,1,0,c75b35cf25c04f5ce2984446d79e86c22a9de571a17daece2e661a0b08fac751,../imagegen-keys-v1/keys/turn-048-front.png,../component-imagegen-v1/hair/tiles/fringe21/0-0.png
+13,turn-060,front,16,art/turn-060-front.png,turn.png,1,1,090f6cde1540a34a8fb65aaef4bfd43da754179fed1d1e810eb02c093af89c7b,../imagegen-keys-v1/keys/turn-060-front.png,../component-imagegen-v1/hair/tiles/fringe21/1-0.png
+14,turn-072,front,31,art/turn-072-front.png,turn.png,1,2,15452fa81aa8031c325559e0e6261738573e5c65aaa7138a890d222913ee42fb,../imagegen-keys-v2/keys/turn-072-front.png,../component-imagegen-v1/hair/tiles/fringe21/2-0.png
+15,turn-084,front,13,art/turn-084-front.png,turn.png,1,3,c2011054f469c8207472f1892c27b74cc5966271e0cb7679a3e3ff105aae629c,../imagegen-keys-v1/keys/turn-084-front.png,../component-imagegen-v1/hair/tiles/fringe21/3-0.png
