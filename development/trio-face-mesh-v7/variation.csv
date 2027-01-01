@@ -1,0 +1,5 @@
+version,motion,intervals,mean,stdev,meanAbsDelta,peakAbsDelta,peakAtEndFrame,change71to72
+v6,turn,96,3.882358,1.133429,0.353839,2.38539,96,0.71693
+v6,mouth,62,0.444395,0.550491,0.196581,1.24271,27,
+v7,turn,96,3.882604,1.110474,0.302662,1.6382,95,0.65013
+v7,mouth,62,0.44511,0.550422,0.196638,1.24271,27,

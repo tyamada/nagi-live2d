@@ -1,0 +1,5 @@
+motion,version,maxStep,peakChange,meanChange,meanAbsChangeDifference,peakAbsChangeDifference
+turn,v6,3.04186,5.046,3.88236,0.35384,2.38539
+turn,v7,3.03348,5.04592,3.8826,0.30266,1.6381999999999999
+mouth,v6,1.83717,1.92374,0.44439,0.19658,1.24271
+mouth,v7,1.83717,1.92374,0.44511,0.19664,1.24271
