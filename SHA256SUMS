@@ -41373,6 +41373,14 @@ ad993e1c7aebe81977bf2939fa7f872e6fe8cc4825071a5af677fb99ad3488f0  development/tr
 cf33685466012414b1df0a82c23e6176c9ee94095f4a738dfcc99f1648a332a5  development/trio-body-anchor-v18/wave-right45.mp4
 cca24273ffc29b086007ddb6c0342c2834ec2948b85566684fffa7e268bda3c9  development/trio-body-anchor-v18/wave-right90.mp4
 9a03027f238915226fafbe43ad4cfdd6eaf269f9f3b6ea1c156457bd2ff679e8  development/trio-body-anchor-v18/wave.mp4
+cc43733fac7ac384ed2185f1c389ab7d6997102753fac447c52ee16af1561f87  development/trio-body-anchor-v19-height-audit-v1/Height.java
+e9e4684f4a0303d9ff0dfa2b0012b3814fffe6eb624122bf9a3c059e266d531a  development/trio-body-anchor-v19-height-audit-v1/README.md
+a10db66922a1a761ee499a63ea70c0607d2910d27db25a4820ccf62461cda997  development/trio-body-anchor-v19-height-audit-v1/ReadVideo.java
+34a0e2e3764ef5bb16e7a548cc4f047a84218505eaabdce55c3500e8ff6bf1e1  development/trio-body-anchor-v19-height-audit-v1/bow.png
+3705eadc2fcd09f93c74fb2485ba9bbb4d7ae03ddfbc9112464dd6f6e309dd86  development/trio-body-anchor-v19-height-audit-v1/front.csv
+27c4518b17983773355a77ac7376e86b077fd44725f0f2ff73f184bb9f21a20d  development/trio-body-anchor-v19-height-audit-v1/lift.png
+4052f5b516c4796baf03fc6c6fe26c66b6f7e25982957ab02eb635458bbf6138  development/trio-body-anchor-v19-height-audit-v1/measure.py
+0c09e22ccf12c9d69ce6a6f417606aa2a51dde69f1e9e178af2108ddc8849fee  development/trio-body-anchor-v19-height-audit-v1/projection.csv
 c041d59817e94f0f71e86f929e8180c1cc10ddba6a981a87b3319f985c87b64f  development/trio-body-anchor-v19/Angle.java
 dbb97457ed8a8590949f9728818dbe7d4bf214e16af0afe4c818d4e8cef7088d  development/trio-body-anchor-v19/Audit.java
 c4d82fff636a163807c988890a8acd7f2fa27d50f2675544ac9c164799b19e31  development/trio-body-anchor-v19/Bow.java
