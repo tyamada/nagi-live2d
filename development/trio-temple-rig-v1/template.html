@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瀬尾凪 ｜ 側頭部の髪 T1・T2</title>
+<style>body{margin:2em auto;max-width:740px;padding:0 16px;background:#101b2a;color:#eff6fc;font:15px system-ui}h1{font-size:22px}small,p{color:#b5cadc}canvas{width:100%;background:white;border-radius:10px}button{cursor:pointer;color:white;background:#264257;border:1px solid #527189;padding:8px;border-radius:6px;margin:3px}button:hover{background:#395e79}input[type=range]{width:100%;accent-color:#70e1cb}label{display:inline-block;margin-right:14px}output{font-variant-numeric:tabular-nums}strong{color:#83e2d6}</style>
+<small>瀬尾凪　／　顔の左右往復　／　独立リグ v1</small><h1>側頭部の髪　T1・T2</h1>
+<canvas width="1332" height="840"></canvas>
+<input type="range" aria-label="フレーム" id="time" min="0" max="96" step=".0625" value="24">
+<button id="play">再生</button><button id="prev">−1</button><button id="next">＋1</button> <output></output>
+<p id="refs">原画　</p>
+<label><input type="checkbox" id="ref" checked>同時刻の原画</label><label><input type="checkbox" id="grid">ワープ格子</label><label><input type="checkbox" id="detail" checked>輪郭補正</label><label><input type="checkbox" id="slow">低速</label>
+<p><strong>T1　青緑</strong>　／　<span style="color:#c9afff">T2　紫</span>　／　橙点は骨の根元、白点は見える根元。原画のないコマはリグだけを表示します。格子は輪郭補正前の形です。</p>
+<small>開発確認用　© 2026 こまいろ日和 ／ 校内くらし試作部　CC BY 4.0</small>
+<script>
+const rig=/*DATA*/,art=/*ART*/;
+/*ENGINE*/
+const el=id=>document.getElementById(id),time=el('time'),ctx=document.querySelector('canvas').getContext('2d'),images={};
+let playing=false,start;
+function draw(){
+ const t=+time.value,img=images[t];
+ ctx.setTransform(3,0,0,3,0,-150);ctx.fillStyle='#f5f7fa';ctx.fillRect(0,50,444,280);
+ if(el('ref').checked&&img?.naturalWidth){ctx.globalAlpha=.7;ctx.drawImage(img,0,0);ctx.globalAlpha=1}
+ const line=(p,c,w)=>{ctx.beginPath();p.forEach(q=>ctx.lineTo(...q));ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()};
+ for(const h of ['T1','T2']){
+  const {edges:e,grid:g,anchor}=pose(rig,h,t,el('detail').checked);
+  const l=e.filter((_,i)=>i%2===0),r=e.filter((_,i)=>i%2===1);
+  line([...l,...r.reverse(),l[0]],h==='T1'?'#006866':'#572ba7',.85);
+  ctx.fillStyle=h==='T1'?'#00bfa887':'#9651ec87';ctx.fill();
+  if(el('grid').checked){
+   for(let j=0;j<20;j+=4)line(g.slice(j,j+4),'#283750',.45);
+   for(let j=0;j<4;j++)line(g.filter((_,i)=>i%4===j),'#283750',.45)
+  }
+  const root=e[0].map((x,i)=>(x+e[1][i])/2);
+  line([anchor,root],'#a06628',.7);
+  for(const p of [anchor,root]){ctx.beginPath();ctx.arc(...p,2,0,7);ctx.fillStyle=p===root?'white':'#ffb338';ctx.fill();ctx.strokeStyle='#253044';ctx.lineWidth=.6;ctx.stroke()}
+ }
+ document.querySelector('output').value='F'+t+'　'+(t/30).toFixed(3)+' 秒　'+(img?'原画あり':'補間')
+}
+function stop(){playing=false;el('play').textContent='再生'}
+function seek(t){stop();time.value=t;draw()}
+function tick(now){if(!playing)return;let t=(now-start)*.03/(el('slow').checked?8:1);time.value=el('slow').checked?t:Math.floor(t);draw();if(t>=96)stop();else requestAnimationFrame(tick)}
+el('play').onclick=()=>{if(playing)return stop();playing=true;start=performance.now()-(+time.value>=96?0:+time.value)/.03*(el('slow').checked?8:1);el('play').textContent='停止';requestAnimationFrame(tick)};
+time.oninput=()=>seek(time.value);el('prev').onclick=()=>seek(Math.ceil(+time.value)-1);el('next').onclick=()=>seek(Math.floor(+time.value)+1);
+for(const k of ['ref','grid','detail','slow'])el(k).onchange=()=>seek(time.value);
+for(const f in art){let img=images[f]=new Image;img.onload=draw;img.src=art[f];let b=document.createElement('button');b.textContent='F'+f;b.onclick=()=>seek(f);el('refs').append(b)}
+draw()
+</script></html>
