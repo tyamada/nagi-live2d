@@ -45646,6 +45646,17 @@ b844128ac16ecc16326cc3eed5beaedd2764a8264c8750f5075ed03b8099ef0f  development/tr
 3ebd79c53d6ee23de1a0d119332d18c1f02ba271342acf97c28192b9f2554b9f  development/trio-face-mesh-v55-check-v1/turn.csv
 39faa38c72fbe4c748ad4ef14c5155f01ea34a3ddc0b2829e320b92973dee2b5  development/trio-face-mesh-v55-check-v1/viewer-gap.csv
 6e7c86d37c58c8001f4f81ad8f2cbfc78ad00da1a847654f40a403f49cbdaa2a  development/trio-face-mesh-v55-check-v1/viewer.csv
+b793e3bad8221706a215d01cec60307682a54119f25bd09ec655f31bfc99c4b3  development/trio-face-mesh-v55-check-v2/README.md
+cf2ff69af12d0f5c924e18e8e965dcef13e0f3cced464bdccb05066d038566c2  development/trio-face-mesh-v55-check-v2/Review.java
+0b1e3e8affb47098d36596737a20ea4a166e93638481fbcb5779dac054325e05  development/trio-face-mesh-v55-check-v2/corner72.png
+6fe6c7c254e63e5c9e81572dc91f8ce765b6750e284c1656699b734cae7749c0  development/trio-face-mesh-v55-check-v2/frames.csv
+740a7679d19b9909736d10ef19cb363a34b75c5c1d801afa4e73d4b0b0ecf2b4  development/trio-face-mesh-v55-check-v2/gap.csv
+54a15749d27cc061d8a540f576ed7d0c5db5f4dd3119f005657246db0c9889c1  development/trio-face-mesh-v55-check-v2/intervals.csv
+83b82066fc7e12d350b297e92140a16769fa8975eb99e5c196b8bfc18fe8d53c  development/trio-face-mesh-v55-check-v2/renders/turn-009.png
+81c410166ad04c4169c5fbb76b20e011214b89c013abc06060f7def3a0692d9a  development/trio-face-mesh-v55-check-v2/renders/turn-040.png
+c5d04f6487d0b2700a51a30c3723e1356e2dce7963cafac4744bad7bf9d1ab94  development/trio-face-mesh-v55-check-v2/renders/turn-056.png
+810dfd7ffd8c2dc670ef53f91e5bcba0482f11870fa45cbfc1fb4779da0f820e  development/trio-face-mesh-v55-check-v2/renders/turn-087.png
+15cee6d05117296e23cf92057554af5dceb821b5aeea49eb42aad251091c9db7  development/trio-face-mesh-v55-check-v2/verify.py
 3f8479d88d10d39609634a5d67302e2f73b3437b12e7185e780d11066983fab0  development/trio-face-mesh-v55/Audit.java
 31d036ce4eb30f129b9d71141c4315c2a3ad9567486224770408f17836f58fbc  development/trio-face-mesh-v55/CornerArt.java
 53eba29b8af2c1198424212674e7c97ef8b6d2dbd3d66e441010719430d0807d  development/trio-face-mesh-v55/Face.java
