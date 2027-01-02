@@ -45646,6 +45646,10 @@ b844128ac16ecc16326cc3eed5beaedd2764a8264c8750f5075ed03b8099ef0f  development/tr
 3ebd79c53d6ee23de1a0d119332d18c1f02ba271342acf97c28192b9f2554b9f  development/trio-face-mesh-v55-check-v1/turn.csv
 39faa38c72fbe4c748ad4ef14c5155f01ea34a3ddc0b2829e320b92973dee2b5  development/trio-face-mesh-v55-check-v1/viewer-gap.csv
 6e7c86d37c58c8001f4f81ad8f2cbfc78ad00da1a847654f40a403f49cbdaa2a  development/trio-face-mesh-v55-check-v1/viewer.csv
+47fa928690cc15e276f970ca98dbe99a88647cc6457606fc60a0e714384addb6  development/trio-face-mesh-v55-check-v2-analysis-v1/Diagnose.java
+1e9562325ac8e7e017018a2dab294562854870ecdf183d0485e302bfeb75f255  development/trio-face-mesh-v55-check-v2-analysis-v1/README.md
+3cec44a04965225b9b6fda77a182b6dd2e4656e451bb36787c98ca3957da9fdb  development/trio-face-mesh-v55-check-v2-analysis-v1/layers.csv
+b0c57451042f6f811e07384f6bbf0ded57c437e2b0a38ccd4977223a4ffec5ac  development/trio-face-mesh-v55-check-v2-analysis-v1/tests.csv
 b793e3bad8221706a215d01cec60307682a54119f25bd09ec655f31bfc99c4b3  development/trio-face-mesh-v55-check-v2/README.md
 cf2ff69af12d0f5c924e18e8e965dcef13e0f3cced464bdccb05066d038566c2  development/trio-face-mesh-v55-check-v2/Review.java
 0b1e3e8affb47098d36596737a20ea4a166e93638481fbcb5779dac054325e05  development/trio-face-mesh-v55-check-v2/corner72.png
